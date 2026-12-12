@@ -1,6 +1,7 @@
 'use strict';
 const screens={explore,learn,lab,scope,cases:challenges,library};
 const nav=$('#nav'),toggle=$('#menu');
+$('.tools').hidden=false;
 nav.innerHTML=Object.entries(navigation).map(([id,name])=>`<a href="#${id}" data-page="${id}">${name}</a>`).join('')+'<i></i>';
 function marker(){
  const a=$('[aria-current]',nav),bar=$('i',nav);
