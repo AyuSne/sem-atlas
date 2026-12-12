@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>球差与像散 · 双漏斗实验 | SEM Lab</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  color-scheme:dark;--base:#090f18;--panel:#101b28;--lift:#1e3042;--text:#eef5fa;--sub:#a8b8c9;
+  --line:#2c3b4b;--active:#63e4ce;--ink:#08251f;--outer:#59caff;--inner:#ffb45e;--high:#4ee3c0;
+  --glow:#182f44;--mesh:#98b7cc;--surface:#25445b;--glint:#d6f2ff;--shadow:#07101b;
+  --dots:#8bb5d622;--ease:180ms cubic-bezier(.2,.78,.2,1);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif
+}
+:root.light{
+  color-scheme:light;--base:#edf3f7;--panel:#fff;--lift:#e2ecf4;--text:#122c40;--sub:#476074;
+  --line:#c5d4df;--active:#08796d;--ink:#fff;--outer:#137ddd;--inner:#dc6c12;--high:#008469;
+  --glow:#fff;--mesh:#557b93;--surface:#c6deea;--glint:#fff;--shadow:#152b3e;--dots:#45688c24
+}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--base);color:var(--text);display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;background:none;
+  color:var(--sub);border-radius:9px;white-space:nowrap;touch-action:manipulation;
+  transition:background var(--ease),color var(--ease),transform var(--ease)}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--active);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.row,header,.brand,.legend,.angles,.buttons{display:flex;align-items:center}
+.row,header{justify-content:space-between}
+header{height:65px;padding:0 clamp(16px,3vw,44px);border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{gap:10px;font-weight:660;font-size:20px;letter-spacing:-.6px;white-space:nowrap}
+.brand svg{color:var(--active);width:32px;height:32px;stroke-width:2.2}
+h1,h2,p,figure{margin:0}
+h1{font-size:16px;font-weight:540;letter-spacing:.03em;padding-left:18px;margin-left:9px;border-left:1px solid var(--line)}
+#theme{width:38px;height:38px;border:1px solid var(--line);border-radius:50%}
+.light #theme .sun,html:not(.light) #theme .moon,.embedded header{display:none}
+main{flex:1;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(14px,2.2vh,30px);padding:clamp(16px,3vh,36px) clamp(16px,4vw,70px);background:radial-gradient(ellipse at 50% 42%,var(--glow),transparent 71%)}
+main:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--dots) .85px,transparent 1px);
+  background-size:22px 22px;mask-image:linear-gradient(transparent,#000 25%,#000 60%,transparent 84%);z-index:-1}
+.settings,.twins,.controls,footer{width:min(100%,1210px);margin-inline:auto}
+.settings{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.settings .buttons{justify-self:end}
+.pairs,.direction{display:flex;align-items:center;gap:5px}
+.pairs button,.direction button{min-height:36px;padding:0 12px;font-size:14px}
+.pairs button{border:1px solid var(--line)}
+.pairs [aria-pressed=true]{color:var(--active);border-color:var(--active);background:color-mix(in srgb,var(--active) 9%,transparent)}
+.direction{align-self:center;justify-content:center}
+.direction span{font-size:13px;color:var(--sub);margin-right:6px}
+.direction button{min-width:62px;border-radius:8px}
+.direction [aria-pressed=true]{color:var(--text);background:var(--lift)}
+.legend{gap:20px;font-size:14px;color:var(--sub)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--outer)}
+.legend span+span:before{background:var(--inner)}
+.legend .high:before{background:var(--high)}
+.legend .low:before{background:var(--inner)}
+.legend .mid:before{background:var(--outer)}
+.coma .settings{grid-template-columns:1fr auto}
+.coma .pairs{justify-self:start}
+.energyOptions,.channels .legend{display:flex;align-items:center;justify-content:center}
+.channels{width:min(100%,1210px);margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.6vw,42px)}
+.channels .legend{gap:14px;font-size:13px}
+.channels .panel{display:grid;justify-items:center;gap:8px}
+.energyOptions{gap:5px}
+.energyOptions button{padding:0 13px;min-height:36px;font-size:14px}
+.energyOptions [aria-pressed=true]{color:var(--text);background:var(--lift)}
+.buttons{gap:11px}.buttons button{height:34px;padding-inline:13px;font-size:14px}
+.angles{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px}
+.angles [aria-pressed=true],#trails[aria-pressed=true]{background:var(--lift);color:var(--text)}
+#trails[aria-pressed=true] svg{color:var(--active)}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.6vw,42px);text-align:center}
+@supports(grid-template-rows:subgrid){
+ figure{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+ .twins{row-gap:0}
+}
+figure{min-width:0}h2{font-size:clamp(22px,2.35vw,34px);font-weight:590;letter-spacing:.03em;line-height:1.35}
+figure p{margin-top:5px;color:var(--sub);font-size:clamp(13px,1.15vw,16px);text-wrap:balance}
+canvas{width:100%;display:block;height:clamp(230px,min(48vh,36vw),515px);margin:6px 0}
+figcaption{font-size:clamp(14px,1.25vw,17px);font-weight:510;color:var(--text)}
+figure:first-child figcaption{color:var(--inner)}
+figure:nth-child(2) figcaption{color:var(--outer)}
+.light figure:first-child figcaption{color:#a84604}
+.light figure:nth-child(2) figcaption{color:#1261a6}
+.controls{display:flex;gap:20px;align-items:center;max-width:860px;padding:12px 18px;border-radius:17px;background:var(--panel);border:1px solid var(--line)}
+#play{min-width:116px;height:43px;color:var(--ink);font-weight:580;background:var(--active);border-radius:24px}
+#play svg{fill:currentColor;stroke-width:1.1}
+.timeline{flex:1;min-width:0}
+.scrub{display:flex;gap:14px;align-items:center}
+input{display:block;min-width:0;flex:1;height:32px;width:100%;appearance:none;-webkit-appearance:none;touch-action:pan-y;
+  background:linear-gradient(to right,var(--active) 0 var(--progress,0%),var(--line) var(--progress,0%) 100%) center/100% 4px no-repeat;margin:0}
+input::-webkit-slider-thumb{height:15px;width:15px;border-radius:50%;background:var(--active);box-shadow:0 0 0 2px var(--panel);appearance:none;-webkit-appearance:none}
+input::-moz-range-thumb{height:15px;width:15px;border:none;border-radius:50%;background:var(--active)}
+output{min-width:4.1em;text-align:right;color:var(--active);font:14px "SFMono-Regular",Consolas,monospace}
+.milestones{display:flex;justify-content:space-between;align-items:center;gap:3px}
+.milestones button{font-size:13px;height:30px;padding-inline:8px;gap:6px}
+.milestones button[aria-current]{color:var(--active);background:var(--lift)}
+#speed{font-variant-numeric:tabular-nums;height:40px;min-width:54px}
+footer{max-width:850px;text-align:center;color:var(--sub);font-size:13px;line-height:1.7;text-wrap:balance}
+.embedded main{padding:14px 24px;gap:clamp(10px,2.2vh,20px)}
+.embedded canvas{height:clamp(154px,min(40vh,34vw),365px)}
+.embedded h2{font-size:24px}
+.coma main{gap:clamp(11px,1.7vh,20px)}
+.coma canvas{height:clamp(220px,min(43vh,36vw),490px)}
+.embedded.coma canvas{height:clamp(154px,min(37vh,34vw),350px)}
+.spots figure p{min-height:1.5em}
+@media(min-width:721px) and (max-width:1050px){
+ .settings{grid-template-columns:auto auto auto}
+ .pairs button,.buttons button{padding-inline:8px;font-size:13px}
+ .legend,.buttons{gap:8px}.legend{font-size:13px}
+}
+@media(min-width:721px) and (max-height:800px){
+ .coma main{padding-block:12px;gap:9px}
+ .coma canvas{height:clamp(160px,37vh,295px)}
+ .embedded.coma main{padding-block:10px;gap:8px}
+ .embedded.coma canvas{height:clamp(144px,38vh,320px)}
+}
+@media(hover:hover){
+ button:hover{background:var(--lift);color:var(--text)}
+ #play:hover{filter:brightness(1.07)}
+}
+@media(max-width:720px){
+ main,.embedded main{padding:15px 12px;gap:20px}
+ header{height:55px}.brand{font-size:17px;gap:6px}.brand svg{width:28px}h1{font-size:14px;margin-left:4px;padding-left:12px}
+ .settings{grid-template-columns:1fr auto;row-gap:8px}
+ .pairs{grid-column:1/-1;grid-row:1;justify-content:center}
+ .coma .settings{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+ .coma .buttons{justify-content:center}
+ .channels{gap:6px}
+ .channels .legend{gap:8px;font-size:12px}
+ .channels .panel{gap:4px}
+ .channels button{min-width:0;padding-inline:9px;font-size:13px;min-height:36px}
+ .channels .direction,.energyOptions{gap:2px}
+ .coma figcaption{min-height:1.5em}
+ .pairs button{min-width:42%;font-size:13px}
+ .legend{font-size:12px;gap:12px}.legend span{gap:4px}
+ .buttons{gap:5px}.buttons button{padding-inline:9px;height:37px;font-size:13px}
+ #trails svg{display:none}
+ canvas,.embedded canvas,.coma canvas,.embedded.coma canvas{height:clamp(128px,39vw,270px)}
+ figure p,.spots figure p{font-size:13px;min-height:3em}
+ figcaption{font-size:13px;min-height:3em;text-wrap:balance}
+ .controls{display:grid;grid-template-columns:auto 1fr auto;padding:8px 12px;gap:4px 8px}
+ .timeline{display:contents}.scrub{grid-column:1/-1;grid-row:1}.milestones{grid-column:1/-1;grid-row:2}
+ .milestones button{height:39px;padding-inline:6px;font-size:12px}
+ #play{grid-column:1/3;grid-row:3;min-height:42px}#speed{grid-column:3;grid-row:3;min-width:66px}
+ footer{font-size:12px}
+}
+@media(max-width:490px){
+ .buttons button{padding-inline:8px}.angles{padding:2px}
+ .legend{gap:9px}.legend span:before{height:8px;width:8px}
+ .embedded h2,h2{font-size:21px}
+ .twins{gap:9px}
+ .coma .legend{gap:6px}
+ .coma .buttons button{padding-inline:6px}
+ .coma .settings{column-gap:2px}
+ .coma .buttons{gap:2px}
+ .direction button{min-height:38px;min-width:56px}
+ .channels .direction button,.channels .energyOptions button{min-width:0;padding-inline:7px;font-size:12px}
+ .channels .legend{gap:6px}
+}
+@media(max-width:370px){
+ .buttons button{height:32px}
+ main,.embedded main{gap:11px}
+ .pairs button{padding-inline:8px}
+ .legend{gap:5px}.legend span{gap:3px}
+ .settings{column-gap:3px}
+ .coma .buttons button{padding-inline:5px;font-size:12px}
+}
+@media(max-width:720px) and (max-height:840px){
+ .coma main,.embedded.coma main{gap:9px;padding-block:9px}
+ .coma canvas,.embedded.coma canvas{height:clamp(116px,min(38vw,28vh),224px)}
+}
+@media(max-width:720px) and (max-height:665px){
+ main,.coma main,.embedded main,.embedded.coma main{gap:5px;padding:6px 9px}
+ .settings{row-gap:3px}
+ .pairs button,.direction button{min-height:31px}
+ canvas,.coma canvas,.embedded canvas,.embedded.coma canvas{height:clamp(96px,20vh,133px);margin:2px 0}
+ figure p,.spots figure p,figcaption{font-size:12px;line-height:1.35;min-height:2.7em}
+ .controls{gap:1px 4px;padding:4px 9px}
+ .controls #play{min-height:38px;height:38px}
+ .milestones button{height:32px}
+ footer{line-height:1.4}
+}
+@media(max-width:370px) and (max-height:600px){
+ main,.coma main,.embedded main,.embedded.coma main{gap:3px;padding:4px 8px}
+ figcaption,.embedded figcaption{min-height:1.35em}
+ .controls{padding-block:2px}
+ #speed{height:36px}
+ .channels .panel{gap:1px}
+ .channels .panel button{min-height:31px}
+ .coma .buttons button{height:30px}
+ .coma canvas,.embedded.coma canvas{height:clamp(80px,16.5vh,101px)}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <ellipse cx="20" cy="20" rx="17" ry="6.6" transform="rotate(-29 20 20)"/>
+      <ellipse cx="20" cy="20" rx="17" ry="6.6" transform="rotate(29 20 20)"/>
+      <ellipse cx="20" cy="20" rx="6.6" ry="17"/>
+      <circle cx="20" cy="20" r="2.35" fill="currentColor" stroke="none"/>
+    </svg>
+    SEM Lab<h1>漏斗与电子束斑</h1>
+  </div>
+  <button type="button" id="theme" aria-label="切换外观">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2A9 9 0 1 0 20.8 14Z"/></svg>
+  </button>
+</header>
+<main>
+  <div class="row settings">
+    <div class="legend" id="ringKey"><span>外圈</span><span>内圈</span></div>
+    <div class="pairs" role="group" aria-label="选择对比">
+      <button type="button" data-pair="astig">球差与像散</button>
+      <button type="button" data-pair="coma">色差与彗差</button>
+    </div>
+    <div class="buttons">
+      <button id="trails" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 Q8 3 16 9"/><circle cx="19" cy="10" r="2.5"/></svg>轨迹</button>
+      <div class="angles" role="group" aria-label="观察方向">
+        <button type="button" data-angle="tilt" aria-pressed="true">立体</button>
+        <button type="button" data-angle="top" aria-pressed="false">俯视</button>
+        <button type="button" id="spots" aria-pressed="false" hidden>束斑</button>
+      </div>
+    </div>
+  </div>
+  <div class="twins">
+    <figure>
+      <h2>球差</h2><p>圆漏斗的外圈更陡，内外圈先后收拢。</p>
+      <canvas role="img" aria-label="圆漏斗上的两圈小球各自保持圆形，外圈先到中心。"></canvas>
+      <figcaption>两圈小球同时出发</figcaption>
+    </figure>
+    <figure>
+      <h2>像散</h2><p>椭圆漏斗上下陡、左右缓，同一圈分两次收拢。</p>
+      <canvas role="img" aria-label="同一圈小球沿两个正交方向先后收拢，先出现横线，再出现竖线。"></canvas>
+      <figcaption>同一圈小球，起点等距</figcaption>
+    </figure>
+  </div>
+  <div class="channels" hidden>
+    <div class="panel">
+      <div class="legend" id="energyKey"><span class="low">低能</span><span class="mid">中能</span><span class="high">高能</span></div>
+      <div class="energyOptions" role="group" aria-label="色差的能量分布">
+        <button type="button" data-energy="spread">三档能量</button>
+        <button type="button" data-energy="mono">单能</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="legend"><span>外圈</span><span>内圈</span></div>
+      <div class="direction" role="group" aria-label="彗差的视场位置">
+        <button type="button" data-field="-1">左侧</button>
+        <button type="button" data-field="0">轴上</button>
+        <button type="button" data-field="1">右侧</button>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z"/></svg><span>一起放球</span></button>
+    <div class="timeline">
+      <div class="scrub">
+        <input id="step" type="range" min="0" max="100" step=".1" value="0" aria-label="小球运动进度">
+        <output for="step" id="value">0%</output>
+      </div>
+      <div class="milestones" role="group" aria-label="暂停在关键时刻">
+        <button data-step="0">回到起点</button><button data-step="62.8">首次收拢</button><button data-step="100">再次收拢</button>
+      </div>
+    </div>
+    <button type="button" id="speed" title="切换演示速度" aria-label="切换演示速度">1×</button>
+  </div>
+  <footer>封底漏斗上的小球可以相互穿过。这里用收拢的先后，类比电子在光轴上不同位置会聚。</footer>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const root=document.documentElement,slider=$('#step'),play=$('#play');
+const canvases=[...document.querySelectorAll('canvas')],captions=document.querySelectorAll('figcaption');
+const views=document.querySelectorAll('[data-angle]'),moments=document.querySelectorAll('[data-step]');
+const pairs=document.querySelectorAll('[data-pair]'),directions=document.querySelectorAll('[data-field]');
+const energyButtons=document.querySelectorAll('[data-energy]');
+const descriptions=document.querySelectorAll('figure p');
+const embedded=window.self!==window.top;
+root.classList.toggle('embedded',embedded);
+root.classList.toggle('light',location.search?location.search==='?light':matchMedia('(prefers-color-scheme:light)').matches);
+const twoPi=Math.PI*2,frames=640,dt=4.86/frames;
+const chromatic=.24;
+let coma=location.hash==='#coma',field=1,spots=false,mono=false;
+
+// 高度、梯度和沿速度的二阶导数共用一个曲面。右侧彗差类比用三次项改变两侧坡度。
+function surfaceAt(j,x,y,u=0,v=0){
+  const r2=x*x+y*y;
+  if(!j&&!coma){
+    const k=.04+.5*r2;
+    return [.02*r2+.125*r2*r2,k*x,k*y,k*(u*u+v*v)+(x*u+y*v)**2];
+  }
+  if(!coma)return [.0525*x*x+.135*y*y,.105*x,.27*y,.105*u*u+.27*v*v];
+  const a=j ? .24*field : 0,k=.105;
+  return [k*r2*(.5-a*x),k*(x-a*(r2+2*x*x)),k*(y-2*a*x*y),
+    k*((1-6*a*x)*u*u-4*a*y*u*v+(1-2*a*x)*v*v)];
+}
+
+// 无摩擦点沿曲面受重力运动，求解约束反力。两个方向共享同一重力和时钟。
+function rate(j,[x,y,u,v]){
+  const [,gx,gy,curvature]=surfaceAt(j,x,y,u,v);
+  const f=-(1+curvature)/(1+gx*gx+gy*gy);
+  return [u,v,f*gx,f*gy];
+}
+function trajectory(j,r,a,energy=0){
+  // 以轴向进度为共同标尺。色差类比按各档的聚焦倍率取同一条滑动轨迹上的位置。
+  const step=dt*(1-chromatic*energy);
+  let p=[r*Math.cos(a),r*Math.sin(a),0,0];
+  const data=[];
+  for(let i=0;i<=frames;i++){
+    data.push([p[0],p[1],surfaceAt(j,p[0],p[1])[0]]);
+    const next=(d,t)=>p.map((v,n)=>v+step*t*d[n]);
+    const k1=rate(j,p),k2=rate(j,next(k1,.5)),k3=rate(j,next(k2,.5)),k4=rate(j,next(k3,1));
+    p=p.map((v,n)=>v+step*(k1[n]+2*k2[n]+2*k3[n]+k4[n])/6);
+  }
+  return {data,group:!j&&coma?energy+1:Number(r<.5)};
+}
+const ring=(j,r,n)=>Array.from({length:n},(_,i)=>trajectory(j,r,twoPi*i/n));
+const twoRings=j=>[...ring(j,.8,16),...ring(j,.42,12)];
+const tracks=[[],[]];
+function leftTracks(){
+  if(!coma){tracks[0]=twoRings(0);return}
+  tracks[0]=Array.from({length:30},(_,i)=>trajectory(0,.8,twoPi*i/30,mono?0:i%3-1));
+}
+function rightTracks(){
+  tracks[1]=coma?twoRings(1):ring(1,.8,16);
+}
+const mix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*Math.min(1,Math.max(0,f))));
+const color=(v,a=1)=>'rgba('+v.join(',')+','+a+')';
+function setup(canvas,j){
+  const {width:w,height:h}=canvas.getBoundingClientRect();
+  if(w<1||h<1)return null;
+  const d=Math.min(2.5,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+  const bg=document.createElement('canvas');bg.width=canvas.width;bg.height=canvas.height;
+  const ctx=bg.getContext('2d'),live=canvas.getContext('2d');
+  for(const c of [ctx,live])c.setTransform(d,0,0,d,0,0);
+  const {paper,ink,blue,orange,bright,dark,mesh,surface}=palette;
+  const colors=coma&&!j?[orange,blue,palette.high]:[blue,orange];
+  if(spots)return {live,w,h,unit:Math.min(w,h)*.435,colors};
+  const elliptical=j&&!coma,skewed=j&&coma;
+  const a=elliptical?Math.sqrt(2):1,b=elliptical?Math.sqrt(.21/.27):1;
+  const s=Math.sin(elevation),c=Math.cos(elevation),zScale=coma?10.5:j?5.8:4.6;
+  const zmax=surfaceAt(j,0,b)[0]*zScale;
+  const unit=Math.min((w-18)/(2*a),(h-20)/(2*b*s+(skewed?.49:.34)*c));
+  const cx=w/2,cy=h/2+(zmax*.83-.06)*c*unit;
+  const project=(x,y,z)=>[cx+x*unit,cy+(y*s-z*zScale*c)*unit];
+  const vertex=(r,t)=>{
+    const x=r*a*Math.cos(t),y=r*b*Math.sin(t);
+    return project(x,y,surfaceAt(j,x,y)[0]);
+  };
+  const line=(ct,fn,steps,col,width=1)=>{
+    ct.beginPath();
+    for(let i=0;i<=steps;i++){
+      const p=fn(i/steps);
+      if(!i)ct.moveTo(...p);else ct.lineTo(...p);
+    }
+    ct.lineWidth=width;ct.strokeStyle=col;ct.stroke();
+  };
+  function rim(){
+    ctx.beginPath();
+    for(let i=0;i<=144;i++){
+      const p=vertex(1,twoPi*i/144);
+      if(i)ctx.lineTo(...p);else ctx.moveTo(...p);
+    }
+    ctx.closePath();
+  }
+  const rimY=cy-zmax*unit*c;
+  // 用相同的三维高度函数绘制坡面、等高线和轨迹，前壁用透视线表示。
+  if(c>.001){
+    const base=project(0,0,0)[1],heightLip=unit*.055*c;
+    const wall=ctx.createLinearGradient(cx-a*unit,0,cx+a*unit,0);
+    for(const [f,p] of [[0,.72],[.04,.27],[.16,.52],[.44,.16],[.64,.31],[.86,.15],[.97,.58],[1,.78]])wall.addColorStop(f,color(mix(surface,mesh,p)));
+    ctx.beginPath();
+    const left=vertex(1,Math.PI),right=vertex(1,0);
+    ctx.moveTo(...right);
+    for(let i=1;i<=72;i++)ctx.lineTo(...vertex(1,Math.PI*i/72));
+    ctx.lineTo(left[0],left[1]+heightLip);
+    ctx.bezierCurveTo(cx-.87*a*unit,base+.24*unit*c,cx-.36*a*unit,base+.34*unit*c,cx,base+.34*unit*c);
+    ctx.bezierCurveTo(cx+.36*a*unit,base+.34*unit*c,cx+.87*a*unit,base+.24*unit*c,right[0],right[1]+heightLip);
+    ctx.fillStyle=wall;ctx.fill();
+    ctx.strokeStyle=color(ink,.3);ctx.lineWidth=1;ctx.stroke();
+  }
+  rim();
+  const body=ctx.createLinearGradient(cx-a*unit,rimY-b*unit*s,cx+a*unit,rimY+b*unit*s);
+  for(const [f,p] of [[0,.29],[.24,.64],[.59,.21],[.9,.35],[1,.76]])body.addColorStop(f,color(mix(paper,surface,p)));
+  ctx.fillStyle=body;ctx.fill();
+  for(let n=1;n<10;n++){
+    line(ctx,t=>vertex(n/10,t*twoPi),100,color(mesh,n===5?.6:.32),.85);
+  }
+  for(let i=0;i<16;i++){
+    line(ctx,r=>vertex(r,twoPi*i/16),40,color(mesh,i%4===0?.6:.31),i%4===0?1.1:.8);
+  }
+  line(ctx,t=>vertex(1,t*twoPi),140,color(mesh,.82),4);
+  line(ctx,t=>vertex(1,t*twoPi),140,color(bright,.75),1);
+  if(c>.001)line(ctx,t=>{
+    const [x,y]=vertex(1,t*Math.PI);return [x,y+.055*unit*c];
+  },96,color(ink,.46),1);
+  ctx.setLineDash([3,4]);
+  for(const radius of elliptical||(!j&&coma)?[.8]:[.42,.8]){
+    line(ctx,t=>{
+      const x=radius*Math.cos(t*twoPi),y=radius*Math.sin(t*twoPi);
+      return project(x,y,surfaceAt(j,x,y)[0]);
+    },120,color(radius===.8?blue:orange,.85),1.15);
+  }
+  ctx.setLineDash([]);
+  ctx.fillStyle=color(ink,.6);ctx.beginPath();ctx.arc(cx,cy,2.2,0,twoPi);ctx.fill();
+  return {live,bg,w,h,unit,project,line,colors,bright,dark,c,s,zScale};
+}
+function paint(scene,j){
+  if(!scene)return;
+  if(spots)return paintSpot(scene,j);
+  const {live:ct,bg,w,h,unit,project,line,colors,bright,dark,c,s,zScale}=scene;
+  ct.clearRect(0,0,w,h);ct.drawImage(bg,0,0,w,h);
+  const end=Math.round(progress/100*frames),balls=[];
+  const radius=Math.max(3.7,Math.min(9.5,unit*.052));
+  for(const tr of tracks[j]){
+    const col=colors[tr.group];
+    if(trails&&end>0)line(ct,t=>project(...tr.data[Math.round(end*t)]),Math.max(2,Math.ceil(end/8)),color(col,.54),1.5);
+    const [x,y,z]=tr.data[end];
+    const p=project(x,y,z);
+    balls.push({x:p[0],y:p[1],col,depth:y*c+z*zScale*s});
+  }
+  balls.sort((a,b)=>a.depth-b.depth);
+  for(const ball of balls){
+    const {x,col}=ball,y=ball.y-radius*c*.75;
+    ct.beginPath();ct.ellipse(x+radius*.27,ball.y+1,radius*1.1,radius*.55,0,0,twoPi);
+    ct.fillStyle=color(dark,.22);ct.fill();
+    const grad=ct.createRadialGradient(x-radius*.33,y-radius*.42,.1,x,y,radius);
+    grad.addColorStop(0,color(mix(col,bright,.84)));
+    grad.addColorStop(.33,color(mix(col,bright,.22)));
+    grad.addColorStop(.73,color(col));
+    grad.addColorStop(1,color(mix(col,dark,.4)));
+    ct.beginPath();ct.arc(x,y,radius,0,twoPi);ct.fillStyle=grad;ct.fill();
+    ct.strokeStyle=color(dark,.44);ct.lineWidth=.65;ct.stroke();
+  }
+}
+// 出瞳到样品的近轴传播。坐标相对理想主射线，横向像差取像差实验的满强度系数。
+function rayPoint(j,u,v,t,energy=0){
+  const free=1-t;
+  if(!j){
+    const factor=free+chromatic*t*energy;
+    return [u*factor,v*factor];
+  }
+  const k=.115*t*field,r2=u*u+v*v;
+  return [free*u+k*(r2+2*u*u-1),free*v+k*2*u*v];
+}
+const pupil=Array.from({length:4096},(_,i)=>{
+  const r=Math.sqrt((i+.5)/4096),a=2.399963229728653*i;
+  return [r*Math.cos(a),r*Math.sin(a)];
+});
+// 各能量档将均匀圆瞳等比投影到截面上，按单位面积的电子数混合重叠区域。
+function energyDisk(ct,colors,energies,t,scale,unit){
+  const disks=energies.map(energy=>{
+    const radius=Math.max(2.5,Math.abs(rayPoint(0,1,0,t,energy)[0])*scale);
+    return {radius,ink:colors[energy+1],density:(unit/radius)**2/energies.length};
+  }).sort((a,b)=>b.radius-a.radius);
+  let density=0,ink=[0,0,0];
+  disks.forEach((disk,i)=>{
+    density+=disk.density;
+    ink=mix(ink,disk.ink,disk.density/density);
+    const inner=disks[i+1]?.radius||0;
+    if(disk.radius-inner<1e-6)return;
+    ct.fillStyle=color(ink,1-Math.exp(-.65*density));
+    ct.beginPath();ct.arc(0,0,disk.radius,0,twoPi);
+    if(inner){ct.moveTo(inner,0);ct.arc(0,0,inner,0,twoPi)}
+    ct.fill('evenodd');
+  });
+}
+function paintSpot({live:ct,w,h,unit,colors},j){
+  const t=progress/100,scale=unit/(1-.63*t);
+  ct.clearRect(0,0,w,h);ct.save();ct.translate(w/2,h/2);
+  ct.lineWidth=1;ct.strokeStyle=color(palette.mesh,.4);
+  ct.beginPath();ct.moveTo(-unit*1.08,0);ct.lineTo(unit*1.08,0);
+  ct.moveTo(0,-unit*1.08);ct.lineTo(0,unit*1.08);ct.stroke();
+  for(const r of [unit*.5,unit]){
+    ct.beginPath();ct.arc(0,0,r,0,twoPi);ct.stroke();
+  }
+  const radius=Math.max(1.4,unit*.018);
+  const energies=mono?[0]:[-1,1,0];
+  if(j){
+    for(const [i,ink] of colors.entries()){
+      ct.fillStyle=color(ink,.45);
+      const start=i===0?2048:0;
+      for(let n=start;n<start+2048;n++){
+        const [u,v]=pupil[n],[x,y]=rayPoint(j,u,v,t);
+        ct.beginPath();ct.arc(scale*x,scale*y,radius,0,twoPi);ct.fill();
+      }
+    }
+  }else energyDisk(ct,colors,energies,t,scale,unit);
+  if(showRings&&j){
+    for(const r of [.32,.5,.7,.82,.92,1]){
+      ct.beginPath();
+      for(let i=0;i<=144;i++){
+        const a=twoPi*i/144;
+        const [x,y]=rayPoint(j,r*Math.cos(a),r*Math.sin(a),t);
+        ct.lineTo(x*scale,y*scale);
+      }
+      ct.strokeStyle=color(palette.dark,.65);ct.lineWidth=3;ct.stroke();
+      ct.strokeStyle=color(colors[r*r>.5?0:1]);ct.lineWidth=1.4;ct.stroke();
+    }
+  }else if(showRings){
+    for(const energy of energies){
+      const r=scale*Math.abs(rayPoint(0,1,0,t,energy)[0]);
+      if(r<2)continue;
+      ct.beginPath();ct.arc(0,0,r,0,twoPi);
+      if(energy!==0&&t===1){
+        const dash=Math.PI*r/16;
+        ct.setLineDash([dash,dash]);ct.lineDashOffset=energy<0?0:dash;
+      }
+      ct.strokeStyle=color(palette.dark,.75);ct.lineWidth=3;ct.stroke();
+      ct.strokeStyle=color(colors[energy+1]);ct.lineWidth=1.7;ct.stroke();
+      ct.setLineDash([]);
+    }
+  }
+  ct.strokeStyle=color(palette.ink,.9);ct.lineWidth=1.2;
+  ct.strokeRect(-4,-4,8,8);
+  ct.restore();
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let firstFocus=62.8;
+let progress=0,playing=false,trails=true,showRings=true,speed=1,hold=0,previousTime=0,animation=0;
+let elevation=.67,rotation=0,cache=[],palette;
+function updateColors(){
+  const styles=getComputedStyle(root);
+  function rgb(name){
+    const hex=styles.getPropertyValue('--'+name).trim().slice(1);
+    const full=hex.length===3?[...hex].map(c=>c+c).join(''):hex;
+    return [0,2,4].map(i=>parseInt(full.slice(i,i+2),16));
+  }
+  palette={paper:rgb('base'),ink:rgb('text'),blue:rgb('outer'),orange:rgb('inner'),high:rgb('high'),
+    bright:rgb('glint'),dark:rgb('shadow'),mesh:rgb('mesh'),surface:rgb('surface')};
+  $('#theme').setAttribute('aria-label',root.classList.contains('light')?'切换为深色':'切换为浅色');
+}
+function layout(){
+  cache=canvases.map(setup);
+  cache.forEach(paint);
+}
+function energyCaption(){
+  if(mono)return progress===100?'单能聚成一点':'同能量，同步收拢';
+  if(progress===0)return spots?'三档能量共用圆瞳':'同圈起点，三档能量';
+  if(progress<firstFocus-1)return '低能最先收拢';
+  if(progress<firstFocus+1)return '低能聚焦，高能在收拢';
+  if(progress<99)return '低能越过焦点';
+  return '中能聚焦，周围有光晕';
+}
+function spotCaptions(){
+  const left=energyCaption();
+  if(!field)return [left,progress===100?'轴上彗差为零，聚成一点':'轴上彗差为零'];
+  return [left,progress<40?'两侧电子开始偏转':progress<90?'圆环的中心逐渐错开':
+    field>0?'外圈向右拖尾':'外圈向左拖尾'];
+}
+function funnelCaptions(){
+  const p=progress;
+  const left=coma?energyCaption():p===0?'两圈小球，半径不同':p<61?'内外圈都保持圆形':
+    p<=64?'外圈成点，内圈成环':p<99?'外圈展开，内圈收拢':'内圈成点，外圈展开';
+  if(!coma)return [left,p===0?'同一圈，起点等距':p<61?'上下方向收得更快':
+    p<=64?'上下收拢，形成横线':p<99?'横向收窄，纵向展开':'左右收拢，形成竖线'];
+  if(!field)return [left,p<99?'两圈同时向中心收拢':'内外圈一起到达中心'];
+  if(!p)return [left,'同一能量，内外两圈'];
+  if(p<80)return [left,field>0?'左侧小球滑得更快':'右侧小球滑得更快'];
+  return [left,field>0?'外圈向右偏得更多':'外圈向左偏得更多'];
+}
+function show(){
+  cache.forEach(paint);
+  const words=spots?spotCaptions():funnelCaptions();
+  words.forEach((text,i)=>{if(captions[i].textContent!==text)captions[i].textContent=text});
+  slider.value=progress;
+  slider.style.setProperty('--progress',progress+'%');
+  const percent=Number(progress.toFixed(1))+'%';
+  $('#value').textContent=percent;
+  slider.setAttribute('aria-valuetext',percent+'，'+words.join('，'));
+  for(const button of moments){
+    if(Math.abs(Number(button.dataset.step)-progress)<.05)button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
+  }
+}
+function setPlaying(next){
+  cancelAnimationFrame(animation);playing=next;previousTime=0;
+  play.querySelector('span').textContent=playing?'暂停':progress===100?'重播':progress?'继续':spots?'追踪电子':'一起放球';
+  play.querySelector('path').setAttribute('d',playing?'M6 4H10V20H6ZM14 4H18V20H14Z':'M6 4L20 12L6 20Z');
+  if(playing)animation=requestAnimationFrame(tick);
+}
+function tick(now){
+  const ms=previousTime?Math.min(70,now-previousTime):0;
+  previousTime=now;
+  if(hold>0)hold-=ms;
+  else{
+    const next=progress+ms*speed/85;
+    if(progress<firstFocus&&next>=firstFocus){
+      progress=firstFocus;hold=1500;
+    }else progress=Math.min(100,next);
+    show();
+  }
+  if(progress===100)setPlaying(false);
+  else animation=requestAnimationFrame(tick);
+}
+function seek(value){
+  progress=value;hold=0;setPlaying(false);show();
+}
+function describe(){
+  const title=coma?'色差与彗差':'球差与像散';
+  document.title=title+' · SEM Lab';
+  $('h1').textContent=title;
+  $('figure:first-child h2').textContent=coma?'色差':'球差';
+  $('figure:nth-child(2) h2').textContent=coma?'彗差':'像散';
+  descriptions[0].textContent=!coma?'圆漏斗的外圈更陡，内外圈先后收拢。':
+    mono?'能量相同，焦点重合。':'低能焦点近，高能焦点远。';
+  descriptions[1].textContent=spots?(field?'外圈偏移更多，叠成彗星形。':'移到轴上，离轴彗差消失。'):
+    !coma?'椭圆漏斗上下陡、左右缓。':
+    !field?'两侧坡度相同，两圈同步收拢。':
+    field>0?'左陡右缓，外圈向右偏得更多。':'右陡左缓，外圈向左偏得更多。';
+  for(let i=0;i<2;i++)canvases[i].setAttribute('aria-label',descriptions[i].textContent);
+  for(const button of pairs)button.setAttribute('aria-pressed',(button.dataset.pair==='coma')===coma);
+  for(const button of directions)button.setAttribute('aria-pressed',Number(button.dataset.field)===field);
+  for(const button of energyButtons)button.setAttribute('aria-pressed',(button.dataset.energy==='mono')===mono);
+  $('#ringKey').hidden=coma;
+  $('.channels').hidden=$('#spots').hidden=!coma;
+  $('#energyKey .low').hidden=$('#energyKey .high').hidden=mono;
+  $('#spots').setAttribute('aria-pressed',spots);
+  root.classList.toggle('coma',coma);
+  root.classList.toggle('spots',spots);
+  $('#trails').lastChild.textContent=spots?'轮廓':'轨迹';
+  $('#trails').setAttribute('aria-pressed',spots?showRings:trails);
+  firstFocus=coma?80.6:62.8;
+  moments[0].textContent=spots?'物镜出口':'回到起点';
+  moments[1].dataset.step=firstFocus;
+  moments[1].textContent=coma?(mono?'对照位置':'低能聚焦'):'首次收拢';
+  moments[2].textContent=spots?'样品面':coma?'比较落点':'再次收拢';
+  slider.setAttribute('aria-label',spots?'从物镜到样品的截面位置':'小球运动进度');
+  $('footer').textContent=spots?'方框标记理想落点。左图按能量着色，右图按入射半径着色。':
+    coma?'左图用收拢进度类比焦点远近，右图用坡度差类比偏转不对称。':
+    '封底漏斗上的小球可以相互穿过。这里用收拢的先后，类比电子在光轴上不同位置会聚。';
+}
+function switchPair(next){
+  coma=next;spots=false;field=1;mono=false;
+  cancelAnimationFrame(rotation);
+  elevation=views[1].getAttribute('aria-pressed')==='true'?Math.PI/2:.67;
+  views[0].setAttribute('aria-pressed',elevation===.67);
+  leftTracks();rightTracks();describe();layout();seek(0);
+}
+function chooseAngle(view){
+  cancelAnimationFrame(rotation);
+  views.forEach(b=>b.setAttribute('aria-pressed',b===view));
+  if(spots){
+    spots=false;describe();layout();seek(progress);
+  }
+  const from=elevation,to=view.dataset.angle==='top'?Math.PI/2:.67,start=performance.now();
+  if(motion.matches||from===to){elevation=to;layout();return}
+  function turn(now){
+    const k=Math.min(1,Math.max(0,(now-start)/330));
+    elevation=to+(from-to)*(1-k)**3;
+    layout();
+    if(k<1)rotation=requestAnimationFrame(turn);
+  }
+  rotation=requestAnimationFrame(turn);
+}
+play.onclick=()=>{
+  if(progress===100)seek(0);
+  hold=0;setPlaying(!playing);
+};
+slider.oninput=()=>seek(Number(slider.value));
+moments.forEach(b=>b.onclick=()=>seek(Number(b.dataset.step)));
+views.forEach(b=>b.onclick=()=>chooseAngle(b));
+$('#spots').onclick=()=>{
+  if(spots)return;
+  cancelAnimationFrame(rotation);spots=true;
+  views.forEach(b=>b.setAttribute('aria-pressed','false'));
+  describe();layout();seek(100);
+};
+pairs.forEach(b=>b.onclick=()=>{
+  const next=b.dataset.pair==='coma';
+  if(next===coma)return;
+  switchPair(next);
+  if(embedded)window.parent.postMessage(next?'sem-lab:coma':'sem-lab:astig','*');
+  else history.replaceState(null,'',next?'#coma':'#astig');
+});
+directions.forEach(b=>b.onclick=()=>{
+  const next=Number(b.dataset.field);
+  if(next===field)return;
+  field=next;rightTracks();describe();layout();show();
+});
+energyButtons.forEach(b=>b.onclick=()=>{
+  const next=b.dataset.energy==='mono';
+  if(next===mono)return;
+  mono=next;leftTracks();describe();layout();show();
+});
+window.addEventListener('hashchange',()=>switchPair(location.hash==='#coma'));
+$('#trails').onclick=e=>{
+  if(spots)showRings=!showRings;else trails=!trails;
+  e.currentTarget.setAttribute('aria-pressed',spots?showRings:trails);show();
+};
+$('#speed').onclick=e=>{
+  const speeds=[.25,.5,1,1.5,2];
+  speed=speeds[(speeds.indexOf(speed)+1)%speeds.length];
+  e.currentTarget.textContent=speed+'×';
+};
+$('#theme').onclick=()=>{root.classList.toggle('light');updateColors();layout()};
+document.addEventListener('keydown',e=>{
+  if(embedded&&e.key==='Escape'){
+    e.preventDefault();
+    window.parent.postMessage('sem-lab:close-funnels','*');
+  }
+  if(e.code==='Space'&&!e.target.closest('button')){
+    e.preventDefault();if(!e.repeat)play.click();
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false)});
+motion.onchange=()=>{if(motion.matches)setPlaying(false)};
+updateColors();switchPair(coma);
+new ResizeObserver(layout).observe(canvases[0]);
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="旋转观察 SEM 电磁透镜、载流线圈、电子枪与扫描偏转，探索六种像差对电子轨迹、束斑和成像的影响。">
+<meta name="color-scheme" content="dark light">
+<title>SEM Lab · 电子光学实验室</title>
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="electron.css">
+<link rel="stylesheet" href="scan.css">
+<link rel="stylesheet" href="aberration.css">
+</head>
+<body data-mode="lens">
+<svg class="defs" aria-hidden="true"><defs id="icons"></defs></svg>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.25">
+      <ellipse cx="20" cy="20" rx="17" ry="6.6" transform="rotate(-29 20 20)"/>
+      <ellipse cx="20" cy="20" rx="17" ry="6.6" transform="rotate(29 20 20)"/>
+      <ellipse cx="20" cy="20" rx="6.6" ry="17"/>
+      <circle cx="20" cy="20" r="2.35" fill="currentColor" stroke="none"/>
+    </svg>
+    <span>SEM Lab</span><i></i><small>电子光学实验室</small>
+  </div>
+  <nav aria-label="实验场景">
+    <button data-mode="lens" aria-pressed="true"><i data-icon="lens"></i>电磁透镜</button>
+    <button data-mode="coil" aria-pressed="false"><i data-icon="coil"></i>线圈磁场</button>
+    <button data-mode="gun" aria-pressed="false"><i data-icon="gun"></i>热发射电子枪</button>
+    <button data-mode="scan" aria-pressed="false"><i data-icon="scan"></i>扫描偏转</button>
+    <button data-mode="aberration" aria-pressed="false"><i data-icon="aberration"></i>像差实验</button>
+    <div id="indicator"></div>
+  </nav>
+  <div class="utility">
+    <button id="guide" aria-label="原理手册"><i data-icon="book"></i><span>原理手册</span></button>
+    <button id="theme" class="icon" aria-label="切换为浅色"><i data-icon="sun"></i></button>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="三维实验区">
+    <canvas tabindex="0" aria-label="三维模型。拖动或用方向键旋转，滚轮、双指或加减键缩放，Home 复位。"></canvas>
+    <div class="heading">
+      <h1 id="title">电磁透镜</h1>
+      <div id="subtitle" lang="en">Magnetic lens</div>
+    </div>
+    <div class="views" aria-label="观察方向">
+      <button data-view="iso" aria-pressed="true"><i data-icon="cube"></i>立体</button>
+      <button data-view="front" aria-pressed="false">正视</button>
+      <button data-view="top" aria-pressed="false">俯视</button>
+    </div>
+    <svg id="notes" aria-hidden="true"></svg>
+    <div class="only-ab" id="abChoices" role="group" aria-label="选择像差">
+      <button data-ab="sphere">球差</button><button data-ab="energy">色差</button>
+      <button data-ab="astig">像散</button><button data-ab="coma">彗差</button>
+      <button data-ab="curve">场曲</button><button data-ab="distort">畸变</button>
+    </div>
+    <div class="only-ab" id="abMonitor">
+      <div class="ab-output">
+        <div class="row"><strong id="abSection">束斑俯视</strong><span id="abScale"></span></div>
+        <canvas id="abSpot" width="480" height="336" role="img" aria-label="样品上的电子落点分布，中心方框表示指令位置"></canvas>
+        <div class="row ab-data"><span id="abMetric"></span><output id="abValue"></output></div>
+        <div id="abSlice" class="row">
+          <button id="abSlicePlay" aria-label="从物镜向样品移动观察截面" aria-pressed="false"><i data-icon="play"></i></button>
+          <input type="range" min="0" max="100" step="1" id="abPlane" value="100" aria-label="观察截面从物镜到样品的进度">
+          <button id="abEnd" title="将观察截面移到样品面">样品面</button>
+        </div>
+      </div>
+      <div class="ab-output">
+        <div class="row"><strong>模拟成像</strong><button id="abEnlarge" aria-label="放大对比成像"><i data-icon="expand"></i>对比</button></div>
+        <div id="abImageBox">
+          <canvas id="abImage" width="320" height="240" role="img" aria-label="当前像差下的模拟扫描图"></canvas>
+          <span id="abAim" aria-hidden="true"></span>
+        </div>
+        <div class="row ab-data" id="abImageNote"></div>
+      </div>
+    </div>
+    <svg class="only-scan" id="scanVectors" aria-hidden="true">
+      <g class="field"><path/><text>B</text></g>
+      <g class="force"><path/><text>F</text></g>
+    </svg>
+    <div class="only-scan" id="scanMap">
+      <div class="row">样品俯视 <small>mm</small><span id="scanStatus"></span></div>
+      <svg viewBox="-94 -75 188 150" role="img" aria-label="样品上的束斑，向右为正 X，向下为正 Y">
+        <path id="mapGrid" d="M-88 0H88M0 -69V69M84 -3L88 0L84 3M-3 65L0 69L3 65"/>
+        <text x="78" y="-7">X</text><text x="6" y="68">Y</text>
+        <path id="scanFuture"/><path id="scanDone"/>
+        <g id="mapSpot"><circle r="10"/><circle r="4.5"/></g>
+      </svg>
+      <div class="row" id="spotPosition"><span></span><span></span></div>
+    </div>
+    <svg id="flightScene" class="when-track" aria-hidden="true">
+      <defs>
+        <radialGradient id="halo"><stop stop-color="var(--beam)" stop-opacity=".8"/><stop offset="1" stop-color="var(--beam)" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path id="opticAxis"/>
+      <path id="flightFuture" class="predicted"/>
+      <path id="flightPast" class="traveled"/>
+      <g id="vectors">
+        <g id="magnetic" class="field"><path/><text>B</text></g>
+        <g id="velocity" class="beam"><path/><text>v</text></g>
+        <g id="lorentz" class="force"><path/><text>F</text></g>
+      </g>
+      <g id="electronDot">
+        <circle r="23" fill="url(#halo)"/><circle r="9" fill="var(--beam)" stroke="var(--outline)" stroke-width="2"/>
+        <path d="M-4 0H4" stroke="var(--outline)" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="when-track" id="xyInset">
+      <div>俯视投影 <span>XY</span></div>
+      <svg viewBox="-78 -78 156 156" role="img" aria-label="垂直于光轴的横向轨迹，圆心为光轴">
+        <g class="reticle"><circle r="65"/><circle r="32.5"/><path d="M-69 0H69M0 -69V69"/></g>
+        <path id="xyFuture" class="predicted"/><path id="xyPast" class="traveled"/>
+        <g id="localBasis">
+          <path id="spoke"/><path id="tangent"/>
+          <text id="rLabel">+r</text><text id="phiLabel">+φ</text>
+        </g>
+        <circle r="2" fill="var(--sub)"/>
+        <circle id="xyDot" r="4.6" fill="var(--beam)" stroke="var(--outline)" stroke-width="1.7"/>
+      </svg>
+      <div id="radial"></div>
+    </div>
+    <div class="when-track" id="trend">
+      <div>透镜区<span>时间 / ps</span></div>
+      <div id="trendChart">
+        <svg viewBox="0 0 140 164" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="trendTicks"></div>
+        <input type="range" step="any" id="trendScrub" title="左右拖动，慢看力和速度的变化" aria-label="拖动曲线观察透镜区的力和速度">
+      </div>
+    </div>
+    <div hidden id="probe"></div>
+    <div id="pair" hidden><span></span><span></span></div>
+    <svg id="axes" aria-label="坐标方向" viewBox="0 0 68 68">
+      <g color="#fa8175"><line x1="34" y1="34"/><text>X</text></g>
+      <g color="#66dbba"><line x1="34" y1="34"/><text>Y</text></g>
+      <g color="#689efa"><line x1="34" y1="34"/><text>Z</text></g>
+      <circle cx="34" cy="34" r="3" fill="var(--text)"/>
+    </svg>
+    <div class="dock">
+      <div id="flightTransport" class="when-track">
+        <div id="lesson">
+          <div id="equation"></div>
+          <p id="explain"></p>
+        </div>
+        <div class="milestones" role="group" aria-label="暂停在指定位置">
+          <button id="entry">入口</button>
+          <button id="gap">透镜中心</button>
+          <button id="exit">出口</button>
+          <button id="closest">最近轴点</button>
+        </div>
+        <div class="row flight-caption"><span id="flightStatus"></span><span id="flightTime"></span></div>
+        <div class="row timeline">
+          <button class="icon" id="rewind" aria-label="回到入射点"><i data-icon="rewind"></i></button>
+          <button class="icon" id="stepBack" aria-label="后退一个积分步"><i data-icon="back"></i></button>
+          <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="电子飞行时间">
+          <button class="icon" id="stepNext" aria-label="前进一个积分步"><i data-icon="next"></i></button>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="播放和视图">
+        <button id="play" aria-label="暂停运动" class="icon"><i data-icon="pause"></i></button>
+        <button id="speed" aria-label="切换演示速度">1×</button>
+        <span class="rule"></span>
+        <button id="spin" aria-label="自动旋转" aria-pressed="false" class="icon"><i data-icon="orbit"></i></button>
+        <button id="out" aria-label="缩小" class="icon"><i data-icon="minus"></i></button>
+        <button id="in" aria-label="放大" class="icon"><i data-icon="plus"></i></button>
+        <button id="home" aria-label="视角复位" class="icon"><i data-icon="target"></i></button>
+        <span class="rule"></span>
+        <button id="expand" aria-label="专注模式" aria-pressed="false" class="icon"><i data-icon="expand"></i></button>
+      </div>
+      <div class="hint" id="gestureHint"><i data-icon="mouse"></i><span>拖动旋转</span><b>·</b><span id="gesture">滚轮缩放</span></div>
+      <div class="hint only-scan" id="scanKey"><span class="field">B 磁场</span><b>·</b><span class="force">F 磁力</span><b>·</b><span class="beam">电子束</span></div>
+      <div class="hint only-ab" id="abKey"><span class="field"></span><span class="beam"></span><span class="ab-mid"></span></div>
+    </div>
+    <div id="error" role="status">三维画面暂时不可用。请开启浏览器硬件加速后重新加载。
+      <a id="still" href="previews/lens.png">查看实验截图</a></div>
+  </section>
+  <aside aria-label="实验控制">
+    <section class="params">
+      <div class="row section-head">
+        <h2><i data-icon="sliders"></i>实验参数</h2>
+        <button id="reset" aria-label="还原本实验参数"><i data-icon="undo"></i><span>重置</span></button>
+      </div>
+      <div class="coil-mode" id="lensMode" role="group" aria-label="透镜观察对象">
+        <button data-lens="beam" aria-pressed="true">电子束</button>
+        <button data-lens="electron" aria-pressed="false">单电子</button>
+      </div>
+      <div class="only-gun">
+        <div class="comparisons">
+          <button class="compare" id="compare" data-compare="cup" aria-pressed="false"><i data-icon="split"></i>对比杯极</button>
+          <button class="compare" data-compare="anode" aria-pressed="false"><i data-icon="split"></i>对比阳极</button>
+        </div>
+        <button class="row switch" data-toggle="cup">韦内尔特杯<span></span></button>
+        <button class="row switch" data-toggle="anode">带孔阳极<small>+15 kV</small><span></span></button>
+      </div>
+      <div class="only-coil">
+        <div class="coil-mode" role="group" aria-label="磁场来源">
+          <button data-coil="total" aria-pressed="true">12 匝合磁场</button>
+          <button data-coil="single" aria-pressed="false">单匝贡献</button>
+        </div>
+      </div>
+      <div class="only-scan">
+        <div class="coil-mode" role="group" aria-label="偏转方式">
+          <button data-scan="raster" aria-pressed="true">逐行扫描</button>
+          <button data-scan="manual" aria-pressed="false">手动偏转</button>
+        </div>
+        <div id="scanPresets" class="milestones">
+          <button data-drive="x">只开 X</button><button data-drive="y">只开 Y</button><button data-drive="zero">两路归零</button>
+        </div>
+      </div>
+      <div class="only-ab" id="abIntro">
+        <p id="abCause"></p>
+        <div id="abWarp" class="coil-mode" role="group" aria-label="畸变方向">
+          <button data-warp="barrel">桶形</button><button data-warp="pin">枕形</button>
+        </div>
+        <div class="coil-mode" role="group" aria-label="对照条件">
+          <button data-ab-view="current">当前像差</button><button data-ab-view="ideal">理想聚焦</button>
+        </div>
+      </div>
+      <div id="ranges"></div>
+      <div class="only-ab" id="abAdjust">
+        <div id="abFocusStops" class="milestones" role="group" aria-label="焦面位置">
+          <button></button><button></button><button></button>
+        </div>
+        <div id="abFields" class="milestones" role="group" aria-label="观察点位置">
+          <button data-ab-point="center">中心</button><button data-ab-point="edge">右边缘</button><button data-ab-point="corner">右上角</button>
+        </div>
+        <button class="compare" id="abDemo" aria-pressed="false"><i data-icon="play"></i><span>演示调焦</span></button>
+      </div>
+      <div class="only-gun">
+        <p id="observation"></p>
+      </div>
+      <div class="only-coil">
+        <p id="coilSummary">半径 5 mm，匝间距 0.68 mm</p>
+        <a class="compare" href="coil-3d.png" download><i data-icon="download"></i>保存合磁场图 · 5 A</a>
+      </div>
+    </section>
+    <section class="only-ab" id="abDetails">
+      <div class="row">
+        <h2><i data-icon="target"></i>观察要点</h2>
+        <button id="abFunnels" aria-haspopup="dialog" aria-controls="funnelDialog" hidden><i data-icon="split"></i>漏斗对比</button>
+      </div>
+      <p id="abExplain"></p>
+      <div class="row" id="abSample">
+        <span>参考样品</span>
+        <div class="coil-mode" role="group" aria-label="参考样品">
+          <button data-specimen="array">点阵</button><button data-specimen="beads">微球</button>
+        </div>
+      </div>
+    </section>
+    <section class="only-scan" id="scanReadings">
+      <div id="scanSweep">
+        <div class="row section-head"><h2><i data-icon="chart"></i>扫描电流</h2><span id="lineNumber"></span></div>
+        <div id="waves">
+          <div class="row scan-x"><span>X 快扫</span><span id="readX"></span></div>
+          <svg viewBox="0 -32 264 170" preserveAspectRatio="none" aria-hidden="true">
+            <path id="waveGrid" d="M0 22H264M0 107H264"/>
+            <path class="scan-x"/><path class="scan-y"/>
+            <path d="M0 0V44M0 85V129" id="waveCursor"/>
+            <circle class="scan-x" r="3.5"/><circle class="scan-y" r="3.5"/>
+          </svg>
+          <div class="row scan-y"><span>Y 慢扫</span><span id="readY"></span></div>
+          <input type="range" min="0" max="1" step="any" id="scanScrub" aria-label="拖动扫描电流波形查看帧内进度" title="拖动曲线暂停，左右键微调">
+        </div>
+        <div class="milestones">
+          <button id="scanStart">帧起点</button><button id="prevLine">上一行</button><button id="nextLine">下一行</button>
+        </div>
+      </div>
+      <div class="row" id="scanField"><span class="field">中心磁场 B</span><span></span></div>
+      <div class="row" id="scanAngle"><span>偏转角</span><span></span></div>
+      <p id="scanLesson"></p>
+    </section>
+    <section class="when-track" id="flightInfo">
+      <div class="row">
+        <h2><i data-icon="vector"></i>矢量分解</h2><span id="axial"></span>
+      </div>
+      <div id="vectorMode" class="coil-mode" role="group" aria-label="选择三维箭头">
+        <button data-vector="auto" aria-pressed="true" title="跟随运动阶段标亮关键分量">联动</button>
+        <button data-vector="B" aria-pressed="false">磁场</button>
+        <button data-vector="v" aria-pressed="false">速度</button>
+        <button data-vector="F" aria-pressed="false">磁力</button>
+        <button data-vector="all" aria-pressed="false" title="查看三个完整矢量">合量</button>
+      </div>
+      <div id="readings">
+        <table id="components" aria-label="电子所在位置的有符号分量">
+          <thead><tr><th>分量</th><th>轴向 z</th><th>径向 r</th><th>环向 φ</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="magnitudes" hidden>
+          <div class="row"><span class="field">B　磁感应强度</span><span id="electronField"></span></div>
+          <div class="row"><span class="beam">v　速率</span><span id="electronSpeed"></span></div>
+          <div class="row"><span class="force">F　洛伦兹力</span><span id="electronForce"></span></div>
+        </div>
+      </div>
+      <p id="directions">+z 沿入射方向，+r 远离光轴，+φ 从上往下看为顺时针。</p>
+    </section>
+    <section class="layers">
+      <h2><i data-icon="layers"></i>显示图层</h2>
+      <button class="row switch when-track" data-toggle="vectors"><i data-icon="vector"></i>显示箭头<small>仅示方向</small><span></span></button>
+      <button class="row switch only-scan" data-toggle="currents"><i data-icon="coil"></i>绕组电流方向<span></span></button>
+      <button class="row switch" data-toggle="field"><i class="field" data-icon="wave"></i><em>磁感线</em><span></span></button>
+      <button class="row switch" data-toggle="beam"><i class="beam" data-icon="ray"></i><em>电子轨迹</em><span></span></button>
+      <button class="row switch" data-toggle="cut"><i data-icon="cut"></i><em>剖切视图</em><span></span></button>
+      <button class="row switch" data-toggle="notes"><i data-icon="tag"></i>结构标注<span></span></button>
+    </section>
+    <section class="measure">
+      <div class="row section-head">
+        <h2><i data-icon="chart"></i><span id="plotTitle">轴上磁场</span></h2>
+        <output id="reading"></output>
+      </div>
+      <div id="graph" tabindex="0" role="slider" aria-label="沿光轴查看数值">
+        <svg viewBox="0 0 284 92" preserveAspectRatio="none">
+          <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="currentColor" stop-opacity=".33"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".01"/>
+          </linearGradient></defs>
+          <path id="grid" d="M0 7H284 M0 44H284 M0 81H284 M71 7V81 M142 7V81 M213 7V81"/>
+          <path id="area" fill="url(#shade)"/><path id="alternate" fill="none" stroke="var(--alt)" stroke-dasharray="4 3" stroke-width="2"/><path id="curve" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line id="cursor" y1="6" y2="82" stroke="currentColor" stroke-dasharray="3 3"/>
+          <circle id="marker" r="4.2" fill="currentColor" stroke="var(--panel)" stroke-width="1.5"/>
+        </svg>
+        <div id="ticks"><span></span><span></span><span></span></div>
+      </div>
+      <div class="row result"><span id="metric"></span><strong id="value"></strong></div>
+    </section>
+  </aside>
+</main>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <div class="row"><h2 id="manualTitle"><i data-icon="book"></i>原理手册</h2>
+    <button class="icon" id="close" aria-label="关闭手册"><i data-icon="x"></i></button></div>
+  <article></article>
+</dialog>
+<dialog id="abComparison" aria-labelledby="abCompareTitle">
+  <div class="row"><h2 id="abCompareTitle">成像对比</h2>
+    <button class="icon" id="abClose" aria-label="关闭成像对比"><i data-icon="x"></i></button></div>
+  <div class="ab-pair">
+    <figure><figcaption>理想聚焦</figcaption><canvas width="480" height="360" role="img" aria-label="理想聚焦参考图"></canvas></figure>
+    <figure><figcaption id="abActual"></figcaption><canvas width="480" height="360" role="img" aria-label="当前参数模拟图"></canvas></figure>
+  </div>
+</dialog>
+<dialog id="funnelDialog" aria-labelledby="funnelTitle">
+  <div class="row">
+    <h2 id="funnelTitle">球差与像散 · 漏斗对比</h2>
+    <a href="funnels.html" target="_blank" rel="noopener" aria-label="在新窗口打开漏斗对比" title="在新窗口打开"><i data-icon="expand"></i></a>
+    <button class="icon" id="funnelClose" aria-label="关闭漏斗对比"><i data-icon="x"></i></button>
+  </div>
+  <iframe title="双漏斗同步小球实验"></iframe>
+</dialog>
+<div id="notice" role="status"></div>
+<script src="vendor/three.min.js"></script>
+<script src="data/lens.js"></script><script src="data/coil.js"></script><script src="data/gun.js"></script>
+<script src="optics.js"></script><script src="instruments.js"></script><script src="paths.js"></script>
+<script src="trend.js"></script><script src="components.js"></script><script src="electron.js"></script>
+<script src="scan-optics.js"></script><script src="scan.js"></script><script src="scan-scene.js"></script>
+<script src="aberration-optics.js"></script><script src="aberration-image.js"></script>
+<script src="aberration-scene.js"></script><script src="aberration.js"></script>
+<script src="stage.js"></script><script src="lab.js"></script>
+</body>
+</html>
