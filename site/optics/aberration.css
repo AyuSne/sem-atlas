@@ -1,0 +1,148 @@
+body:not([data-mode=aberration]) .only-ab{display:none!important}
+body[data-mode=aberration] :is(.measure,#gestureHint){display:none}
+body[data-mode=aberration] aside{--space:clamp(12px,1.8vh,20px);margin-top:clamp(12px,2.6vh,29px);max-height:calc(100% - clamp(24px,5.2vh,58px))}
+body[data-mode=aberration] :is(.heading,.views){top:calc(var(--pad) + 2px)}
+body[data-mode=aberration] .views{right:calc(100% - 2 * var(--ab-center) + 12px)}
+body[data-mode=aberration] .dock{left:var(--ab-center);gap:9px}
+body[data-mode=aberration] .switch{height:clamp(32px,3.95vh,40px)}
+body[data-mode=aberration] .section-head{margin-bottom:10px}
+body[data-mode=aberration] .control+.control{margin-top:7px}
+body[data-mode=aberration] .control input{margin-top:2px}
+body[data-mode=aberration] .control .bounds{display:none}
+body[data-mode=aberration] .coil-mode{margin-bottom:10px}
+body[data-mode=aberration] #ranges{margin-top:9px}
+#ranges .control:has(#abFocus) input{background:linear-gradient(90deg,transparent calc(50% - 1px),var(--sub) 50%,transparent calc(50% + 1px)) center/100% 12px no-repeat,linear-gradient(to right,var(--line2),var(--line2)) center/100% 4px no-repeat}
+#abChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#abChoices button{min-height:35px;border:1px solid var(--line2);font-weight:530}
+#abChoices button[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+#abCause,#abExplain{line-height:1.65;font-size:13px;color:var(--sub);text-wrap:pretty}
+#abCause{margin:11px 0;color:var(--text)}
+#abExplain{margin:7px 0 11px}
+#abSample{font-size:13px}
+#abSample .coil-mode{margin:0;min-width:58%}
+#abSample .coil-mode button{min-height:29px}
+#abAdjust .milestones{margin:8px 0 0;gap:6px}
+#abDemo{margin-top:9px;height:36px}
+#abDemo svg{width:15px;height:15px}
+#abKey{gap:15px;font-size:13px;color:var(--text)}
+#abKey span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#abKey span:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ab-mid{color:var(--alt)}
+#abMonitor{position:absolute;display:grid;right:15px;top:50%;transform:translateY(-50%);width:var(--ab-size);gap:14px}
+.ab-output{background:color-mix(in srgb,var(--top) 94%,transparent);border:1px solid var(--line2);border-radius:14px;padding:0 12px;min-width:0}
+.ab-output strong{font-weight:560}
+.ab-output>.row:first-child{min-height:40px;font-size:14px}
+.ab-data,#abScale,#abEnlarge{font-size:12px;color:var(--sub)}
+.ab-data{min-height:34px;gap:4px}
+#abValue{font-size:13px;color:var(--accent)}
+#abSlice{border-top:1px solid var(--line);gap:7px;min-height:38px}
+#abSlice button{height:34px;flex:none;font-size:12px}
+#abSlicePlay{width:25px}
+#abSlicePlay svg{width:15px;height:15px;fill:currentColor}
+#abPlane{min-width:0;margin:0}
+#abSlice button:hover{color:var(--accent)}
+#abImageNote{justify-content:center}
+#abEnlarge{height:35px;padding-inline:5px;gap:5px}
+#abEnlarge svg{width:14px;height:14px}
+#abMonitor canvas,.ab-pair canvas{display:block;width:100%;height:auto;border-radius:6px;background:#0b131e}
+#abImageBox{position:relative}
+#abImageBox.selectable{cursor:crosshair;touch-action:none}
+#abAim{position:absolute;transform:translate(-50%,-50%);width:17px;height:17px;border-radius:50%;border:1.8px solid #58eed7;pointer-events:none;box-shadow:0 0 0 1px #071119}
+#abAim:before,#abAim:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:7px;height:1.6px;background:#58eed7}
+#abAim:after{transform:translate(-50%,-50%) rotate(90deg)}
+#abComparison{width:min(950px,95vw)}
+.ab-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 20px 20px}
+.ab-pair figure{margin:0}
+.ab-pair figcaption{margin-bottom:8px;color:var(--sub)}
+#abComparison>.row{padding:10px 18px 6px 20px}
+#abFunnels{font-size:13px;color:var(--accent);background:var(--tint);padding:7px 10px;gap:6px}
+#abFunnels:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+#abFunnels svg{width:15px;height:15px}
+#funnelDialog{width:min(1050px,96vw);max-height:95dvh;overflow:hidden}
+#funnelDialog>.row{padding:7px 14px 7px 20px;gap:6px}
+#funnelDialog a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;color:var(--sub);border-radius:8px;margin-left:auto}
+#funnelDialog a:hover{background:var(--raised);color:var(--text)}
+#funnelDialog iframe{border:0;display:block;width:100%;height:min(710px,calc(95dvh - 56px))}
+@media(max-width:760px){
+ #funnelDialog>.row{padding:6px 8px 6px 13px}
+ #funnelTitle{font-size:14px}
+ #abFunnels{min-height:41px}
+}
+#stage.ab-stacked #abMonitor{grid-template-columns:1fr 1fr;gap:10px;top:auto;bottom:122px;right:50%;transform:translateX(50%);width:calc(var(--ab-size)*2 + 10px)}
+#stage.ab-stacked #abImageNote{min-height:60px;text-align:center}
+#stage.ab-stacked #abSlice{gap:3px}
+#stage.ab-stacked #abEnd{font-size:11px}
+#stage.ab-stacked #abSpot{aspect-ratio:4/3;object-fit:contain}
+#stage.ab-stacked .ab-output{padding-inline:8px;border-radius:11px}
+#stage.ab-stacked .ab-output>.row:first-child{min-height:32px;font-size:12px}
+#stage.ab-stacked .ab-data{min-height:29px}
+#stage.ab-stacked :is(.ab-data,#abScale,#abValue,#abEnlarge){font-size:11px}
+#stage.ab-stacked #abEnlarge{height:32px;padding:0}
+#stage.ab-stacked #axes{display:none}
+#stage.lost #abMonitor canvas{opacity:1}
+#stage.lost #abMonitor{pointer-events:none}
+@media(hover:hover){
+ #abChoices button:hover,#abEnlarge:hover{background:var(--raised);color:var(--text)}
+}
+@media(max-width:1270px){
+ nav{gap:clamp(8px,1.1vw,14px)}
+ .brand small,.brand i{display:none}
+}
+@media(max-width:1060px){
+ nav button{font-size:14px;padding-inline:3px;gap:6px}
+ #guide span{display:none}
+ body[data-mode=aberration] .heading{left:17px}
+ body[data-mode=aberration] #title{font-size:23px}
+ body[data-mode=aberration] #subtitle{font-size:12px}
+ body[data-mode=aberration] #axes{width:49px;left:7px}
+}
+@media(min-width:761px) and (max-width:940px){
+ nav i[data-icon]{display:none}
+}
+@media(min-width:761px) and (max-height:925px){
+ body[data-mode=aberration] aside{--space:clamp(8px,calc(4vh - 21px),15px);margin-top:10px;max-height:calc(100% - 20px)}
+ body[data-mode=aberration] .control+.control{margin-top:3px}
+ body[data-mode=aberration] .switch,body[data-mode=aberration] :is(.coil-mode button,#abChoices button){min-height:30px;height:30px}
+ #abCause,#abExplain{margin:6px 0}
+ #abAdjust .milestones,#abDemo{margin-top:6px}
+}
+@media(min-width:761px) and (max-width:1030px){
+ body[data-mode=aberration] main{min-height:625px}
+}
+@media(max-width:760px){
+ nav{gap:1px}
+ nav i[data-icon]{display:none}
+ #guide span{display:inline}
+ body[data-mode=aberration] aside{margin:0 12px 16px;max-height:none;--space:16px}
+ body[data-mode=aberration] #stage{height:clamp(696px,86svh,854px)}
+ body[data-mode=aberration].focus #stage{height:100dvh;min-height:610px}
+ body[data-mode=aberration] #title{font-size:21px}
+ body[data-mode=aberration] #subtitle{font-size:11px}
+ body[data-mode=aberration] :is(.switch,#abDemo,#abSample button,#abAdjust .milestones button){min-height:41px}
+ body[data-mode=aberration] .dock{gap:6px}
+ #abChoices{position:absolute;top:70px;left:12px;right:12px;grid-template-columns:repeat(6,1fr);gap:4px;z-index:1}
+ #abChoices button{background:var(--top);height:39px;font-size:13px}
+ #abKey{gap:10px;font-size:12px}
+ #abCause{margin-top:0}
+ #stage.ab-stacked #abMonitor{bottom:96px}
+ .ab-pair{grid-template-columns:1fr}
+}
+@media(max-width:654px){
+ body[data-mode=aberration] .views{right:14px}
+}
+@media(max-width:420px){
+ nav button{font-size:13px;padding-inline:2px}
+ #abKey{font-size:11px}
+}
+@media(max-width:350px){
+ nav button{font-size:12px;padding:0}
+ body[data-mode=aberration] #subtitle{max-width:132px;font-size:10px}
+}
+@media(min-width:761px) and (max-height:790px){
+ body[data-mode=aberration] .section-head{margin-bottom:6px}
+ body[data-mode=aberration] .coil-mode,body[data-mode=aberration] .milestones{margin-bottom:5px}
+ body[data-mode=aberration] #ranges{margin-top:5px}
+ body[data-mode=aberration] .switch{height:30px}
+ #abDemo{height:32px}
+}
+body[data-mode=aberration] #abFields button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--tint)}
