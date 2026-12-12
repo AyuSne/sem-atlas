@@ -10,9 +10,11 @@
 <link rel="stylesheet" href="electron.css">
 <link rel="stylesheet" href="scan.css">
 <link rel="stylesheet" href="aberration.css">
+<link rel="stylesheet" href="devices/navigation.css">
 </head>
 <body data-mode="lens">
 <svg class="defs" aria-hidden="true"><defs id="icons"></defs></svg>
+<div id="families"></div><dialog id="allDevices" aria-label="三维设备目录"></dialog>
 <header>
   <div class="brand">
     <svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.25">
@@ -31,7 +33,7 @@
     <button data-mode="aberration" aria-pressed="false"><i data-icon="aberration"></i>像差实验</button>
     <div id="indicator"></div>
   </nav>
-  <div class="utility">
+  <div class="utility"><button id="deviceTwin">精细实验</button>
     <button id="guide" aria-label="原理手册"><i data-icon="book"></i><span>原理手册</span></button>
     <button id="theme" class="icon" aria-label="切换为浅色"><i data-icon="sun"></i></button>
   </div>
@@ -352,6 +354,7 @@
 <script src="scan-optics.js"></script><script src="scan.js"></script><script src="scan-scene.js"></script>
 <script src="aberration-optics.js"></script><script src="aberration-image.js"></script>
 <script src="aberration-scene.js"></script><script src="aberration.js"></script>
+<script src="devices/catalog.js"></script><script src="devices/chrome.js"></script>
 <script src="stage.js"></script><script src="lab.js"></script>
 </body>
 </html>
