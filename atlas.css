@@ -87,3 +87,11 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:365px){:root{--pad:12px}.brand{font-size:16px}.brand img{width:26px} .tools button{min-width:38px}}
 @media(pointer:coarse){button,.square,.option,.tools button{min-height:44px}.tools button,.square{min-width:44px}input[type=range]{height:32px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+.boot,.loading{display:grid;place-content:center;justify-items:center;gap:12px;min-height:60svh;padding:24px;color:var(--sub);text-align:center}
+.labStage{position:relative}
+.labStage .loading:not([hidden]){position:absolute;inset:0}
+#optics[inert]{visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .boot,.loading{animation:waiting .16s var(--ease) .14s backwards}
+ @keyframes waiting{from{opacity:0}to{opacity:1}}
+}

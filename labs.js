@@ -62,13 +62,30 @@ function lab(key){
  if(Object.hasOwn(opticsList,key)){
    const theme=()=>isDark()?'dark':'light';
    main.innerHTML=`<div class="labnav"><a href="#lab">${icon('ChevronLeft')}全部实验</a><a id="readExperiment" href="#learn/${opticsList[key][2]}">${icon('BookOpen')}配套课程</a></div>
-   <iframe title="三维电子光学实验室" id="optics" src="optics/index.html?${theme()}#${key}"></iframe>`;
-   const frame=$('#optics');
+   <div class="labStage" aria-busy="true"><div class="loading" role="status"><strong>正在准备${opticsList[key][0]}…</strong><button id="reloadLab" class="btn" hidden>重新载入</button></div>
+   <iframe title="三维电子光学实验室" id="optics" inert src="optics/index.html?${theme()}#${key}"></iframe></div>`;
+   const frame=$("#optics");
+   const status=$('.loading'),retry=$('#reloadLab');
+   function delayed(){
+    if(!frame.inert)return;
+    $('strong',status).textContent='实验还没准备好。可以稍后再试，或先读配套课程。';
+    retry.hidden=false;
+   }
+   const timer=setTimeout(delayed,12000);
+   onEnd(()=>clearTimeout(timer));
+   retry.onclick=()=>render();
+   listen(frame,'error',delayed);
    themeEffect=()=>frame.contentWindow.postMessage({atlasLight:!isDark()},'*');
    listen(window,'message',e=>{
      if(e.source!==frame.contentWindow||e.data?.atlas!=='optics')return;
      const k=e.data.track?'electron':e.data.mode;
      if(!Object.hasOwn(opticsList,k))return;
+     if(frame.inert){
+       clearTimeout(timer);status.hidden=true;
+       frame.inert=false;frame.parentElement.setAttribute('aria-busy','false');
+       if(frame.src.split('?')[1].split('#')[0]!==theme())themeEffect();
+       animate(frame,[{opacity:.75},{opacity:1}],165);
+     }
      $('#readExperiment').href='#learn/'+opticsList[k][2];
      if(topic!==k){history.replaceState(null,'','#lab/'+k);topic=k}
    });
