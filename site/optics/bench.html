@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>SEM Atlas · 三维设备实验室</title>
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="devices/navigation.css">
+<link rel="stylesheet" href="devices/bench.css">
+</head>
+<body class="precision">
+<div id="families"></div>
+<dialog id="allDevices" aria-label="三维设备目录"></dialog>
+<header>
+<nav aria-label="设备"></nav>
+<div class="utility"><button id="deviceTwin" hidden></button>
+<button id="guide" title="原理手册" aria-label="原理手册"><i data-icon="book"></i><span>原理手册</span></button>
+<button id="theme" class="icon" aria-label="切换明暗"><i data-icon="sun"></i></button></div>
+</header>
+<main>
+<section id="stage" aria-label="三维设备">
+<canvas id="model" tabindex="0" aria-label="拖动旋转，双指或滚轮缩放，方向键旋转，Home 复位"></canvas>
+<canvas id="sketch" tabindex="0" aria-label="结构投影与计算轨迹" hidden></canvas>
+<svg id="notes" aria-hidden="true"></svg>
+<div id="split" hidden><b>参照</b><b>当前</b></div>
+<div class="heading"><h1 id="title"></h1><div id="subtitle"></div><small id="quality" hidden>软件投影 · 简化轮廓</small></div>
+<div class="views">
+ <button data-face="iso" aria-pressed="true"><i data-icon="cube"></i>立体</button><button data-face="front">正视</button><button data-face="top">俯视</button>
+</div>
+<canvas id="compass" width="260" height="142" aria-label="空间轴向与比例尺"></canvas>
+<div id="readingBox"><b></b><span></span></div>
+<button id="overlay" hidden aria-label="放大截面"></button><button id="livePlot" aria-label="放大实验读数" hidden></button>
+<div class="dock">
+  <div class="toolbar">
+    <button id="play" class="icon" aria-label="播放"><i data-icon="play"></i></button>
+    <button id="speed" aria-label="播放速度">1×</button>
+    <input type="range" aria-label="时间与位置" id="time" min="0" max="1000" step="1" value="330">
+    <output id="phase" for="time"></output>
+    <button id="spin" class="icon" aria-label="自动旋转"><i data-icon="orbit"></i></button>
+    <button id="out" class="icon" aria-label="缩小"><i data-icon="minus"></i></button>
+    <button id="in" class="icon" aria-label="放大"><i data-icon="plus"></i></button>
+    <button id="home" class="icon" aria-label="复位视角"><i data-icon="target"></i></button>
+    <button id="expand" class="icon" aria-label="专注模式"><i data-icon="expand"></i></button>
+  </div>
+</div>
+</section>
+<aside aria-label="实验条件与读数">
+<div id="tabs" role="group" aria-label="仪器面板">
+<button data-tab="settings">参数</button><button data-tab="parts">结构</button><button data-tab="tracking">追踪</button><button data-tab="survey">测量</button><button data-tab="compare">对照</button><button data-tab="readings">读数</button>
+</div>
+<div id="panels"></div>
+<div id="outputs">
+<section id="metric"></section>
+<section id="plots"></section>
+<section id="images"></section>
+<section id="footer"><p id="limits"></p><button class="compare" id="readMore"><i data-icon="book"></i>原理与观察步骤</button></section>
+</div>
+</aside>
+</main>
+<dialog id="manual" aria-label="原理与观察步骤"><div class="row"><h2><i data-icon="book"></i>原理手册</h2><button id="close" class="icon" aria-label="关闭"><i data-icon="x"></i></button></div><article></article></dialog>
+<dialog id="detail" aria-label="放大查看"></dialog>
+<div id="notice" role="status"></div>
+<script src="vendor/three.min.js"></script>
+<script src="data/lens.js"></script>
+<script src="optics.js"></script><script src="scan-optics.js"></script>
+<script src="devices/catalog.js"></script><script src="devices/chrome.js"></script><script src="devices/manuals.js"></script>
+<script src="devices/core.js"></script><script src="devices/surface.js"></script>
+<script src="devices/metal.js"></script><script src="devices/renderer.js"></script>
+<script src="devices/magnetic.js"></script>
+<script src="devices/sources.js"></script>
+<script src="devices/lenses.js"></script>
+<script src="devices/objective.js"></script>
+<script src="devices/aperture.js"></script>
+<script src="devices/steering.js"></script>
+<script src="devices/raster.js"></script>
+<script src="devices/multipoles.js"></script>
+<script src="devices/correctors.js"></script>
+<script src="devices/collectors.js"></script>
+<script src="devices/annular.js"></script>
+<script src="devices/separator.js"></script>
+<script src="devices/energy.js"></script>
+<script src="devices/spectrometers.js"></script>
+<script src="devices/meter.js"></script>
+<script src="devices/calibration.js"></script>
+<script src="devices/mechanics.js"></script>
+<script src="devices/chamber.js"></script>
+<script src="devices/rotors.js"></script>
+<script src="devices/vacuum.js"></script>
+<script src="devices/column.js"></script>
+<script src="devices/response.js"></script>
+<script src="devices/environment.js"></script>
+<script src="devices/plots.js"></script><script src="devices/controls.js"></script>
+<script src="devices/stage.js"></script><script src="devices/main.js"></script>
+</body></html>

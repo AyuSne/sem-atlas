@@ -7,33 +7,36 @@ const optics = (() => {
     const i = Math.floor(x), j = Math.floor(y), a=x-i, b=y-j;
     return (1-a)*((1-b)*table[i][j]+b*table[i][j+1])+a*((1-b)*table[i+1][j]+b*table[i+1][j+1]);
   }
-  function fieldAt(x,y,z) {
+  function fieldAt(x,y,z,out=[0,0,0]) {
     const r=Math.hypot(x,y);
     const br=sample(LENS.br,r,z)/Math.max(1e-10,r);
-    return [x*br,y*br,sample(LENS.bz,r,z)];
+    out[0]=x*br;out[1]=y*br;out[2]=sample(LENS.bz,r,z);return out;
   }
   // 以路径弧长作为自变量，四阶 Runge–Kutta 积分相对论洛伦兹方程。
   function trace(radius, current, kv, record=false) {
     const voltage = kv*1000;
     const k = -current*.001*c/Math.sqrt(voltage*(voltage+2*rest));
-    function slope([x,y,z,u,v,w]) {
-      const [bx,by,bz]=fieldAt(x,y,z);
-      return [u,v,w,k*(v*bz-w*by), k*(w*bx-u*bz), k*(u*by-v*bx)];
+    const state=[radius,0,-14.5,0,0,1],field=[0,0,0];
+    const a=new Float64Array(6),b=new Float64Array(6),d=new Float64Array(6),e=new Float64Array(6);
+    function slope(out,delta,scale){
+      fieldAt(state[0]+scale*delta[0],state[1]+scale*delta[1],state[2]+scale*delta[2],field);
+      const u=state[3]+scale*delta[3],v=state[4]+scale*delta[4],w=state[5]+scale*delta[5];
+      out[0]=u;out[1]=v;out[2]=w;
+      out[3]=k*(v*field[2]-w*field[1]);out[4]=k*(w*field[0]-u*field[2]);out[5]=k*(u*field[1]-v*field[0]);
     }
-    let state=[radius,0,-14.5,0,0,1], best=radius, focus=null, error=0;
+    let best=radius, focus=null, error=0;
     const points=[], h=.04, samples=[];
     let intercepted=false;
     for (let i=0;i<=850;i++) {
       const [x,y,z,u,v,w]=state, r=Math.hypot(x,y);
       if(z>14.5)break;
       if(Math.abs(z)<=5.6 && r>=1.6){intercepted=true;break}
-      if(record)samples.push(state);
+      if(record)samples.push(state.slice());
       else if(i%2===0) points.push([x,y,z]);
       if(z>0 && r<best) { best=r; focus=z; }
       error=Math.max(error,Math.abs(1-Math.hypot(u,v,w)));
-      const step=(f,a)=>state.map((q,j)=>q+f[j]*a);
-      const a=slope(state), b=slope(step(a,h/2)), d=slope(step(b,h/2)), e=slope(step(d,h));
-      state=state.map((q,j)=>q+(a[j]+2*b[j]+2*d[j]+e[j])*h/6);
+      slope(a,state,0);slope(b,a,h/2);slope(d,b,h/2);slope(e,d,h);
+      for(let j=0;j<6;j++)state[j]+=(a[j]+2*b[j]+2*d[j]+e[j])*h/6;
     }
     if(record){
       const speed=c*Math.sqrt(1-(1+voltage/rest)**-2);
@@ -85,5 +88,5 @@ const optics = (() => {
     const gun=configuration(s);
     return {gun,alt:configuration(s,true),profile:gun.profile.map(x=>x/1000),range:[-4,12]};
   }
-  return {compute,trace,particleAt,cylindrical};
+  return {compute,trace,particleAt,cylindrical,fieldAt};
 })();

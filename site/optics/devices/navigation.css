@@ -1,0 +1,51 @@
+#families{flex:none;display:flex;align-items:stretch;justify-content:center;gap:clamp(8px,1.8vw,30px);padding:0 var(--pad);background:var(--top);border-bottom:1px solid var(--line);height:48px}
+.famStrip{display:flex;align-items:stretch;gap:clamp(10px,1.45vw,26px);overflow-x:auto;scrollbar-width:none;min-width:0}
+#families button{font-size:14px;flex:none;position:relative;border-radius:0;padding:0 3px}
+#families .famStrip button[aria-pressed=true]{color:var(--accent);font-weight:620}
+#families .famStrip button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:1px;right:1px;height:2px;background:var(--accent)}
+#deviceList{color:var(--text);flex:none}
+#deviceList b{font-weight:600}
+#deviceList::after{content:"";display:block;width:1px;height:16px;background:var(--line2);margin-left:9px}
+#allDevices{width:min(790px,94vw);margin:auto}
+#allDevices>.row{z-index:3}
+.dirBody{padding:8px 24px 24px}
+.dirBody section{display:flex;align-items:baseline;gap:18px;padding:12px 0}
+.dirBody section+section{border-top:1px solid var(--line)}
+.dirBody h3{margin:0;display:flex;gap:9px;font-size:14px;font-weight:550;flex:none;align-items:center}
+.dirBody h3 i{color:var(--accent)}
+.dirBody section>div{display:flex;gap:4px 8px;flex-wrap:wrap}
+.dirBody button{padding:9px;font-size:14px}
+.dirBody button:hover{background:var(--raised)}
+.dirBody button[aria-pressed=true]{background:var(--tint)}
+body.focus #families{display:none}
+#deviceTwin{font-size:13px;color:var(--accent);font-weight:560;padding:7px 11px;background:var(--tint)}
+body:has(#families){--head:56px}
+body:has(#families) .utility{gap:12px}
+body:has(#families) .brand small,body:has(#families) .brand i{display:none}
+@media(max-width:1120px){
+ body:has(#families) .brand{display:none}
+ body:has(#families) header{justify-content:flex-end}
+ body:has(#families) header nav{left:var(--pad);transform:none}
+}
+@media(max-width:970px){
+ body:has(#families) #guide span{display:none}
+ body:has(#families) nav i{display:none}
+ body:has(#families) nav{gap:10px}
+}
+@media(max-width:760px){
+ #families{height:42px;padding:0 10px;gap:5px;justify-content:start}
+ #families button{font-size:13px}
+ #deviceList{gap:4px}
+ #deviceList::after{margin-left:4px}
+ .dirBody{padding:0 12px 12px}
+ .dirBody section{display:block;padding:10px 0}
+ .dirBody section>div{margin-top:4px}
+ .dirBody h3{margin-left:8px}
+ body:has(#families){--head:46px}
+ body:has(#families) header{padding:0 8px;gap:5px}
+ body:has(#families) header nav{position:relative;left:0;bottom:0;height:100%;width:auto;flex:1;justify-content:start;overflow-x:auto;scrollbar-width:none}
+ body:has(#families) header nav button{flex:none}
+ body:has(#families) .utility{gap:4px}
+ #deviceTwin{padding:6px 7px;font-size:12px}
+ body:has(#families) .utility .icon,body:has(#families) #guide{width:30px;height:38px;padding:0}
+}

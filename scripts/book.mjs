@@ -48,7 +48,7 @@ canvas{width:50%;height:176px;flex:none;border-radius:8px}figcaption{color:#304d
 <section id="manual"><header><a href="#cover">SEM Atlas　/　返回总目录</a><a href="https://ayusne.github.io/sem-atlas/#lab">进入实验室 ↗</a></header>
 <h2>实验手册</h2><p>每张图都截取自实验的初始条件。点右上角的实验编号，在线改变条件，检验自己的预测。离线时打开同目录下的 index.html，按路线和标题查找。</p>
 <div class="contents">${directory}</div></section>${manual}
-<script src="core.js"></script><script src="alloy.js"></script><script src="samples.js"></script><script src="experiments.js"></script><script src="labs.js"></script><script src="studio.js"></script>
+<script src="core.js"></script><script src="alloy.js"></script><script src="samples.js"></script><script src="experiments.js"></script><script src="optics/devices/catalog.js"></script><script src="labs.js"></script><script src="studio.js"></script>
 <script>
 function paintBook(){
  document.querySelectorAll('figure').forEach((el,i)=>{

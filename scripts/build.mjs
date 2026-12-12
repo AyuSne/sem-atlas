@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {alloy} from './alloy.mjs';
 import {guides} from './guides.mjs';
+import {devices,deviceAsset} from './devices.mjs';
 import {studio} from './studio.mjs';
 import {book} from './book.mjs';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
@@ -35,7 +36,8 @@ for(const file of ['basics','imaging','practice']){
    }
  }
 }
-cpSync('site','dist',{recursive:true,filter:f=>!f.includes('/physics')&&!/\/studio\/\w+\.js$/.test(f)&&!f.includes('.DS_Store')});
+cpSync('site','dist',{recursive:true,filter:f=>deviceAsset(f.replaceAll('\\','/'))&&!f.includes('/physics')&&!/\/studio\/\w+\.js$/.test(f)&&!f.includes('.DS_Store')});
+devices();
 for(const name of ['LICENSE','NOTICE.md'])cpSync(name,'dist/'+name);
 writeFileSync('dist/.nojekyll','');
 writeFileSync('dist/alloy.js',alloy());

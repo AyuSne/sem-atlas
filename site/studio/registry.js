@@ -92,6 +92,10 @@ function directory(groups){
  <div class="showpiece"><div><h2>一幅图像怎样诞生？</h2><p>暂停一次扫描，沿着坐标找到贡献灰度的电子。再换一个探测器，看看同一处样品会变成什么样。</p>
  <div class="row">${jump('#lab/journey','开始逐点扫描')}${lead==='journey'?jump('#lab/column','沿镜筒追踪','ghost'):jump(labHash(lead),'继续 · '+workshop[lead].title,'ghost')}</div></div>
  <a href="#lab/journey" aria-label="进入逐点成像"><canvas></canvas></a></div>
+ <div class="entry3d"><div><h2>三维设备实验室</h2><p>拆开器件，看一颗电子怎样穿过镜筒。沿着光轴测场，或组装一台电镜。</p></div>
+ ${jump('#lab/'+(Object.hasOwn(deviceLinks,store.read('lastDevice'))?store.read('lastDevice'):'d-round'),'进入三维台','primary','Box')}</div>
+ <div class="deskReading"><a href="optics/equipment.html">设备观察手册</a><a href="SEM-Atlas-equipment.pdf" download>下载 40 页 PDF</a></div>
+ <details class="apparatus"><summary>按设备查找 · 39 个实验</summary>${equipmentGroups.map(([title,,items])=>'<div><h3>'+title+'</h3>'+items.map(([key,t])=>'<a href="#lab/d-'+key+'">'+t+'</a>').join('')+'</div>').join('')}</details>
  <div class="routeTabs">${tabs(routesLab.map(([t],i)=>[i,t]),'path',store.read('path',0),'实验路线')}</div>
  <div id="stations"></div>
  <details class="classic"><summary>基础实验与公式</summary>${groups.map(([title,ids])=>`<section class="shelf"><h2>${title}</h2><div>${ids.map(id=>`<a href="#lab/${id}"><div><strong>${experiments[id][0]}</strong><small>${experiments[id][1]}</small></div>${icon('ArrowRight')}</a>`).join('')}</div></section>`).join('')}</details></div>`;

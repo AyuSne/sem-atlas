@@ -7,6 +7,8 @@ const opticsList={
  scan:['双轴扫描','改变快扫电流，查看波形与落点。',25,'ScanLine'],
  aberration:['六种像差','沿束路移动截面，再对比最终成像。',21,'Aperture']
 };
+const deviceLinks=Object.fromEntries(Object.values(equipment).map(o=>[equipmentRoute(o.id),[o.title,o.category+' · '+o.en,o.lesson,'Box']]));
+const lab3D={...opticsList,...deviceLinks};
 const chapterTools=[
  'scale','scale','scale','raster','accelerate','emit','force','tunnel',
  'raster','raster','motion','split','emit','accelerate','tunnel','aperture',
@@ -60,11 +62,12 @@ function mini(el,key,compact=false){
 }
 function lab(key){
  if(Object.hasOwn(workshop,key))return runStudio(key);
- if(Object.hasOwn(opticsList,key)){
+ if(Object.hasOwn(lab3D,key)){
+   const device=Object.hasOwn(deviceLinks,key);
    const theme=()=>isDark()?'dark':'light';
-   main.innerHTML=`<div class="labnav"><a href="#lab">${icon('ChevronLeft')}全部实验</a><a id="readExperiment" href="#learn/${opticsList[key][2]}">${icon('BookOpen')}配套课程</a></div>
-   <div class="labStage" aria-busy="true"><div class="loading" role="status"><strong>正在准备${opticsList[key][0]}…</strong><button id="reloadLab" class="btn" hidden>重新载入</button></div>
-   <iframe title="三维电子光学实验室" id="optics" inert src="optics/index.html?${theme()}#${key}"></iframe></div>`;
+   main.innerHTML=`<div class="labnav"><a href="#lab">${icon('ChevronLeft')}全部实验</a><a id="readExperiment" href="#learn/${lab3D[key][2]}">${icon('BookOpen')}配套课程</a></div>
+   <div class="labStage" aria-busy="true"><div class="loading" role="status"><strong>正在准备${lab3D[key][0]}…</strong><button id="reloadLab" class="btn" hidden>重新载入</button></div>
+   <iframe title="三维电子光学实验室" id="optics" inert src="optics/${device?'bench':'index'}.html?${theme()}#${device?key.slice(2):key}"></iframe></div>`;
    const frame=$("#optics");
    const status=$('.loading'),retry=$('#reloadLab');
    function delayed(){
@@ -80,14 +83,16 @@ function lab(key){
    listen(window,'message',e=>{
      if(e.source!==frame.contentWindow||e.data?.atlas!=='optics')return;
      const k=e.data.track?'electron':e.data.mode;
-     if(!Object.hasOwn(opticsList,k))return;
+     if(!Object.hasOwn(lab3D,k))return;
      if(frame.inert){
        clearTimeout(timer);status.hidden=true;
        frame.inert=false;frame.parentElement.setAttribute('aria-busy','false');
        if(frame.src.split('?')[1].split('#')[0]!==theme())themeEffect();
        animate(frame,[{opacity:.75},{opacity:1}],165);
      }
-     $('#readExperiment').href='#learn/'+opticsList[k][2];
+     $('#readExperiment').href='#learn/'+lab3D[k][2];
+     document.title=lab3D[k][0]+' · SEM Atlas';
+     if(Object.hasOwn(deviceLinks,k))store.set('lastDevice',k);
      if(topic!==k){history.replaceState(null,'','#lab/'+k);topic=k}
    });
    return;
