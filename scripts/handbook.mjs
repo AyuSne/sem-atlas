@@ -18,7 +18,7 @@ export function handbook(list,notes,bench){
    </section>`
  }).join('');
  const modules=Array.from(bench.matchAll(/<script src="([^"]+\.js)"><\/script>/g)).filter(([,file])=>!['devices/main.js','devices/stage.js','devices/controls.js','devices/chrome.js','devices/manuals.js'].includes(file)).map(([tag])=>tag).join('\n');
- return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEM Atlas · 三维设备观察手册</title>
+ return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="../atlas.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEM Atlas · 三维设备观察手册</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#ebf1f5;color:#102633;font:15px/1.68 system-ui,"PingFang SC",sans-serif}

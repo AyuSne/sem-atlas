@@ -20,7 +20,7 @@ export function book(lessons,groups,{labs,linksLab}){
  <div class="q"><b>${fmt(q[0])}</b><br>${q.slice(1,4).map((t,i)=>'﹙'+(i+1)+'﹚'+fmt(t)).join('　')}<br><em>选 ${q[4]}　</em>${fmt(q[5])}</div>
  <footer>${sources.map(([t,u])=>' <a href="'+u+'">'+fmt(t)+'</a>').join(' · ')}</footer>
  </section>`).join('');
- return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEM Atlas · 扫描电子显微镜</title>
+ return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="atlas.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEM Atlas · 扫描电子显微镜</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#eaf0f2;color:#122c38;font:15px/1.72 system-ui,"PingFang SC",sans-serif}
