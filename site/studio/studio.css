@@ -1,0 +1,135 @@
+.directory,.studio{width:min(1340px,100% - var(--pad)*2);margin:auto}
+.showpiece{display:grid;grid-template-columns:40% 60%;background:#102130;border-radius:var(--round);align-items:center;color:#eaf4f9;overflow:hidden}
+.showpiece>div{padding:28px clamp(25px,3vw,58px)}
+.showpiece h2{font-size:clamp(22px,2.4vw,34px)}
+.showpiece p{color:#bfd0d8;margin:14px 0 22px}
+.showpiece .primary{background:#62e4ca;color:#0c2331}
+.showpiece .ghost{color:#62e4ca}
+.showpiece canvas{display:block;width:100%;height:clamp(308px,26vw,378px)}
+.routeTabs{margin:26px 0 22px;padding-bottom:23px;border-bottom:var(--border)}
+.routeTabs .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.routeTabs button{min-height:46px;font-size:15px}
+#stations>p{margin:6px 0 8px}
+.stationList{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.station{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;text-decoration:none;color:var(--ink)}
+.stationList .station{border-top:var(--border)}
+.stationList .station:nth-child(-n+2){border-top:0}
+.station strong{font-size:18px;font-weight:590}
+.station small{display:block;font-size:14px;margin-top:4px;line-height:1.6}
+.station svg{color:var(--teal);margin-right:5px;transition:transform .2s var(--ease)}
+.station:hover{color:var(--teal)}.station:hover svg{transform:translateX(3px)}
+.classic{margin-top:24px}.classic summary{font-size:19px}
+.classic .shelf{padding-top:0}
+.studio{padding:10px 0 38px}
+.roomTitle{margin:9px 0 22px}.roomTitle h1{font-size:clamp(24px,2.5vw,34px)}
+.roomTop a{font-size:14px;padding-inline:0}
+.roomTop .row{gap:24px}
+.worktop{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,376px);gap:clamp(18px,2vw,30px);align-items:start}
+.picture{min-width:0;position:sticky;top:calc(var(--head) + 9px)}
+.picture figure{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:#0c1a26}
+#scene{display:block;width:100%;height:clamp(400px,min(56svh,42vw),620px);touch-action:pan-y;outline-offset:-5px}
+#scene.orbit{cursor:grab;touch-action:none}
+#scene.orbit:active{cursor:grabbing}
+#referenceView{inset:0;position:absolute;--divider:50%;clip-path:inset(0 calc(100% - var(--divider)) 0 0);pointer-events:none}
+#referenceView canvas{display:block;width:100%;height:100%}
+#referenceView:after{content:"";height:100%;width:2px;position:absolute;left:calc(var(--divider) - 2px);top:0;background:#62e4ca}
+#referenceView:before{content:"参照";position:absolute;bottom:8px;left:calc(var(--divider) - 60px);color:#fff;background:#102535;padding:4px 8px;border-radius:8px;font-size:12px}
+#kept{font-size:13px;color:var(--sub);padding:9px 0}
+.deckTools{display:flex;align-items:center;gap:6px;margin:10px 0}
+.deckTools label{font-size:13px;color:var(--muted);white-space:nowrap}
+.deckTools button{background:var(--soft);min-width:42px;height:42px}
+.deckTools button:hover,.deckTools [aria-pressed=true]{background:var(--pale);color:var(--teal)}
+.deckTools #runBtn{background:var(--teal);color:var(--paper);margin-right:6px}
+.deckTools output{font:14px var(--mono);min-width:5ch;text-align:right;margin-right:10px}
+.deckTools input{flex:1}
+.readback{min-height:3.3em;color:var(--ink);font-size:16px}
+.help{font-size:13px;color:var(--muted);margin-top:4px}
+.instruments{border-radius:14px;background:var(--paper);border:var(--border);min-width:0;overflow:hidden}
+.instruments h2{font-size:17px}
+#guideMode,#challengeMode,#openMode{padding:13px 21px 19px;background:var(--pale)}
+#guideMode .row,.adjust .row{gap:1px}
+#guideMode button:hover{color:var(--teal)}
+#guideMode button:disabled{opacity:.35}
+#guidance,#openMode p{margin-top:6px;color:var(--ink);font-size:15px;line-height:1.7;min-height:3.4em}
+#openMode{padding-top:23px}
+#practiceQ h3{font-size:16px}#practiceQ button{font-size:14px;padding:7px 9px;background:var(--paper)}
+#practiceQ .verdict{font-size:14px}
+.adjust,.adjusters,.instruments details{padding:7px 21px}
+.adjusters{display:grid;gap:13px;padding:4px 22px 22px}
+.param>label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.param select{font-size:14px;max-width:65%;padding:9px 6px}
+.instruments details{font-size:14px;padding-block:0}
+.exchange{display:flex;flex-wrap:wrap;margin:12px 0;gap:6px}
+.exchange button{background:var(--soft);border-radius:8px;padding:9px}
+.exchange button:hover{color:var(--teal)}
+#exchangeRead{display:block}
+.belowRoom{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:28px 0 24px;border-top:var(--border);margin-top:32px}
+.belowRoom h2{font-size:18px;margin-bottom:10px}
+.labEnd{margin-top:18px}
+.studioLink{margin:10px 0 24px}.studioLink a{background:var(--pale);padding:14px 18px;border-radius:10px}
+@media(max-width:940px){
+ .worktop{grid-template-columns:100%;gap:20px}
+ .studio{max-width:735px}
+ .picture{position:static}
+ .showpiece{grid-template-columns:1fr 1.3fr}
+ .routeTabs .seg{grid-template-columns:repeat(3,1fr)}
+ #scene{height:400px}
+ .adjusters{grid-template-columns:1fr 1fr;column-gap:28px}
+ .stationList{gap:0 24px}
+}
+@media(max-width:700px){
+ .showpiece{display:flex;flex-direction:column-reverse;align-items:stretch}
+ .showpiece>div{padding:16px 20px 22px}
+ .showpiece canvas{height:222px}
+ .showpiece p{margin:7px 0 16px;font-size:14px}
+ .routeTabs button{padding:7px 4px;font-size:14px}
+ .routeTabs{margin:17px 0;padding-bottom:18px}
+ .stationList,.belowRoom{display:block}
+ .stationList .station:nth-child(2){border-top:var(--border)}
+ .station{padding:15px 0}.station strong{font-size:16px}
+ .roomTop .row{gap:14px}.roomTop a{font-size:13px;gap:4px}.roomTitle{gap:9px;margin:2px 0 14px}
+ .roomTitle .option{font-size:13px;padding:6px 10px}
+ .studio{padding-top:0}
+ .picture .help{font-size:12px}
+ .readback{font-size:14px}
+ .belowRoom>div+div{margin-top:24px}
+ .deckTools{gap:4px}.deckTools label{display:none}.deckTools output{font-size:12px;margin-right:2px}
+ .deckTools .square{min-width:39px}
+ .deckTools #runBtn{margin-right:1px}
+ .adjusters{grid-template-columns:1fr}
+ #scene{height:clamp(356px,52svh,470px)}
+ .showpiece .row{gap:2px}
+}
+@media(max-width:940px) and (min-height:600px){
+ .worktop{display:flex;flex-direction:column;gap:12px}
+ .picture{display:contents}
+ .picture figure{position:sticky;top:var(--head);z-index:3;width:100%;box-shadow:0 0 0 6px var(--page)}
+ .instruments,.deckTools{width:100%}
+ .instruments input,.instruments select,.instruments summary,.instruments button{scroll-margin-top:55svh}
+ .readback{min-height:0}
+ #scene{height:clamp(320px,50svh,460px)}
+ .help{margin-top:0}
+}
+@media(max-width:375px){.roomTitle h1{font-size:22px}.roomTop a svg{display:none}.roomTop .row{gap:10px}.deckTools .square{min-width:36px}}
+@media(prefers-reduced-motion:reduce){.station:hover svg{transform:none}}
+.prediction{display:grid;padding:0 20px 22px;gap:6px;font-size:14px}.prediction textarea{resize:vertical}
+#example{font-weight:550;font-size:14px;color:var(--teal);min-height:37px;margin-top:5px}
+#example:hover{text-decoration:underline;text-underline-offset:4px}
+#example svg{transition:transform var(--fast) var(--ease)}
+#example:hover svg{transform:translateX(2px)}
+#restoreLab,#elements{font-size:14px;font-weight:550;color:var(--teal);min-height:37px}
+#restoreLab:hover,#elements:hover{text-decoration:underline;text-underline-offset:4px}
+#periodic{inset:0;margin:auto;width:min(960px,96vw);height:fit-content;max-height:94svh;border-radius:var(--round);padding:clamp(12px,3vw,26px);gap:10px}
+#periodic p{font-size:14px;color:var(--muted)}
+.elementsScroll{overflow:auto;min-height:min(190px,40svh)}
+.elementsGrid{display:grid;min-width:760px;grid-template-columns:repeat(18,1fr);gap:3px;padding:5px}
+.elementsGrid button{border:var(--border);border-radius:8px;background:var(--soft);height:46px;font:600 15px var(--mono);display:grid;align-content:center;gap:3px}
+.elementsGrid small{font-size:10px}
+.elementsGrid span{font-size:11px;align-self:center;text-align:center;color:var(--muted)}
+.elementsGrid button.excited{background:var(--pale);color:var(--teal)}
+.elementsGrid button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.elementsGrid button[aria-pressed=true] small{color:inherit}
+.elementsGrid button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.carry{width:100%;padding:13px 15px;justify-content:flex-start;font-size:14px;background:var(--soft);color:var(--teal)}
+#pinNext{margin-top:15px}
+#pinNext a{font-size:14px;display:inline-flex;padding:8px 15px 8px 0}

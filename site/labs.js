@@ -59,6 +59,7 @@ function mini(el,key,compact=false){
  watch(canvas,render);render();
 }
 function lab(key){
+ if(Object.hasOwn(workshop,key))return runStudio(key);
  if(Object.hasOwn(opticsList,key)){
    const theme=()=>isDark()?'dark':'light';
    main.innerHTML=`<div class="labnav"><a href="#lab">${icon('ChevronLeft')}全部实验</a><a id="readExperiment" href="#learn/${opticsList[key][2]}">${icon('BookOpen')}配套课程</a></div>
@@ -103,9 +104,5 @@ function lab(key){
    mini($('#widget'),key);
    return;
  }
- main.innerHTML=`<div class="wrap experiments">${heading('物理实验室','从单个电子到整幅图像，选择一个想弄懂的现象。')}
- <div class="optical"><div><h2>三维电子光学</h2><p>剖开镜筒，停下一颗电子，看看它为什么会转弯。</p>${jump('#lab/electron','追踪一颗电子')}</div>
- <a aria-label="进入电磁透镜" href="#lab/lens"><img src="optics/previews/lens.png" alt="透镜磁场与束斑轨迹"></a></div>
- <div class="optlinks">${Object.entries(opticsList).map(([k,[t,q,,i]])=>`<a href="#lab/${k}">${icon(i,25)}<div><strong>${t}</strong><small>${q}</small></div></a>`).join('')}</div>
- ${groups.map(([title,ids])=>`<section class="shelf"><h2>${title}</h2><div>${ids.map(id=>`<a href="#lab/${id}"><div><strong>${experiments[id][0]}</strong><small>${experiments[id][1]}</small></div>${icon('ArrowRight')}</a>`).join('')}</div></section>`).join('')}</div>`;
+ directory(groups);
 }

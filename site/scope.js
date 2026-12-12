@@ -108,6 +108,8 @@ function scope(){
  $('#hold').onclick=()=>{hold=hold?null:{settings:{...s},tick};compare()};
  hold=store.read('comparison');
  if(hold)compare();
+ const previous=store.read('benchUndo');
+ if(previous){undo=previous;store.set('benchUndo',null);$('#resetScope').innerHTML=icon('Undo2',16)+'撤销带入';notify('已带入实验条件，可以撤销')}
  function play(v){
   playing=v;
   $('#series').innerHTML=icon(v?'Pause':'Play')+(v?'暂停':'连续扫');

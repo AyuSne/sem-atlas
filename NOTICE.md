@@ -13,3 +13,6 @@ Robert Musi、Kathrin Thiele、Susanne Michelic，*Multimodal SEM Dataset of Non
 - [Three.js r160](https://threejs.org/) 随站点离线提供。许可文件在 `optics/vendor/THREE-LICENSE.txt`。
 - [Lucide](https://lucide.dev/) 矢量路径选自 1.8.0。许可文件在 `art/LUCIDE-LICENSE.txt`。
 - 源码树中的页面资源位于 `site/`。分发包直接以该目录下的内容为根目录。
+
+## X 射线数据
+能谱实验使用 [XrayDB 10.0](https://github.com/xraypy/XrayDB/tree/c03b455b1ad9e0e50b83b224ea7e2699cbb3d540) 的公共领域数据。从 xray_transitions 与 xray_levels 按元素和初始壳层连接，选取 Kα1、Kα2、Kβ1、Lα1、Lβ1、Mα 的线能量和吸收边能量，以 eV 为单位。图中的峰高、峰形和背景为教学参数。

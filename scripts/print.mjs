@@ -23,7 +23,7 @@ try{
  assert(data.slice(0,5).toString()==='%PDF-','PDF 生成失败');
  assert(!data.includes('file:///'),'请检查 PDF 中的本地链接');
  const pages=data.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length;
- assert.equal(pages,61,'请核实中文字体和分页');
+ assert.equal(pages,102,'请核实中文字体和分页');
  const destination=fileURLToPath(new URL('../dist/SEM-Atlas.pdf',import.meta.url));
  writeFileSync(destination,data);
  console.log('已生成 '+pages+' 页，'+data.byteLength+' 字节。');

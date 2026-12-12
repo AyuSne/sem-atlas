@@ -1,6 +1,9 @@
 import {readFileSync,writeFileSync,cpSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
+import {alloy} from './alloy.mjs';
+import {guides} from './guides.mjs';
+import {studio} from './studio.mjs';
 import {book} from './book.mjs';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const lessons=[],groups=[];
@@ -32,9 +35,14 @@ for(const file of ['basics','imaging','practice']){
    }
  }
 }
-cpSync('site','dist',{recursive:true,filter:f=>!f.includes('/physics')&&!f.includes('.DS_Store')});
+cpSync('site','dist',{recursive:true,filter:f=>!f.includes('/physics')&&!/\/studio\/\w+\.js$/.test(f)&&!f.includes('.DS_Store')});
 for(const name of ['LICENSE','NOTICE.md'])cpSync(name,'dist/'+name);
 writeFileSync('dist/.nojekyll','');
+writeFileSync('dist/alloy.js',alloy());
+const guidesLab=guides(),labData=studio(lessons,guidesLab);
+writeFileSync('dist/index.html',labData.index);
+writeFileSync('dist/studio.js',labData.source);
+writeFileSync('dist/guides.js','const guidesLab='+JSON.stringify(guidesLab)+';');
 writeFileSync('dist/material.js','const lessons='+JSON.stringify(lessons)+',groups='+JSON.stringify(groups)+';');
-writeFileSync('dist/book.html',book(lessons,groups));
-console.log(groups.length+' 篇 / '+lessons.length+' 课 / '+lessons.reduce((s,l)=>s+l.sources.length,0)+' 处引用');
+writeFileSync('dist/book.html',book(lessons,groups,labData));
+console.log(groups.length+' 篇 / '+lessons.length+' 课 / '+lessons.reduce((s,l)=>s+l.sources.length,0)+' 处引用 / '+labData.labs.length+' 项引导实验 / '+labData.labs.reduce((s,l)=>s+l.guide.steps.length,0)+' 步');
