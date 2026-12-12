@@ -70,7 +70,7 @@ const glossary=`扫描电子显微镜|SEM · Scanning Electron Microscope|用聚
 阴极发光|CL · EBIC|CL 记录电子激发产生的光。EBIC 测量电子束感生电流，两者都可与形貌配准。|59
 自动采集|Automation · AI|把定位、调参、判定与保存连起来。独立复核和失败记录决定可信范围。|60`.split('\n').map((line,i)=>{const [word,en,desc,n]=line.split('|');return {i,word,en,desc,n:+n}});
 const fold=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
-const lookup=[...glossary.map(t=>[t.word,t.en+' '+t.desc,'#library/'+t.i,'术语']),...lessons.map(l=>[l.title,l.section+' '+l.parts.flat().join(' '),'#learn/'+l.id,'课文']),...Object.entries({...experiments,...opticsList}).map(([k,v])=>[v[0],v[1],'#lab/'+k,'实验']),...missions.map(([t,,p],i)=>[t,p,'#cases/'+i,'案例'])].map(r=>[...r,fold(r[0]),fold(r[1])]);
+const lookup=[...Object.entries(workshop).map(([k,e])=>[e.title,e.desc+' '+guidesLab[k].text+' '+e.parts.map(p=>p.name+' '+(p.items||[]).join(' ')).join(' '),'#lab/'+k,'实验']),...glossary.map(t=>[t.word,t.en+' '+t.desc,'#library/'+t.i,'术语']),...lessons.map(l=>[l.title,l.section+' '+l.parts.flat().join(' '),'#learn/'+l.id,'课文']),...Object.entries({...experiments,...opticsList}).map(([k,v])=>[v[0],v[1],'#lab/'+k,'实验']),...missions.map(([t,,p],i)=>[t,p,'#cases/'+i,'案例'])].map(r=>[...r,fold(r[0]),fold(r[1])]);
 function findItems(input){
  const q=fold(input);
  if(!q)return [];

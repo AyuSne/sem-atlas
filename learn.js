@@ -53,13 +53,13 @@ function learn(key){
  document.title=title+' · SEM Atlas';
  const posKey='reading.'+current,old=store.read(posKey,0);
  store.set('last',current);
- const link=deeper[current];
+ const link=deeper[current],linked=linksLab[current-1];
  main.innerHTML=`<div class="wrap book">
  <aside class="index"><div class="between"><a href="#learn" class="back">${icon('TableOfContents')}全部课程</a><small data-progress></small></div>${indexOfLessons(current)}</aside>
  <article>
  <div class="between readNav"><a href="#learn" class="back">${icon('BookOpen')}${section}</a><small>第 ${current} / ${lessons.length} 课</small></div>
  <h1>${title}</h1>
- ${parts.map(([t,...paragraphs],i)=>`<section><h2>${t}</h2>${paragraphs.map(p=>`<p>${md(p)}</p>`).join('')}</section>${i===0?'<div class="panel" id="activity"></div>':''}`).join('')}
+ ${parts.map(([t,...paragraphs],i)=>`<section><h2>${t}</h2>${paragraphs.map(p=>`<p>${md(p)}</p>`).join('')}</section>${i===0?'<div class="panel" id="activity"></div><div class="studioLink">'+labLink(linked)+'</div>':''}`).join('')}
  ${link?jump('#lab/'+link,'三维实验 · '+opticsList[link][0],'ghost','Box'):''}
  <section class="quiz panel" id="quiz"></section>
  <details class="sources"><summary>原理依据与延伸阅读</summary>${sources.map(([t,u])=>outside(u,t)).join('')}</details>

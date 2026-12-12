@@ -36,18 +36,15 @@ function makeSample(id){
     else fine[j]=.08;
   }
  }else if(id===1){
-  const seeds=Array.from({length:95},()=>[rng()*n,rng()*n,.32+.38*rng()]);
-  for(let y=0;y<n;y++){
-   for(let x=0;x<n;x++){
-     let min=Infinity,next=Infinity;
-     const u=x+Math.sin(y*.033+x*.061)*4,v=y+Math.cos(y*.072+x*.031)*4;
-     for(const [cx,cy,c] of seeds){
-        const d=(cx-u)**2+(cy-v)**2;
-        if(d<min){next=min;min=d;material[y*n+x]=c}else if(d<next)next=d;
-     }
-     relief[y*n+x]=-.6*Math.exp(-(next-min)/220);
-   }
+  const runs=atob(alloyRuns);
+  let start=0;
+  for(let k=0;k<runs.length;k+=3){
+    const end=start+runs.charCodeAt(k);
+    material.fill(runs.charCodeAt(k+1)/255,start,end);
+    relief.fill(-.6*runs.charCodeAt(k+2)/255,start,end);
+    start=end;
   }
+  for(let k=0;k<95*3;k++)rng();
   for(let k=0;k<250;k++)particle(n*rng(),n*rng(),2+12*rng()**2,.2,k%3?.18:.86);
  }else{
    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
@@ -63,7 +60,7 @@ function makeSample(id){
  const fields=[new Float32Array(size),new Float32Array(size),new Float32Array(size)];
  for(let i=n+1;i<size-n-1;i++){
   const x=(relief[i+1]-relief[i-1])/2,y=(relief[i+n]-relief[i-n])/2;
-  const z=relief[i],m=material[i],h=Math.hypot(x,y,1),edge=1-1/h;
+  const z=relief[i],m=material[i],h=Math.sqrt(x*x+y*y+1),edge=1-1/h;
   const t=(rng()-.5)*.05+fine[i];
   fields[0][i]=.18+.14*m+Math.min(.31,z*.045)+.42*edge+.235*x/h-.105*y/h+t;
   fields[1][i]=.14+.33*m+Math.min(.24,z*.04)+.72*edge+t;

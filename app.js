@@ -41,7 +41,7 @@ $('#theme').onclick=()=>{
 dark.onchange=()=>{try{if(!localStorage.getItem('atlas.theme'))applyTheme(dark.matches?'dark':'light')}catch{}};
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}
- if(drawer.open||e.target.matches('input,textarea,select'))return;
+ if($('dialog[open]')||e.target.matches('input,textarea,select'))return;
  if(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key==='k')){e.preventDefault();searchDrawer()}
 });
 function render(){

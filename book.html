@@ -10,443 +10,774 @@ em,a{color:#006b62;font-style:normal;text-underline-offset:3px}
 .q{background:#eef5f4;padding:12px 15px}
 figure{display:flex;align-items:center;margin:16px 0;gap:22px;font-size:.9em}
 canvas{width:50%;height:176px;flex:none;border-radius:8px}figcaption{color:#304d5b}
-.cover div{margin:32px 0}.cover div a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:9px 0;border-top:1px solid #cdd;line-height:1.45;text-decoration:none}
-.cover div a:last-child{border-bottom:1px solid #cdd}.cover p{max-width:34em}
-@media screen and (max-width:650px){figure{display:block}canvas{width:100%}section{margin:6px auto}h1{font-size:2em}}
+.cover div{margin:32px 0}.cover div nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:9px 0;border-top:1px solid #cdd;line-height:1.45;text-decoration:none}
+.cover div nav:last-child{border-bottom:1px solid #cdd}.cover nav a{text-decoration:none}.cover nav span{display:flex;gap:clamp(8px,2vw,22px);font-variant-numeric:tabular-nums}.cover p{max-width:34em}
+.manual ol{margin:.25em 0 .8em;padding-left:1.6em}.manual h3{margin-top:.55em}.plate{margin-top:1em}
+.plate canvas{display:block;width:100%;height:330px}.plate p,.boundary{font-size:.94em;color:#304d5b;line-height:1.6}
+.boundary{margin:1em 0}.contents{columns:2;column-gap:28px}.contents div{break-inside:avoid}.contents a{display:block;margin-top:.3em;text-decoration:none}.contents h3{margin:.6em 0}
+@media screen and (max-width:650px){.contents{columns:1}.plate canvas{height:440px}figure{display:block}canvas{width:100%}section{margin:6px auto}h1{font-size:2em}}
 @page{size:A4;margin:0}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:white;font-size:14.2px;line-height:1.64}section{width:210mm;padding:12mm 15mm;margin:0}h1{font-size:52px}.cover{font-size:16px}.q{font-size:.94em}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:white;font-size:14.2px;line-height:1.64}section{width:210mm;padding:12mm 15mm;margin:0}h1{font-size:52px}.cover{font-size:15px}.cover div{margin:18px 0}.cover div nav{padding:8px 0}.manual{font-size:14px}.manual footer{margin-top:.9em}.contents{font-size:15px}.q{font-size:.94em}}
 </style></head>
-<body><section class="cover"><header>SEM Atlas<a href="https://ayusne.github.io/sem-atlas/">进入交互版</a></header>
+<body><section class="cover" id="cover"><header>SEM Atlas<a href="https://ayusne.github.io/sem-atlas/">进入交互版</a></header>
 <h1>扫描电子显微镜</h1><p>沿着一束电子从阴极走向样品，再从一幅图像反推它的形成过程。每课附一个静态实验切片，点课号可到线上调整条件。图中数据来自教学模型，实机操作遵循所在平台规程。</p>
-<div><a href="#lesson1"><b>01　微观世界与尺度</b><span>01 – 04</span></a><a href="#lesson5"><b>02　基础物理</b><span>05 – 08</span></a><a href="#lesson9"><b>03　整机剖析</b><span>09 – 12</span></a><a href="#lesson13"><b>04　电子枪</b><span>13 – 16</span></a><a href="#lesson17"><b>05　电子光学</b><span>17 – 20</span></a><a href="#lesson21"><b>06　像差与校正</b><span>21 – 24</span></a><a href="#lesson25"><b>07　偏转与扫描</b><span>25 – 28</span></a><a href="#lesson29"><b>08　电子与物质</b><span>29 – 32</span></a><a href="#lesson33"><b>09　探测与读出</b><span>33 – 36</span></a><a href="#lesson37"><b>10　真空机械电气</b><span>37 – 40</span></a><a href="#lesson41"><b>11　样品与制备</b><span>41 – 44</span></a><a href="#lesson45"><b>12　实操与参数取舍</b><span>45 – 48</span></a><a href="#lesson49"><b>13　异常诊断</b><span>49 – 52</span></a><a href="#lesson53"><b>14　材料与计量</b><span>53 – 56</span></a><a href="#lesson57"><b>15　前沿与智能</b><span>57 – 60</span></a></div>
-<p>先独立预测，再看解答。问自己，还能设计什么对照来推翻自己的判断？</p></section><section id="lesson1">
- <header>SEM Atlas　/　微观世界与尺度<a href="https://ayusne.github.io/sem-atlas/#learn/1">第 01 课</a></header>
+<div><nav><a href="#lesson1"><b>01　微观世界与尺度</b></a><span><a href="#lesson1">01</a><a href="#lesson2">02</a><a href="#lesson3">03</a><a href="#lesson4">04</a></span></nav><nav><a href="#lesson5"><b>02　基础物理</b></a><span><a href="#lesson5">05</a><a href="#lesson6">06</a><a href="#lesson7">07</a><a href="#lesson8">08</a></span></nav><nav><a href="#lesson9"><b>03　整机剖析</b></a><span><a href="#lesson9">09</a><a href="#lesson10">10</a><a href="#lesson11">11</a><a href="#lesson12">12</a></span></nav><nav><a href="#lesson13"><b>04　电子枪</b></a><span><a href="#lesson13">13</a><a href="#lesson14">14</a><a href="#lesson15">15</a><a href="#lesson16">16</a></span></nav><nav><a href="#lesson17"><b>05　电子光学</b></a><span><a href="#lesson17">17</a><a href="#lesson18">18</a><a href="#lesson19">19</a><a href="#lesson20">20</a></span></nav><nav><a href="#lesson21"><b>06　像差与校正</b></a><span><a href="#lesson21">21</a><a href="#lesson22">22</a><a href="#lesson23">23</a><a href="#lesson24">24</a></span></nav><nav><a href="#lesson25"><b>07　偏转与扫描</b></a><span><a href="#lesson25">25</a><a href="#lesson26">26</a><a href="#lesson27">27</a><a href="#lesson28">28</a></span></nav><nav><a href="#lesson29"><b>08　电子与物质</b></a><span><a href="#lesson29">29</a><a href="#lesson30">30</a><a href="#lesson31">31</a><a href="#lesson32">32</a></span></nav><nav><a href="#lesson33"><b>09　探测与读出</b></a><span><a href="#lesson33">33</a><a href="#lesson34">34</a><a href="#lesson35">35</a><a href="#lesson36">36</a></span></nav><nav><a href="#lesson37"><b>10　真空机械电气</b></a><span><a href="#lesson37">37</a><a href="#lesson38">38</a><a href="#lesson39">39</a><a href="#lesson40">40</a></span></nav><nav><a href="#lesson41"><b>11　样品与制备</b></a><span><a href="#lesson41">41</a><a href="#lesson42">42</a><a href="#lesson43">43</a><a href="#lesson44">44</a></span></nav><nav><a href="#lesson45"><b>12　实操与参数取舍</b></a><span><a href="#lesson45">45</a><a href="#lesson46">46</a><a href="#lesson47">47</a><a href="#lesson48">48</a></span></nav><nav><a href="#lesson49"><b>13　异常诊断</b></a><span><a href="#lesson49">49</a><a href="#lesson50">50</a><a href="#lesson51">51</a><a href="#lesson52">52</a></span></nav><nav><a href="#lesson53"><b>14　材料与计量</b></a><span><a href="#lesson53">53</a><a href="#lesson54">54</a><a href="#lesson55">55</a><a href="#lesson56">56</a></span></nav><nav><a href="#lesson57"><b>15　前沿与智能</b></a><span><a href="#lesson57">57</a><a href="#lesson58">58</a><a href="#lesson59">59</a><a href="#lesson60">60</a></span></nav></div>
+<p><a href="#manual"><b>实验手册　40 个实验与 120 个观察步骤 →</b></a></p><p>先独立预测，再看解答。问自己，还能设计什么对照来推翻自己的判断？</p></section><section id="lesson1">
+ <header><a href="#cover">SEM Atlas　/　微观世界与尺度</a><a href="#lab-section">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/1">第 01 课</a></header>
  <h2>一粒粉末该用哪种显微镜看？</h2>
  <h3>先把问题换成长度</h3><p>把一粒直径 20 微米的金属粉末想成直径 20 米的圆顶。放大一百万倍后，表面一条宽 50 纳米的裂纹只有 5 厘米宽。原来一微米等于一千纳米，整颗粒横跨四百个这样的裂纹宽度。想找出粉末撒在了哪里，和想看清裂纹两侧的边缘，要求相差很远。</p><h3>同一个位置能给出几种答案</h3><p>常规光学显微镜用可见光成像，适合先看颗粒的分布和颜色。扫描电子显微镜叫 SEM，用细电子束逐点扫过表面。收集表面附近逸出的二次电子，常能看出细小的棱角和沟槽。透射电子显微镜叫 TEM，让电子穿过足够薄的区域，可以研究内部组织。透射图里的前后两层结构可能重叠，一张图很难告诉你哪层在前。</p><p>如果问题改成台阶有多高，原子力显微镜 AFM 可以利用针尖和表面之间的相互作用，沿途记录高度变化。像用指尖摸浮雕，摸得到台阶顶和底，指尖却未必伸得进窄缝。真实针尖还能隔着很小的距离感受作用力，接触只是其中一种工作方式。</p><h3>拿铅笔试一次</h3><p>在纸上画一条窄而深的沟，把一枚硬币当成放大的圆头探针，沿轮廓滚过，隔几毫米标下圆心。连线后把整条曲线下移一个硬币半径，再看沟底显得比原图浅了多少。容易误以为仪器标出的最小尺度就决定了答案，这条曲线却说明，探针的形状也会决定它看得见什么。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>想判断颗粒内部是否有两层组织，哪种证据最直接？</b><br>﹙1﹚整堆粉末的光学照片　﹙2﹚足够薄区域的透射电子图像　﹙3﹚外表面的针尖高度曲线<br><em>选 2　</em>透过薄区的电子能携带内部结构信息，仍需留意投影重叠。</div>
  <footer> <a href="https://www.jeol.com/column/mp_detail022.php">JEOL 对比光学显微镜、SEM 与 TEM</a> ·  <a href="https://www.nist.gov/programs-projects/atomic-force-microscopy">NIST 原子力显微计量</a> ·  <a href="https://www.nist.gov/news-events/news/2011/03/getting-point-real-time-monitoring-atomic-microscope-probes-adjusts-wear">NIST 针尖形状与图像</a></footer>
  </section><section id="lesson2">
- <header>SEM Atlas　/　微观世界与尺度<a href="https://ayusne.github.io/sem-atlas/#learn/2">第 02 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　微观世界与尺度</a><a href="#lab-transfer">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/2">第 02 课</a></header>
  <h2>为什么看得见一条线，却分不开两条线？</h2>
  <h3>看见和分开是两道题</h3><p>黑夜里很远的一对车灯可能只剩一个亮点。你能肯定有光，却不能从亮点个数判断有几盏灯。显微图也一样。极细的亮线足以让背景略微变亮，图上的亮带宽度却可能主要来自仪器把信号摊开的范围。<b>空间分辨率</b>常用还能区分两个相邻细节的最小距离表达，比较数值时还要核对怎样才算分开。</p><h3>从光斑到电子探针</h3><p>光学显微镜里，点状光源会因衍射形成一个小光斑。用瑞利判据估算，两点的分辨距离约为 0.61λ 除以数值孔径。λ 是光的波长，数值孔径描述物镜收集不同方向光线的能力。波长取 550 纳米，数值孔径取 1.4，结果约为 240 纳米。</p><p>这个车灯类比解释了光斑的重叠，却不能直接给出 SEM 的分辨率。SEM 的电子探针有宽度，样品发出信号的区域还会向周围延伸。即使两个峰之间真有浅谷，如果灰度随机起伏大过谷深，也很难确认它。</p><h3>在方格纸上制造一次漏看</h3><p>涂一排明暗交替的格子，每格代表 5 纳米，花纹每 10 纳米重复一次。用笔尖代表理想探针，从亮格中心开始每隔 10 纳米读一次。记录全亮。换到暗格中心起步，结果全暗。再改成每隔 2 纳米读一次，这时每个周期有五次读数，亮格和暗格都能留下记录。采样点足够密，才能保留已经分开的变化。把漏采的那排数字放大一百倍，条纹也回不来。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>两盏灯在图上只留下一个亮斑，可以稳妥地说什么？</b><br>﹙1﹚已检出亮信号，灯的数量还不能确定　﹙2﹚现场只有一盏灯　﹙3﹚放大亮斑就能确认有几盏灯<br><em>选 1　</em>检出信号所需的条件通常比区分相邻细节宽松。</div>
  <footer> <a href="https://www.microscopyu.com/microscopy-basics/resolution">尼康显微学课堂的分辨判据</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.080958.php">JEOL 的 SEM 分辨率定义</a> ·  <a href="https://www.microscopyu.com/glossary/nyquist-sampling">尼康显微学课堂的采样定理</a></footer>
  </section><section id="lesson3">
- <header>SEM Atlas　/　微观世界与尺度<a href="https://ayusne.github.io/sem-atlas/#learn/3">第 03 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　微观世界与尺度</a><a href="#lab-transfer">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/3">第 03 课</a></header>
  <h2>为什么同一张图换个屏幕就变了倍率？</h2>
  <h3>先找两个宽度</h3><p>把标着一万倍的 SEM 图拖到大屏上，拉到两倍宽。颗粒跟着变大，标注仍是一万倍。这里有两个不同的宽度。<b>视场宽度</b>指采图时电子束在样品上横向扫过的距离。显示宽度指这块区域现在占据的实际长度。两者换成相同单位，用后者除以前者，才是眼前这幅图的显示倍率。</p><p>假如采图宽度是 12 微米，显示宽度是 120 毫米，倍率正好一万倍。显示宽度变为 240 毫米，倍率变为两万倍。仪器写进图片的数值通常依据约定的显示尺寸，后来排版时并不知道你把图印得多宽。</p><h3>同样放大两倍，哪次多了信息</h3><p>一张横向 1200 像素的图覆盖 12 微米，每像素对应 10 纳米。把文件拉宽两倍，原先相邻的两个采样位置还是相距 10 纳米。若重新把 1200 个采样位置铺在 6 微米内，间距则约为 5 纳米。像把地图摊大和重新加密测绘点，两种图都可以印得很大。测绘点再密也受测量工具精度限制，电子探针同样如此。</p><h3>用一根尺检查截图</h3><p>在纸上画一条长 4 厘米的标尺，标为 2 微米。旁边颗粒宽 3 厘米，对应 1.5 微米。把整幅图等比缩小一半再算，答案不变。试着只裁下颗粒，放大两倍，把原标尺贴在放大的局部图旁。按这根尺子量，同一颗粒会被误判成 3 微米宽。标尺必须随图同步缩放，精密测量还要核实原始扫描尺度的校准。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>图上标为 5 微米的标尺长 100 像素，同图一粒颗粒宽 36 像素，实际宽度约多少？</b><br>﹙1﹚0.36 微米　﹙2﹚3.6 微米　﹙3﹚1.8 微米<br><em>选 3　</em>每像素对应 0.05 微米，乘以 36 得到 1.8 微米。</div>
  <footer> <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=7">JEOL 图解扫描宽度与倍率</a> ·  <a href="https://www.nist.gov/publications/new-scanning-electron-microscope-magnification-calibration-reference-material-rm-8820">NIST 的 SEM 倍率校准参考材料</a></footer>
  </section><section id="lesson4">
- <header>SEM Atlas　/　微观世界与尺度<a href="https://ayusne.github.io/sem-atlas/#learn/4">第 04 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　微观世界与尺度</a><a href="#lab-journey">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/4">第 04 课</a></header>
  <h2>一串电信号怎么变成有明暗的图？</h2>
  <h3>把位置和读数分开想</h3><p>想象一人拿手电依次照地砖，另一人背对地面，只能看见测光表。只要知道从哪块砖开始，每行有几块，换行时往哪边走，第二个人就能按读数画出明暗图。扫描电子显微镜也把两项工作分开。扫描系统提供此刻的束斑位置，探测器提供这段时间收到的信号强弱。</p><p>这里的手电只是比喻。以二次电子图为例，入射电子把能量传给样品中的电子，其中一部分从表面逸出。常见的 ET 探测器让收集到的电子激发闪烁体发光，再由光电倍增管把光转成放大的电信号。样品本身的可见颜色没有跟着这条链传来。</p><h3>灰度是怎样分配的</h3><p>把每个位置的信号编成数字，再约定数字与明暗的关系。假设有六个读数，依次是 2、8、2、8、2、8，每行三格。用浅色表示 8，深色表示 2，画完两行会得到交错的棋盘。如果误以为每行两格，完全相同的读数就画成了两条竖带。</p><h3>白色里还能藏着什么</h3><p>在常见的八位灰度图里，黑到白共有 256 级，从 0 数到 255。假设输出灰度等于读数乘以十，上限取 255。试算读数 26 和 40，它们都会变成纯白。只保存这张图后再把白色调暗，两处还是一样。如果还保留原始读数，改成乘以五，就会得到 130 和 200 两个不同的灰度值。看到一片白就断言各处信号相同，容易把显示范围的限制误认成样品的均匀性。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>两个不同强度的信号都被保存为灰度 255，怎样才能判断原先谁更强？</b><br>﹙1﹚把图片整体调暗　﹙2﹚查看尚未截断的原始读数　﹙3﹚把白色换成红色<br><em>选 2　</em>截断后同一个数值可能对应多个原始强度，改色或调暗无法复原差异。</div>
  <footer> <a href="https://www.jeol.com/words/emterms/20121023.054958.php">JEOL 扫描成像原理</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.070858.php">JEOL 二次电子探测器</a> ·  <a href="https://www.microscopyu.com/digital-imaging/fundamentals-of-digital-imaging">尼康显微学课堂的数字图像基础</a></footer>
  </section><section id="lesson5">
- <header>SEM Atlas　/　基础物理<a href="https://ayusne.github.io/sem-atlas/#learn/5">第 05 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　基础物理</a><a href="#lab-electrostatic">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/5">第 05 课</a></header>
  <h2>电子带负电，为什么朝高电势走反而加速？</h2>
  <h3>电势和势能相差一个符号</h3><p>把电荷量写成 q，把某处的电势写成 V，电势能就是 qV。一个电子的电荷量是 −e，字母 e 代表一个正数。于是当 V 增大时，电子的电势能降低。在静电场中，如果没有碰撞或其他能量交换，减少的势能会变成动能。电场方向按正电荷的受力方向定义，电子受力恰好反过来。</p><p>可以把势能图想成滑梯的侧面图。小球向低处滑，越滑越快。容易出错的是直接拿电势图当滑梯。给电子画滑梯时，先把电势图上下翻转，再按电荷量的大小换算纵轴。电子还有自己的初速度，刚开始也可能向坡上运动。</p><h3>伏和电子伏各量什么</h3><p>伏特 V 是电势差的单位。一个电子沿升高 1 伏的方向跨过这段电势差，增加的动能叫 1 电子伏，记作 1 eV。千电子伏写成 keV。理想情况下，电子从 −5000 伏走到零伏就增加 5 keV。若接下来飞向电势为 −1000 伏的样品，它又会减掉 1 keV。忽略初始动能，到达表面时只剩 4 keV。</p><h3>换一个零点再算</h3><p>把纸上的三个数同时加上 2000 伏，改成 −3000、2000、1000 伏。逐段用终点减去起点，动能变化仍然相同。这里的零点像海拔的基准面。单看某一处写着多少伏，不足以判断一颗电子已得到多少能量。电子撞上样品表面那一刻的动能叫着陆能量。图注若同时写着加速电压和着陆能量，先找出最后一段电场对电子做了多少功，就能理解这两个数字为何有差别。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>动能为 3 keV 的电子从零伏飞到 −500 伏，途中只受静电力，末动能是多少？</b><br>﹙1﹚2.5 keV　﹙2﹚3.5 keV　﹙3﹚3 keV<br><em>选 1　</em>电势降低 500 伏，负电荷的势能上升 500 电子伏，动能相应减少。</div>
  <footer> <a href="https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference">OpenStax 电势和电势差</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.031259.php">JEOL 电子束减速原理</a></footer>
  </section><section id="lesson6">
- <header>SEM Atlas　/　基础物理<a href="https://ayusne.github.io/sem-atlas/#learn/6">第 06 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　基础物理</a><a href="#lab-lattice">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/6">第 06 课</a></header>
  <h2>金属里有那么多电子，为什么加热才容易跑出来？</h2>
  <h3>金属里的座位怎样排</h3><p>金属能导电，因为有些电子可以在材料内部移动。它们仍受到整个固体的束缚。把电子可以占据的量子状态想象成一排排座位，楼层越高代表能量越高。每个完整的量子状态只能容纳一个电子，即使在绝对零度，所有电子也无法一起坐在最低一层。在简单的金属模型里，填满到的最高能量叫<b>费米能级</b>。</p><p>这里的楼层代表能量，不能从中推断电子在金属里的实际高度。再画一条真空能级线，代表电子刚好能在表面外静止的能量。它与费米能级之差叫<b>逸出功</b>，还会随材料和表面状态变化。</p><h3>温度改变了谁的位置</h3><p>加热让费米能级附近的部分电子占据更高能量的状态，原来的位置留下空缺。温度越高，分布向高能一侧延伸得越远，其中有些电子有机会越过表面势垒，形成热发射。用玻尔兹曼常数 k 乘绝对温度 T，可以估计这种变化的能量尺度。300 开尔文对应约 0.026 电子伏，升至 1800 开尔文也只有约 0.155 电子伏。</p><h3>别把热能尺度当成上限</h3><p>画十排座位，把最低六排坐满。把第六排的几枚棋子移到第七、第八排，再把一枚移得更高。画一道出口线，数数越线的棋子。误以为必须等到 kT 大于逸出功才会发射，相当于忽略了分布的高能尾部。棋子能解释少数电子先离开，实际有多少还要靠统计规律计算。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>温度升高后，为什么即使 kT 仍小于逸出功，也可能观察到热发射？</b><br>﹙1﹚所有电子都恰好获得了逸出功　﹙2﹚电子的电荷由负变正　﹙3﹚能量分布的高能尾部有电子能越过势垒<br><em>选 3　</em>kT 描述热激发的典型能量尺度，个别电子可具有更高能量。</div>
  <footer> <a href="https://openstax.org/books/university-physics-volume-3/pages/9-4-free-electron-model-of-metals">OpenStax 金属的自由电子模型</a> ·  <a href="https://www.jeol.com/words/emterms/20121023.041559.php">JEOL 逸出功</a> ·  <a href="https://physics.nist.gov/cuu/pdf/all.pdf#page=6">NIST 玻尔兹曼常数与能量换算</a></footer>
  </section><section id="lesson7">
- <header>SEM Atlas　/　基础物理<a href="https://ayusne.github.io/sem-atlas/#learn/7">第 07 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　基础物理</a><a href="#lab-magnet">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/7">第 07 课</a></header>
  <h2>磁场能让电子转弯，为什么不能让它越跑越快？</h2>
  <h3>先给速度画个箭头</h3><p>每秒走多远叫速率，再加上朝哪个方向走，就有了速度这个矢量。画箭头时用长度表示大小，箭尖表示方向。磁场也能这样画。运动电荷受到的磁力写作 F = q v × B，其中 v 是速度，B 是磁感应强度。这里的叉号表示一种同时考虑两个箭头夹角和方向的运算，叫叉乘。</p><p>让右手四指从速度方向沿较小夹角弯向磁场方向，拇指给出正电荷的受力方向。换成电子要反向。例如速度朝纸面右方，磁场朝纸面上方，正电荷受力朝你，电子受力指向纸内。两个箭头平行或反平行时，磁力为零。</p><h3>每一小步都在侧向转弯</h3><p>磁力与瞬时速度垂直，沿运动方向没有分量，所以磁力不做功。像一根始终垂直于运动方向的绷紧细绳，能让小球沿圆周走。比喻的限制在于磁力随速度方向而变，空间里没有固定的绳头。均匀静磁场里，垂直磁场的速度分量使电子绕圈，沿磁场的分量保持不变，合起来就能走出螺旋线。</p><h3>用纸条检验速率</h3><p>剪一条纸箭头，在纸上反复描出等长箭头，每次从前一个箭尖出发，转过 15 度。描完 24 次会回到起点。把每一步看成相等时间，你会发现整圈位移为零，沿途速率却从未归零。有人看到方向不断变化就断言电子增加了动能。箭头长度才是这里要检查的量。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>电子以斜角进入均匀静磁场，只受磁力，哪个量保持不变？</b><br>﹙1﹚速度箭头的方向　﹙2﹚速率　﹙3﹚电子的位置<br><em>选 2　</em>磁力始终与速度垂直，改变方向而保持动能和速率。</div>
  <footer> <a href="https://openstax.org/books/university-physics-volume-2/pages/11-2-magnetic-fields-and-lines">OpenStax 磁场和磁力方向</a> ·  <a href="https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field">OpenStax 带电粒子在磁场中的运动</a></footer>
  </section><section id="lesson8">
- <header>SEM Atlas　/　基础物理<a href="https://ayusne.github.io/sem-atlas/#learn/8">第 08 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　基础物理</a><a href="#lab-quanta">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/8">第 08 课</a></header>
  <h2>电子有波长，又怎么穿过一道过不去的势垒？</h2>
  <h3>每次只有一个落点</h3><p>电子探测器能记录一次次局部事件。让许多条件相同的电子通过合适的狭缝，落点分布却能出现波的衍射特征。量子力学用波函数描述这种规律，它的模平方给出在各处找到电子的概率密度。水波的波峰和波谷能帮助想象干涉，电子的波函数却没有把一份电荷分成一片片水花。</p><p>电子的德布罗意波长 λ = h/p，h 是普朗克常数，p 是动量大小。动量越大，波长越短。动能为 1 keV 时波长约 39 皮米，10 keV 时约 12 皮米。一千皮米才有一纳米。若直接把 12 皮米写成 SEM 的分辨率，就漏掉了透镜像差、探针宽度和信号产生范围。</p><h3>画一堵能量的墙</h3><p>在纸上画个矩形，横向是距离，纵向是势能。画一条低于墙顶的水平线代表电子总能量。按经典力学，小球爬不到墙顶就会折返。量子力学里，波函数可以伸入墙内。对于足够厚的矩形势垒，透射概率随厚度增加近似指数下降。墙有有限宽度，彼端就可能检测到电子，这叫<b>隧穿</b>。</p><h3>把墙加厚一倍</h3><p>假设某种墙每多一格，透射概率约变为原来的十分之一。从一万次中约一百次通过开始，多画两格，预计就只剩一次。这个假设只演示变化的快慢。隧穿没有让电子借来能量翻墙，穿过静止势垒且没有其他相互作用时，总能量依旧守恒。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>保持势垒高度和入射能量不变，把矩形势垒变薄，低于势垒的电子会怎样？</b><br>﹙1﹚透射概率增大　﹙2﹚每个电子都获得了额外能量　﹙3﹚波长必定降到零<br><em>选 1　</em>有限势垒越薄，电子的波函数越容易延伸到彼端，透射概率随之增大。</div>
  <footer> <a href="https://www.jeol.com/words/emterms/20121023.071258.php">JEOL 电子波长与动量</a> ·  <a href="https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers">OpenStax 量子隧穿</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.063858.php">JEOL 电子探针的宽度来源</a></footer>
  </section><section id="lesson9">
- <header>SEM Atlas　/　整机剖析<a href="https://ayusne.github.io/sem-atlas/#learn/9">第 09 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　整机剖析</a><a href="#lab-column">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/9">第 09 课</a></header>
  <h2>从镜筒顶端到样品，电子一路经过了什么？</h2>
  <h3>顺着入射束往下看</h3><p>把一台常规 SEM 的剖面图沿中央画一条竖线，这就是理解整机的起点，叫光轴。上端的电子枪提供电子，并利用电场让它们获得定向运动的能量。进入镜筒后，聚光镜把电子源的像缩小，光阑上的小孔限定哪些轨迹可以继续前进。靠近样品的物镜把电子束会聚到选定的表面附近，这一小束用来逐点探查的电子就叫<b>电子探针</b>。</p><p>想象一支笔在写字。电子光学系统决定笔尖有多细，扫描线圈决定笔尖落在哪儿，样品台承托纸张并决定大致观察区域。真实探针隔着真空就能激发信号，笔尖也没有一道把内部与外部分得干干净净的硬边。</p><h3>从样品向外追信号</h3><p>电子打到样品后会改变方向或把能量传给材料。一部分入射电子转回来，成为背散射电子。样品中被激发出来的低能电子里，有一部分能逃离表面，成为可收集的二次电子。探测器可以在样品室侧面，也可以集成在镜筒内。信号经转换后沿电路进入采集系统，配上扫描坐标才组成图像。</p><h3>画出两条不同的路线</h3><p>用蓝笔画出束流从电子源到样品的路，用红笔从样品画到探测器和显示器。假设一排有 1000 个采样位置，逐一画出前五个落点。沿蓝线改变偏转角，五个落点会依次移动，沿红线换探测信号，同一排位置就能得到另一组明暗。误把物镜当成投影机，就很难解释一组坐标为何能配上多张图。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>扫描坐标完全一样，为什么还能得到明暗不同的两幅图？</b><br>﹙1﹚每更换一行就换了物镜　﹙2﹚样品台移动了两个视场　﹙3﹚两路探测器记录了不同的信号<br><em>选 3　</em>位置和读数分别由扫描系统和探测通道提供，相同坐标可以对应多种读数。</div>
  <footer> <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=3">JEOL 整机结构图</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.070858.php">JEOL 二次电子探测器及安装位置</a> ·  <a href="https://www.jeol.com/words/semterms/20190129.113542.php">JEOL 背散射电子图</a></footer>
  </section><section id="lesson10">
- <header>SEM Atlas　/　整机剖析<a href="https://ayusne.github.io/sem-atlas/#learn/10">第 10 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　整机剖析</a><a href="#lab-journey">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/10">第 10 课</a></header>
  <h2>扫描和读数怎样在时间上对齐？</h2>
  <h3>一张图里藏着一只钟</h3><p>读一本书，能从左到右扫完一行，回到左端，再往下一行。常见的单向光栅扫描也这样走。沿一行快速移动的方向叫快扫方向，逐行推进的方向叫慢扫方向。系统按同一套时序安排偏转和采样。每个像素分到的一段采集时间叫<b>驻留时间</b>，一行结束回到下一行起点还要花回扫时间。</p><p>设一帧有 1000 列、800 行，每个像素驻留 2 微秒。单算采样需要 1.6 秒。若每行另有 50 微秒回扫，800 行就多花约 0.04 秒。这个估算还没包括帧间等待和数据传输。图片上相邻两列的采样时刻只差 2 微秒，上下相邻的两个点却可能相差约 2050 微秒。</p><h3>当读数总是迟到</h3><p>想象听写数字时，老师每报一个就指向下一格，你总是晚一拍才落笔。第十格的数字就写到了第十一格。若探测链有固定 4 微秒延迟且未经补偿，在这个例子中，边界可能沿快扫方向偏约两格。实际电子电路还可能把突变拖成缓坡，单纯错位只描述了其中一种现象。</p><h3>在纸上反过来扫</h3><p>画一条穿过三行的竖线。第一行从左往右，把竖线向扫描方向错记两格。第二行从右往左，仍向扫描方向错记两格。第三行重复第一行。看似笔直的边缘现在成了锯齿。换方向就反转的偏差提醒我们先检查时间关系，仅凭这一张图还不能把锯齿认作材料表面的缺口。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>每像素驻留 1 微秒，图像有 2000 列和 1000 行，仅有效采样要多久？</b><br>﹙1﹚2 秒　﹙2﹚0.2 秒　﹙3﹚20 秒<br><em>选 1　</em>总计两百万个像素，每像素一微秒，合计两百万微秒。</div>
  <footer> <a href="https://www.jeol.com/words/emterms/20121023.054958.php">JEOL 扫描与显示同步</a> ·  <a href="https://www.jeol.com/words/emterms/20180814.160853.php">JEOL 驻留时间与回扫时间</a></footer>
  </section><section id="lesson11">
- <header>SEM Atlas　/　整机剖析<a href="https://ayusne.github.io/sem-atlas/#learn/11">第 11 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　整机剖析</a><a href="#lab-vacuumline">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/11">第 11 课</a></header>
  <h2>为什么真空、温度和振动都会出现在图里？</h2>
  <h3>让电子沿预定路线到达</h3><p>镜筒里的气体分子可能把电子散射到别的方向。降低气压，单位体积里的分子变少，电子一路无碰撞通过的机会就增大。电子源附近还有另一层要求，残留气体吸附到发射表面可能改变电子供应。于是同一台仪器的不同区域可以有不同的真空需求。</p><p>低真空 SEM 允许样品室具有较高气压，同时让上方的电子源保持高真空。两个区域之间用小孔限制气体流动，再分别抽气，这叫<b>差动抽气</b>。可以把它想成用窄门连接的两个大厅，各有自己的出口。窄门只能减慢交换，无法完全隔绝两边，维持压力差还得靠持续抽气。</p><h3>真正需要稳定的是相对位置</h3><p>样品台和支架会随温度缓慢改变尺寸，振动会让样品相对束斑来回运动，外界变化的磁场还可能使束流偏转。设视场宽 2 微米，横向有 1000 个像素，每格对应 2 纳米。采完一帧的过程中若样品横向匀速漂移 10 纳米，从第一行到最后一行就可能累积五格偏移。笔直的边看上去也会倾斜。</p><h3>把采图时间画成一叠纸条</h3><p>剪十条纸，每条中央点一个黑点，逐行叠排。先让每条比上条右移一点，再试试左右交替偏移。前者连成斜线，后者得到波动的边。觉得所有不稳定都会让整张图均匀变糊，是忽略了扫描的先后次序。纸条说明运动能留下什么形状，单凭形状仍不能锁定来源。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>视场横向每像素代表 4 纳米，首行到末行之间样品横移了 12 纳米，图中约差几格？</b><br>﹙1﹚半格　﹙2﹚三格　﹙3﹚四十八格<br><em>选 2　</em>用位移除以每格代表的长度，得到 12 ÷ 4 = 3。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.034159.php">JEOL 差动抽气</a> ·  <a href="https://www.jeol.com/words/emterms/20121023.050258.php">JEOL 样品漂移</a> ·  <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf#page=24">JEOL 图解外界干扰</a></footer>
  </section><section id="lesson12">
- <header>SEM Atlas　/　整机剖析<a href="https://ayusne.github.io/sem-atlas/#learn/12">第 12 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　整机剖析</a><a href="#lab-quadrant">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/12">第 12 课</a></header>
  <h2>一块亮斑能证明这里有另一种元素吗？</h2>
  <h3>把所见和推断分别写下来</h3><p>一张背散射电子图上，灰色基体里有个明亮小岛。先写下能从图里核实的事实，例如同一幅图内岛中心平均灰度为 180，周围为 110。再问哪些机制能产生这个差别。成像条件相近、表面平坦时，平均原子序数较高的区域通常会给出更强的背散射信号。表面倾斜也会改变电子射向探测器的比例，同一成分的晶粒还可能因取向不同而显出明暗。</p><h3>两侧的读数能分辨什么</h3><p>设想在样品左右各有一个对称的探测单元。像在舞台两侧听同一位歌手，歌手转身，一边听得更响，另一边可能变轻。两边一起增大，则值得考虑歌手声音变强。电子散射比声音更依赖材料和方向，这个比喻只能帮你理解如何比较两个通道。</p><p>拿纸记下甲区左右读数 80 和 20，乙区读数 50 和 50。两区相加都得 100，相减却分别是 60 和 0。只看左边会说甲区亮得多。合看两边，方向差异更值得追查。对称求和能减弱部分地形影响，却无法排除晶体取向。</p><h3>让结论停在证据够得到的地方</h3><p>若要判断小岛含什么元素，可以对照岛内与周围的 X 射线能谱，简称 EDS。特征峰的能量有助于辨认元素，还要检查峰是否重叠，以及产生 X 射线的范围是否覆盖了周围材料。把“这个区域更亮”直接写成“这里有某种新元素”，中间缺的正是这一步独立检验。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>两个区域的背散射信号左右之和接近，左右之差却很大，应优先考虑什么？</b><br>﹙1﹚已确定有新元素　﹙2﹚两处高度完全相同　﹙3﹚坡面朝向对收集方向的影响<br><em>选 3　</em>相对两侧信号此消彼长可能来自倾斜，元素身份还需要独立证据。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20190129.113542.php">JEOL 背散射成分与取向衬度</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.014159.php">JEOL 分区探测器的和与差</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.013500.php">JEOL 能谱分析与谱峰重叠</a></footer>
  </section><section id="lesson13">
- <header>SEM Atlas　/　电子枪<a href="https://ayusne.github.io/sem-atlas/#learn/13">第 13 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子枪</a><a href="#lab-guns">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/13">第 13 课</a></header>
  <h2>同样靠加热发射电子，钨丝和六硼化镧差在哪？</h2>
  <h3>两种表面的出口高度</h3><p>一根细钨丝和一颗六硼化镧单晶看起来很不一样，在热发射电子枪中却扮演同一个角色，叫阴极。电子在材料内部占据不同能量的状态，获得足够能量的一小部分可以从表面逃到真空。阴极表面越容易放出电子，维持一定的发射就越有机会采用较低的工作温度。</p><p>看一组教学用的近似数值。钨的逸出功取 4.5 电子伏，六硼化镧也就是 LaB₆ 取 2.4 电子伏。两者相差约 2.1 电子伏。相应示例中的工作温度分别约为 2700 开尔文和 1700 开尔文。具体数值取决于表面晶面和电子源设计，不能从化学式推出唯一工作点。</p><h3>为什么较冷也能有较强的发射</h3><p>想象两个操场上的人都在练跳高。一个操场的横杆较低，即使运动员整体跳得低一些，也可能有更多人越杆。把热激发尺度 kT 看作比较高度的尺子，上面的钨约有 19 个这样的单位才够到出口，六硼化镧约需 16 个。横杆类比提示了高能尾部的重要性，真实发射还取决于材料和温度等因素，不能用两个高度直接相除来算电流。</p><h3>在纸上交换两个条件</h3><p>写下两行材料名称，分别列出温度和逸出功。先遮住逸出功一列，仅凭温度很容易押注钨丝。再揭开这一列，比较上面的两个比值。六硼化镧可以在较低温度提供较高亮度，同时对真空条件要求更高。选择电子源时，还得问样品处需要多细的探针和多少电流。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>六硼化镧能在较低温度获得良好热发射，最直接的材料原因是什么？</b><br>﹙1﹚电子本身更轻　﹙2﹚表面的逸出功较低　﹙3﹚六硼化镧没有表面势垒<br><em>选 2　</em>较低的表面能垒让更多电子有机会进入真空，实际发射仍受温度等因素影响。</div>
  <footer> <a href="https://ws.engr.illinois.edu/sitemanager/getfile.asp?id=2047#page=63">伊利诺伊大学电子显微课程的阴极比较</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.071558.php">JEOL 热发射电子枪</a> ·  <a href="https://physics.nist.gov/cuu/pdf/all.pdf#page=6">NIST 热能单位换算</a></footer>
  </section><section id="lesson14">
- <header>SEM Atlas　/　电子枪<a href="https://ayusne.github.io/sem-atlas/#learn/14">第 14 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子枪</a><a href="#lab-column">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/14">第 14 课</a></header>
  <h2>三极电子枪怎样把发散的电子收成一个交叉点？</h2>
  <h3>三个电极各做什么</h3><p>放大一根热钨丝的尖端，你会发现电子从一片有面积的表面出发，初始方向各异。传统三极热发射枪有三个电极。阴极提供电子，相对阴极处于较高电势的阳极使电子加速。阳极中央留孔，让部分电子继续进入镜筒。阴极附近还围着一只带孔的金属罩，叫韦内尔特电极，英文名 Wehnelt。</p><p>金属罩相对阴极带有负偏压，改变了发射区周围的电场分布。电子离开阴极时就会受这个场影响。部分原本向外散开的轨迹转向轴线，能穿过开口的束流也受到限制。只把金属罩当作一块挡板，会漏掉它对尚未碰到任何金属的电子也有作用。</p><h3>第一处细腰在哪里</h3><p>想象一束花茎在手里收拢，再向另一端散开。从侧面看，最窄处像个交叉点。电子束的这段细腰叫<b>交叉斑</b>，后面的透镜可以把它当作有效电子源继续缩小。花茎被手捏住，电子则由电场改变轨迹。不同轨迹也很难全都穿过同一个数学点，典型钨丝枪的交叉斑仍有十几微米宽。</p><h3>试着把细腰缩小</h3><p>画六条向中间靠拢再散开的曲线，故意让交点稍微错开。逐处画垂直于光轴的短线，找出能同时包住六条曲线的最短一条。假设这里宽 15 微米，后续透镜把它的像缩小到千分之一，几何像就宽 15 纳米。这个数只算了源像，衍射和透镜误差也会参与决定最终探针的宽度。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>三极热发射枪的交叉斑位于哪里？</b><br>﹙1﹚样品上每一条扫描线的起点　﹙2﹚阴极金属内部　﹙3﹚电子离开阴极后，束流先会聚再发散的细腰<br><em>选 3　</em>交叉斑是电子束形成的有限大小的有效源，镜筒还要继续把它的像缩小。</div>
  <footer> <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=3">JEOL 三极电子枪结构</a> ·  <a href="https://www.jeol.com/words/emterms/20121023.004400.php">JEOL 韦内尔特电极</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.030159.php">JEOL 交叉斑的定义与尺寸</a></footer>
  </section><section id="lesson15">
- <header>SEM Atlas　/　电子枪<a href="https://ayusne.github.io/sem-atlas/#learn/15">第 15 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子枪</a><a href="#lab-quanta">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/15">第 15 课</a></header>
  <h2>冷场发射和肖特基发射都用尖端，电子怎样出来？</h2>
  <h3>尖端附近的势垒变了形</h3><p>把金属表面画成一道挡住电子的能量山坡。很强的局部电场会改变表面外的势能分布，让山坡向外迅速降低。对于给定能量的电子，需要穿过的禁阻区变窄了。冷场发射枪利用尖锐的钨尖端，在接近室温的条件下让电子通过量子隧穿进入真空。这里的“冷”表示发射机制允许尖端在接近室温下工作，发出的电子随后仍能被加速。</p><h3>一个主要穿过去，一个主要越过去</h3><p>肖特基发射枪也利用强电场，常用表面带锆氧层的钨单晶尖端，并将尖端加热。表面材料帮助降低逸出功，外加电场又使有效势垒降低，因而能量足够的热电子更容易越过势垒。把两种源都想成走山路，冷场发射像穿隧道，肖特基发射像翻过降低的山口。隧穿是概率事件，实体山里并没有预先开出的通道。</p><h3>读两组数字再选证据</h3><p>同一批电子的能量也有分布宽度，叫能量展宽，简称能散。冷场发射的典型值约为 0.3 电子伏，肖特基约为 0.4 至 1 电子伏。取后者为 0.6，在纸上用每格 0.1 电子伏画出两个宽度。前者占三格，后者占六格。</p><p>如果任务改成长时间积累微弱信号，仅凭这两道宽度就能决定吗？还要比较电流大小和稳定性。冷场发射对尖端吸附敏感，肖特基源通常能稳定提供较大束流，具体表现还取决于真空和仪器设计。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>关于冷场发射中的“冷”，哪种理解最准确？</b><br>﹙1﹚尖端接近室温也能靠强场辅助隧穿发射　﹙2﹚电子抵达样品时动能接近零　﹙3﹚整台仪器都要处于低温<br><em>选 1　</em>冷描述发射端的工作状态，电子抵达样品时的能量还由后续电场决定。</div>
  <footer> <a href="https://www.jeol.com/words/emterms/20121023.105957.php">JEOL 冷场发射机理</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.042659.php">JEOL 肖特基发射与电流稳定性</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.013100.php">JEOL 各类电子源的能量展宽</a></footer>
  </section><section id="lesson16">
- <header>SEM Atlas　/　电子枪<a href="https://ayusne.github.io/sem-atlas/#learn/16">第 16 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子枪</a><a href="#lab-phase">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/16">第 16 课</a></header>
  <h2>亮度、电流和能散各自限制了什么？</h2>
  <h3>数一数经过的电子</h3><p>假设探针电流为 10 皮安，也就是每秒通过 10⁻¹¹ 库仑电荷。一个电子带的电荷量大小约为 1.60 × 10⁻¹⁹ 库仑。把电流乘以 1 微秒，再除以单个电子的电荷量，就得到这段时间平均约有 62 个入射电子。每次实际经过的个数会波动，探测器收集到的信号还要看样品如何响应。</p><h3>同样的电流能挤进多细的探针</h3><p>想象一群人通过广场。每秒通过多少人相当于电流。再要求他们都通过一扇小门，行走方向还要落在很窄的范围内，就得同时考察人群的密集程度和方向分布。电子光学里的<b>亮度</b>指单位面积、单位立体角所承载的电流。立体角描述一束方向在空间里张开多大。比较亮度时应放在相同束能下。</p><p>人的队伍可以主动靠拢，理想无像差透镜在相同束能下只能在面积和方向范围之间调配。画一个圆代表探针，把直径缩到一半。面积只剩四分之一，若亮度均匀且方向范围不变，能通过的电流也只剩四分之一。调亮显示器无法改变这一限制。</p><h3>能量分得齐不齐</h3><p>若能散为 1 电子伏，束能为 10000 电子伏，相对展宽是万分之一。把束能改成 1000 电子伏，相同能散占到千分之一。磁透镜对不同动量电子的会聚程度不同，导致焦点分散，叫色差。较低束能下，相同的绝对能散往往更值得关注。要比较细节表现，电流、亮度和能散三项最好分开读。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>保持亮度、束能和方向范围不变，均匀的圆形探针直径减半，电流约变成多少？</b><br>﹙1﹚原来的一半　﹙2﹚原来的四分之一　﹙3﹚原来的两倍<br><em>选 2　</em>电流随探针面积变化，圆面积与直径的平方成正比。</div>
  <footer> <a href="https://physics.nist.gov/cuu/Constants/Value/e.html">NIST 基本电荷</a> ·  <a href="https://www.jeol.com/words/emterms/20121023.015859.php">JEOL 亮度与理想透镜</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.013100.php">JEOL 能散和低束能色差</a></footer>
  </section><section id="lesson17">
- <header>SEM Atlas　/　电子光学<a href="https://ayusne.github.io/sem-atlas/#learn/17">第 17 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子光学</a><a href="#lab-magnet">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/17">第 17 课</a></header>
  <h2>一圈导线和几块铁怎样组成透镜？</h2>
  <h3>先在剖面图里找空白</h3><p>玻璃透镜靠弯曲的界面改变光线方向。看一张电磁透镜的剖面图，中央却是一条贯通的真空通道。电子从通道内经过，受到周围磁场的作用。只要让一束近似平行的电子通过后向轴线靠拢，这个空间区域就有了会聚透镜的作用。从透镜的主平面量到平行束会聚处的距离叫焦距，会聚越强，焦距通常越短。</p><h3>三个部件分工</h3><p>通直流电的<b>线圈</b>产生磁场。包在线圈外的<b>磁轭</b>常用容易导磁的软铁制成，把磁通引向中央。靠近光轴的精密端部叫<b>极靴</b>。相对的极靴之间留有窄隙，磁场集中在间隙及其附近，形成绕光轴近似旋转对称的场。改变线圈的励磁电流可以改变透镜强度，焦点也会随之移动。</p><p>想象一条水道把水引到窄口，这有助于区分引导和集中两种作用。磁场在真空中也存在，磁力线是表示方向和强弱的画法，不能把它当成从铁里流出来、沿途消耗的水。</p><h3>从两种视角认出同一只镜头</h3><p>画一条竖直光轴，在左右各画一个代表线圈绕组截面的方块。再绕轴转一圈想象它的立体形状。沿轴往下看，两个方块合成一个圆环。把纸上的剖切方向转过 90 度，理想透镜的截面仍然相同。容易误把剖面里左右两块绕组看成两支横向推电子的磁铁。判断它们的作用，要先看整个场绕哪条轴对称。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>磁透镜剖面中央留着真空通道，电子为什么仍然能会聚？</b><br>﹙1﹚极靴附近的磁场伸入通道并改变电子方向　﹙2﹚电子撞上了玻璃曲面　﹙3﹚磁轭吸走了全部离轴电子<br><em>选 1　</em>透镜利用通道内有特定空间分布的磁场改变轨迹，电子无须接触固体。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.034959.php">JEOL 磁透镜的剖面与磁场</a> ·  <a href="https://www.jeol.com/words/emterms/20121023.104257.php">JEOL 磁轭</a> ·  <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=4">JEOL 透镜结构与焦距</a></footer>
  </section><section id="lesson18">
- <header>SEM Atlas　/　电子光学<a href="https://ayusne.github.io/sem-atlas/#learn/18">第 18 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子光学</a><a href="#lab-immersion">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/18">第 18 课</a></header>
  <h2>磁力总是横着推，电子怎么还能向中心靠拢？</h2>
  <h3>从一条偏离光轴的轨迹开始</h3><p>假设电子沿光轴方向进入一只圆形磁透镜，位置稍微偏右。要是整个空间只有均匀的轴向磁场，速度与磁场平行，电子根本不会转弯。关键在透镜入口。轴向磁场从弱变强，边缘处的磁力线向内弯曲。离轴电子除了遇到沿光轴的磁场，还遇到指向轴线的径向分量。</p><p>磁场对运动电荷施加的力就是洛伦兹力中的磁力部分。电子向前的速度与径向磁场配合，先产生绕轴的切向运动。有了这个速度分量，轴向磁场又能施加指向轴线的力。两个效应沿路径连续发生，电子在转动中逐渐向中间靠拢。</p><h3>用两个箭头核对方向</h3><p>沿电子前进方向看，把光轴画成纸中央的点。电子在点的右边，速度朝纸内。假设该处径向磁场向左，轴向磁场朝纸内。按右手规则做叉乘，记得对负电荷反向。先用朝纸内的速度配向左的磁场，电子受力向下。再用新获得的向下速度配朝纸内的磁场，得到向左的力，正好朝向光轴。</p><h3>反过来还能会聚吗</h3><p>在纸上把两个磁场箭头同时反向，重复一遍。首次侧推改为向上，第二次仍向左。像左右旋向相反的两座螺旋楼梯，都能把人带到下层。楼梯靠台阶约束脚步，电子的旋转来自磁场。理想圆透镜反转磁场会改变旋转方向，会聚作用依然保留。以为磁极一换就变成发散透镜，漏算了切向速度也会反向。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>忽略其他场，把理想圆磁透镜的磁场整体反向，原本平行入射的电子束会怎样？</b><br>﹙1﹚继续按原方向旋转并发散　﹙2﹚完全不再偏转　﹙3﹚反向旋转且仍会聚<br><em>选 3　</em>径向场反转使切向速度反向，轴向场也反转，向内的力仍然向内。</div>
  <footer> <a href="https://www.jeol.com/words/emterms/20140227.114330.php">JEOL 磁透镜中的旋转和会聚</a> ·  <a href="https://openstax.org/books/university-physics-volume-2/pages/11-2-magnetic-fields-and-lines">OpenStax 洛伦兹力的方向</a></footer>
  </section><section id="lesson19">
- <header>SEM Atlas　/　电子光学<a href="https://ayusne.github.io/sem-atlas/#learn/19">第 19 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子光学</a><a href="#lab-stop">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/19">第 19 课</a></header>
  <h2>聚光镜、光阑和物镜怎样分配一束电子？</h2>
  <h3>三件事沿途发生</h3><p>热发射枪形成的交叉斑可能有十几微米宽，样品上的探针却要小得多。聚光镜先改变源像的大小和后续束流的展开方式。光阑是一片带小孔的材料，只有到达孔内的轨迹能够继续通过。物镜在接近样品的一段完成最后的会聚。电子束靠近焦点时像个圆锥，锥面与中心轴的夹角叫<b>会聚半角</b>，常写成 α。</p><p>可以用投影灯和一块带孔的纸板来想象。灯光铺得越宽，固定小孔放过去的光就可能越少。这个类比只说明几何截取。真实电子还有波动性，无法只靠直线光路推算焦点有多小。</p><h3>为什么聚得更紧，过去的反而更少</h3><p>画两束宽度相同的平行线，分别在离光阑很远和很近的上游位置交叉，再让它们继续散开。交叉位置靠前的那束到达光阑时可能已经展开得很宽。常见的聚光镜与固定光阑组合中，较强的聚光镜励磁可以让源像更小，也可能使通过光阑的电流更少。具体关系取决于镜筒布局。</p><h3>给小孔算一笔账</h3><p>假设光阑处的电流密度均匀，束斑大到盖住整个小孔。把纸上的圆孔直径从 40 个单位减到 20 个单位，面积变为四分之一，原先通过 80 皮安，现在约有 20 皮安。若原先整束电子都在新孔以内，答案就完全不同。用孔径数字直接断言探针直径会按同一比例缩小，既忽略了光阑处的束宽，也忽略了物镜的作用。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>光阑孔径减半后，为什么通过的电流可能几乎不变？</b><br>﹙1﹚原来的电子束已经完全落在新孔以内　﹙2﹚电子的电荷自动加倍　﹙3﹚小孔会产生等量新电子<br><em>选 1　</em>光阑截取的是落在孔外的轨迹，几乎没有轨迹被新增的遮挡区截住时，电流变化也很小。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.041259.php">JEOL 聚光镜与光阑配合示意</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.020259.php">JEOL 会聚半角与衍射</a> ·  <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=18">JEOL 物镜及探针形成</a></footer>
  </section><section id="lesson20">
- <header>SEM Atlas　/　电子光学<a href="https://ayusne.github.io/sem-atlas/#learn/20">第 20 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子光学</a><a href="#lab-column">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/20">第 20 课</a></header>
  <h2>探针越细，凹凸表面就越容易处处清楚吗？</h2>
  <h3>最细的地方也有宽度</h3><p>画两条相交的斜线，交点代表理想焦点。把纸贴近看，笔画本身有粗细。真实电子探针也有宽度，来源包括缩小后的电子源像、小孔衍射、球差和色差。球差让离轴较远的轨迹与近轴轨迹交在不同位置，色差则来自不同能量的电子会聚程度不同。</p><p>把会聚半角 α 缩小，球差通常减弱，衍射造成的展宽却会增大。把 α 放大，趋势又反过来。这就解释了为什么最细探针常出现在两者之间的某个角度。铅笔画出的粗线能表示宽度，解释不了衍射这项随孔径变化的波动效应。</p><h3>离开焦平面会多模糊</h3><p>同一画面里，颗粒的顶部和底部可能相差几微米。物面前后仍能接受的清晰范围叫<b>景深</b>。先忽略焦点本身的宽度，把探针画成一对尖端相接的圆锥。离焦距离为 z 时，几何模糊斑直径约为 2α|z|，这里 α 很小，用弧度表示。半角 5 毫弧度就是 0.005 弧度，离焦 1 微米会产生约 10 纳米的几何模糊斑。</p><h3>在纸上给清晰度划线</h3><p>在两条斜线间找出宽度刚好达到 10 纳米的上下两个位置。按刚才的简化模型，它们相隔约 2 微米。把半角加倍，同样的宽度限制只容许约 1 微米的总范围。真实探针已经占去一部分模糊余量，能接受的宽度也取决于想看的细节。整颗粒轮廓清楚，表面细纹却只能看清一层，两种观察可以同时成立。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>在双圆锥近似中，允许的模糊直径不变，会聚半角减半会怎样？</b><br>﹙1﹚估算景深减半　﹙2﹚估算景深加倍　﹙3﹚探针宽度必定为零<br><em>选 2　</em>几何离焦斑直径约与半角和离焦距离的乘积成正比，较小半角允许更大的离焦距离。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.063858.php">JEOL 探针直径的四个来源</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.042359.php">JEOL 景深与样品实例</a> ·  <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf#page=18">JEOL 工作距离与物镜光阑</a></footer>
  </section><section id="lesson21">
- <header>SEM Atlas　/　像差与校正<a href="https://ayusne.github.io/sem-atlas/#learn/21">第 21 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　像差与校正</a><a href="#lab-airy">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/21">第 21 课</a></header>
  <h2>对焦已经很准，为什么光斑还有宽度？</h2>
  <h3>先想象一束没有像差的电子</h3><p>把会聚的电子束画成一个尖朝下的圆锥。样品表面恰好穿过锥尖时，几何模型给出一个点。表面离开锥尖一段距离 Δz，就截出一个圆。把束流外缘与轴线的夹角记作会聚半角 α，用弧度表示。小角度下，失焦圆的直径约为 2α∣Δz∣。这里取距离的绝对值，因为表面在锥尖两侧都能截出圆。</p><p>假设 α 为 5 毫弧度，表面高出焦面 1 微米。把单位都换成纳米，直径约为 2 × 0.005 × 1000 = 10 纳米。同一幅图里，一粒灰尘的顶部清楚，底部已经可能模糊。</p><h3>真实的锥尖分成一小段</h3><p>常规圆对称物镜让远离轴线的电子比近轴电子更早会聚，这叫<b>球差</b>。即使沿轴寻找最细的截面，外圈和内圈的电子也很难同时到达一点。按常用的最小弥散圆估算，球差贡献随 α 的三次方增长。</p><p>同样的入射方向上，能量不同的电子还会被透镜偏转不同的角度。这叫<b>色差</b>。这里的“色”借自光学，电子图像仍然可以是灰度图。色差贡献近似正比于 α 和相对能量展宽 ΔE/E。</p><h3>在纸上缩小锥角</h3><p>把半角减半，保持其他条件不变。失焦圆和色差项都减半，球差项变为八分之一。光阑越小越好吗？圆锥类比漏掉了电子的波动性。小角度下衍射项约与半角成反比，此刻会增为两倍。画出一条上升曲线和一条下降曲线，就能理解为什么需要在中间寻找合适的半角。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>其他条件相同，会聚半角加倍时，球差对最小弥散圆直径的贡献怎样变化？</b><br>﹙1﹚增为两倍　﹙2﹚增为八倍　﹙3﹚减为一半<br><em>选 2　</em>球差项随半角的三次方增长，半角加倍就要乘上 2 × 2 × 2。这个倍数只适用于球差这一项。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.063858.php">JEOL 电子探针直径</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.024959.php">JEOL 球差</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.011200.php">JEOL 色差</a></footer>
  </section><section id="lesson22">
- <header>SEM Atlas　/　像差与校正<a href="https://ayusne.github.io/sem-atlas/#learn/22">第 22 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　像差与校正</a><a href="#lab-stigma">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/22">第 22 课</a></header>
  <h2>为什么颗粒在焦点两侧朝不同方向拉长？</h2>
  <h3>一束电子有两个最窄处</h3><p>想象两只手分别从左右和前后挤压一束平行的细线。左右先收拢时，俯视能看到一条前后延伸的细线。再往下，左右已经散开，前后才刚收拢，线条就转了九十度。电子透镜沿两个互相垂直的方向聚焦能力不同时，也会产生这样的两个线焦。这种现象叫<b>轴上像散</b>。</p><p>磁性材料不均匀或透镜几何形状稍有偏差，都可能破坏轴对称性。挤线的比喻只解释束斑形状。真正的电子在电磁场中改变轨迹，两个主要方向也可以斜对着屏幕。</p><h3>看颗粒，也看颗粒之间的缝</h3><p>探针沿水平方向拉长时，一个采样位置会混入左右两边的信号。两颗左右相邻的小球容易连成一片，上下相邻的却可能还分得开。越过焦点，最容易混在一起的那对小球随之改变。</p><p>在两个线焦之间可以找到一个近似圆形的截面。只看这一帧，常会以为像散已经消失。这个圆的直径仍可能比校正后的探针大很多。</p><h3>用三张描图纸做一次判断</h3><p>画四个小点，排成正方形。在三张描图纸上分别给每个点套上横椭圆、圆、竖椭圆。按顺序叠回原图，观察哪一组缝隙先消失。如果一组焦点前后的图都只有同一方向的长条，还要考虑样品本身的刻痕或扫描拖影。多个细节随焦点一起交换模糊方向，才是更有力的像散线索。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>两侧焦面上的小点分别横向和纵向拉长，中间一帧接近圆形。能得出什么结论？</b><br>﹙1﹚中间帧的探针一定最理想　﹙2﹚样品在旋转　﹙3﹚中间可能仍有像散造成的模糊<br><em>选 3　</em>两个线焦之间的弥散圆可以很圆，也可以很宽。要比较校正前后的细节和焦点两侧的方向变化。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.074458.php">JEOL 像散与线焦</a> ·  <a href="https://www.jeol.com/words/semterms/20201020.111014.php">JEOL 消像散前后的焦点序列</a></footer>
  </section><section id="lesson23">
- <header>SEM Atlas　/　像差与校正<a href="https://ayusne.github.io/sem-atlas/#learn/23">第 23 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　像差与校正</a><a href="#lab-correct">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/23">第 23 课</a></header>
  <h2>视场中央很清楚，边缘出了什么问题？</h2>
  <h3>用点、面和尺区分三种误差</h3><p>设想在一块平板上排满等距小圆点。先看单个点。如果边上的点出现一头亮、一头拖尾的彗星形状，可能有<b>彗差</b>。偏离光轴后，同一束中从不同角度通过透镜的电子落点不再对称。</p><p>接着看整块平板。中央最清楚时，四周均匀发虚，换一个焦点四周又一起清楚，这符合<b>场曲</b>的表现。可以把各处的最佳焦点连成一只浅碗，平板只能与这只碗的部分区域重合。浅碗只代表最佳聚焦位置，样品本身完全可以是平的。</p><p>最后拿尺量点间距。如果点依然锐利，间距却沿半径系统变化，就要考察<b>畸变</b>。直线向外鼓或向内收，都会使一把按中央校准的尺子在边缘失准。</p><h3>把清晰度和位置分开检验</h3><p>假设标准样品相邻十个间隔合计 10 微米，图中中央跨 500 像素，边缘跨 510 像素。中央每个像素对应二十纳米。用中央的标定换算边缘，结果是 10.2 微米，偏大 2%。让圆点边缘看起来更锐利，消除不了这项长度误差。</p><p>在纸上画两套网格，一套只给外圈的点加模糊光晕，另一套只把外圈间距拉大。试着分别标点心和量间距。这个实验也提示了判读边界。扫描电镜逐点写图，偏转系统的非线性同样会扭曲网格。样品倾斜也会改变清晰区域。只凭一张图，很难把全部误差归给物镜。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>平面标准网格的点都很锐利，边缘间距却比中央大。优先检查哪一项？</b><br>﹙1﹚几何畸变与局部标尺　﹙2﹚中央是否失焦　﹙3﹚探测器背景是否偏暗<br><em>选 1　</em>畸变改变点的位置关系，即便每个点都很清楚，局部长度仍可能失准。</div>
  <footer> <a href="https://www.jeol.com/words/emterms/20230712.php">JEOL 离轴几何像差</a> ·  <a href="https://www.jeol.com/words/emterms/20121023.033759.php">JEOL 离轴彗差</a> ·  <a href="https://backend.orbit.dtu.dk/ws/portalfiles/portal/5571492/Loca_PhDThesis_revised.pdf#page=58">丹麦技术大学 扫描电镜尺寸计量</a></footer>
  </section><section id="lesson24">
- <header>SEM Atlas　/　像差与校正<a href="https://ayusne.github.io/sem-atlas/#learn/24">第 24 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　像差与校正</a><a href="#lab-wobble">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/24">第 24 课</a></header>
  <h2>对中、对焦和消像散分别能修正什么？</h2>
  <h3>先跟踪一颗小点的中心</h3><p>设想有一段焦点周期变化的录像。画面中的小点一会儿散开，一会儿收拢。如果点心还随焦点左右往返，就值得检查束流通过物镜和光阑的位置。束流偏心时，透镜改变聚焦强度也会改变落点。<b>对中</b>的目标之一，就是减少这种联动。</p><p>用纸笔标出三帧点心，横坐标依次为 100、104、100 像素。若每次调焦周期都重复这条轨迹，它比一次偶然偏移更有说服力。持续向同一方向缓慢滑走则还要考虑漂移。</p><h3>再看点的宽度和方向</h3><p>对焦改变整体会聚位置。消像散器可用两组方向相差四十五度的四极场，沿一条轴增强会聚，沿垂直轴减弱会聚。两组分量配合，能补偿不同方位的椭圆形束斑。</p><p>把调焦想成让两位赛跑者一起往前走，把消像散想成缩短两人到终点的距离差。这个比喻只适用于两个主方向的焦点。实际校正会相互影响，判断时还要回看平均焦点和点心。</p><h3>给校正设一个可检验的终点</h3><p>找一组已有的焦点序列，给每帧标记点心、横向宽度和纵向宽度。点心稳定、两个方向在同一帧附近都最窄，比单看一条纹理变锐更有用。普通消像散器无法把不同能量的电子分开再聚焦。即便配有专门的球差或色差校正器，有限的电子源尺寸、衍射和信号产生范围仍会限制可分辨的细节。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>同一个点的中心随调焦周期反复左右移动，应该先关注什么？</b><br>﹙1﹚输出文件的灰度位数　﹙2﹚样品的平均原子序数　﹙3﹚束流与物镜光阑的对中<br><em>选 3　</em>调焦强度与落点联动是偏心的线索。消像散主要补偿不同方向的聚焦差。</div>
  <footer> <a href="https://www.cnfusers.cornell.edu/sites/default/files/Equipment-Resources/CNF_SEM_basicsv2_0.pdf#page=28">康奈尔大学 物镜光阑对中</a> ·  <a href="https://www.jeol.com/words/semterms/20201020.111014.php">JEOL 消像散器</a> ·  <a href="https://www.jeol.com/words/emterms/20121023.054958.php">JEOL 扫描电镜的分辨率</a></footer>
  </section><section id="lesson25">
- <header>SEM Atlas　/　偏转与扫描<a href="https://ayusne.github.io/sem-atlas/#learn/25">第 25 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　偏转与扫描</a><a href="#lab-column">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/25">第 25 课</a></header>
  <h2>为什么扫描电子束常用上下两级偏转？</h2>
  <h3>束流在某个截面有两个自由度</h3><p>在纸上画一条竖直的光轴，再画一条斜线代表束流中心。指定一条水平参考线，斜线穿过它的位置和斜率，分别告诉我们束流<b>经过哪里</b>和<b>朝向哪里</b>。只规定一个交点，有无数条方向不同的斜线满足要求。</p><p>在一个方向上，一组偏转线圈能改变束流的前进角度。随后束流走得越远，横向偏移就越大。线圈位置固定时，只改偏转强度，位置和方向会跟着一起变。在不同高度布置第二级，就多了一次改变方向的机会。</p><h3>让许多条射线通过同一个点</h3><p>假定两个偏转位置相距 10 毫米，暂时忽略透镜。上级让束流向右偏 1 毫弧度，走到下级时已经向右偏移约 10 微米。下级再向左转 2 毫弧度，束流最终向左倾 1 毫弧度。再走 10 毫米，它恰好穿回光轴。</p><p>把两个角度同时加倍，画出第二条折线。两条线会穿过同一点，继续往下却落在不同位置。这个共同交点就是一个扫描支点。选好支点，有利于让扫描束通过物镜附近合适的区域，控制离轴误差。</p><h3>区分上下两级与左右上下</h3><p>两级偏转好比用两根手指在不同高度扶一支长笔，可以同时控制笔身的位置和倾角。笔是直的，电子轨迹在磁场中却会连续弯曲，实际支点取决于透镜和偏转场。上级只管横向、下级只管纵向是常见误解。刚才的两级计算全在一个平面内，做二维扫描还需要另一个方向的偏转分量。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>纸上模型中两级偏转角按相同比例加倍，哪一项保持不变？</b><br>﹙1﹚到达下级时的横向偏移　﹙2﹚离开下级时的倾角　﹙3﹚折线再次与光轴相交的高度<br><em>选 3　</em>横向偏移和回到光轴的倾角同时加倍，小角度下两者的比值保持不变。</div>
  <footer> <a href="https://www.jeol.com/words/emterms/20121023.075958.php">JEOL 双级偏转原理</a> ·  <a href="https://backend.orbit.dtu.dk/ws/portalfiles/portal/5571492/Loca_PhDThesis_revised.pdf#page=58">丹麦技术大学 扫描镜筒结构</a> ·  <a href="https://patentimages.storage.googleapis.com/07/bf/f1/bfbf31e4c8a17c/US10262832.pdf#page=1">宽视场扫描电镜的支点设计实例</a></footer>
  </section><section id="lesson26">
- <header>SEM Atlas　/　偏转与扫描<a href="https://ayusne.github.io/sem-atlas/#learn/26">第 26 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　偏转与扫描</a><a href="#lab-journey">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/26">第 26 课</a></header>
  <h2>探测器只报强弱，画面坐标从哪里来？</h2>
  <h3>给一串数字排座位</h3><p>设想有人拿笔逐行扫过一页方格纸，另一个人只能听见每格报出的亮度。双方约定每行四格，从左向右，扫完就换行。听见 2、2、8、8、2、2、8、8，记录者便能画出两行左暗右亮的图案。</p><p>扫描电镜也做类似的事。扫描系统提供当前的行列地址，探测器把此时收集的信号交给读出系统，二者按共同的时序对应起来。传统显示器让屏幕光点同步移动，数字系统则把数值写到对应的存储位置。屏幕刷新可以晚于采集，保存的图也能在扫描结束后反复显示。</p><h3>试着把记录推迟一格</h3><p>在纸上画一条竖直亮线，每行第三格亮。若信号比地址晚一个像素到达，仍按当前地址记数，亮线就会出现在第四格。把扫描方向倒过来再画，时间延迟造成的位置偏差也会反向。真实系统还有响应展宽，亮线可能同时变宽。报数游戏里所有人都能瞬间换格，这一点只是简化。</p><h3>图像放大时改变了什么</h3><p>同一块宽 100 毫米的显示区域，呈现宽 100 微米的样品区域，显示倍率是 1000 倍。让束流只扫宽 50 微米的区域，铺满原屏幕，就变成 2000 倍。探测器与样品的距离可以完全相同。</p><p>把既有图片在电脑上拖大一倍，也会使屏幕上的线条变宽，却没有多采一个位置。图像跨设备传阅时，应让比例尺和图像一起缩放，单独写下拍摄倍率容易误导读者。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>把同一串亮度数据从每行四格改为每行八格来排，什么会发生变化？</b><br>﹙1﹚每个数的实测强度　﹙2﹚图案的行列关系　﹙3﹚入射电子的能量<br><em>选 2　</em>图像的空间结构依赖行列地址，重新排布可以改变图案，原始读数仍然相同。</div>
  <footer> <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=7">JEOL 扫描、显示同步与倍率</a> ·  <a href="https://www.jeol.com/column/mp_detail022.php">JEOL 扫描区域与观察倍率</a></footer>
  </section><section id="lesson27">
- <header>SEM Atlas　/　偏转与扫描<a href="https://ayusne.github.io/sem-atlas/#learn/27">第 27 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　偏转与扫描</a><a href="#lab-frames">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/27">第 27 课</a></header>
  <h2>为什么像素数乘以驻留时间还算不准一帧？</h2>
  <h3>一行里有一段时间没有写入画面</h3><p><b>像素驻留时间</b>是分给一个像素的采集时段。同一像素的信号可以在这个窗口里累计。束流可以逐步定位，也可以在时段内连续扫过一小段距离。把每个像素理解成一个时间窗口，就能解释两种情形。</p><p>在常见的单向光栅扫描中，束流沿快扫描方向走完一行，还要返回下一行开头。偏转电流需要时间变化，行首也可能预留稳定时间。这段行回扫大多不产生有效图像列。一帧结束后，有的系统还会安排帧回扫或其他等待。</p><h3>算一笔行回扫的时间账</h3><p>假设每行 1000 个像素，共 800 行，每像素采集 1 微秒，每行另计 100 微秒用于回扫和稳定。有效采集为 0.8 秒，回扫共占 0.08 秒，合计 0.88 秒，暂时忽略帧间等待。</p><p>现在把每像素驻留时间缩到 0.1 微秒。有效采集只要 0.08 秒，回扫仍需 0.08 秒。整帧用时降至 0.16 秒，速度只提高了 5.5 倍。把驻留缩短十倍就能把帧率提高十倍的推断，漏算了每行的固定开销。</p><h3>画一把时间尺</h3><p>画八行短线，用蓝笔标采样，用灰笔标回扫。把蓝段缩短后，再比较灰段占比。这像读一页文字，眼睛从行末移回行首也要花时间。双向扫描可以在返程记录数据，两种方向的延迟和几何误差却可能不同。没有写进图像的时间内，样品是否仍受照，还取决于系统有没有让电子束暂时避开样品。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>每行有效采集 100 微秒，回扫另用 100 微秒。只把有效采集时间减半后，一行要多久？</b><br>﹙1﹚150 微秒　﹙2﹚50 微秒　﹙3﹚100 微秒<br><em>选 1　</em>每行还需要原来的 100 微秒回扫，和 50 微秒有效采集相加得到 150 微秒。</div>
  <footer> <a href="https://www.jeol.com/words/emterms/20180814.160853.php">JEOL 驻留与行回扫时间</a> ·  <a href="https://ag.purdue.edu/department/arge/facilities-and-research/microscopy/training/sem-pixel-dwell-time.html">普渡大学 驻留时间与图像质量</a></footer>
  </section><section id="lesson28">
- <header>SEM Atlas　/　偏转与扫描<a href="https://ayusne.github.io/sem-atlas/#learn/28">第 28 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　偏转与扫描</a><a href="#lab-history">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/28">第 28 课</a></header>
  <h2>增加像素时，样品每平方纳米会多收到多少电子？</h2>
  <h3>先把格子换成样品上的长度</h3><p>宽 2 微米的视场分成 1000 列，像素间距约为 2 纳米。每个像素标记一个采样位置，实际信号可能来自跨越多格的区域。好比用粗笔在方格纸上点墨，方格再细，墨点也有自己的宽度。</p><p>对周期纹理，采样间距应小于最短目标周期的一半。试着画一条周期为 4 纳米的正弦曲线，每隔 2 纳米恰好在过零处取值。得到的全是零。这个极限例子说明了采样为什么要留余量。过稀时，精细条纹还可能伪装成更宽的条纹，这叫混叠。</p><h3>再数入射电子</h3><p>电子的电荷量大小约为 1.602 × 10⁻¹⁹ 库仑。束流 I 乘以驻留时间 t 给出电荷量，除以单个电子的电荷量，就得到平均入射电子数。以 16 皮安、1 微秒为例，每像素约 100 个电子。这个数与探测器最终收到的电子数要分开。</p><p><b>电子注量</b>指单位面积累计入射的电子数。按正方形像素、均匀单帧扫描计算，忽略回扫照射，刚才每格 4 平方纳米，平均注量约为每平方纳米 25 个电子。</p><h3>排四个小格试算</h3><p>把每个旧格拆成四格，束流和驻留时间保持原值。新格边长 1 纳米，每格仍有约 100 个入射电子，平均注量变为原来的四倍。若要保持原注量，可以在纸上把驻留也除以四，再算每格还剩多少电子。注量只记录数量，电子能量、材料和信号产生过程还会影响图像和样品变化。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>固定视场、束流和每像素驻留时间，横纵像素数都加倍，单帧平均注量怎样变化？</b><br>﹙1﹚不变　﹙2﹚增为四倍　﹙3﹚加倍<br><em>选 2　</em>同一面积内需要采集四倍的像素，每个像素的入射电子数不变，平均注量就增为四倍。</div>
  <footer> <a href="https://isl.stanford.edu/~abbas/ee392b/lect09.pdf#page=3">斯坦福大学 空间采样与混叠</a> ·  <a href="https://qnn-rle.mit.edu/wp-content/uploads/2020/10/AAgarwal-PhD-EECS-September2020.pdf#page=35">麻省理工学院 电子数与单位面积照射量</a> ·  <a href="https://ag.purdue.edu/department/arge/facilities-and-research/microscopy/training/sem-beam-current.html">普渡大学 扫描束流</a></footer>
  </section><section id="lesson29">
- <header>SEM Atlas　/　电子与物质<a href="https://ayusne.github.io/sem-atlas/#learn/29">第 29 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子与物质</a><a href="#lab-transport">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/29">第 29 课</a></header>
  <h2>一颗入射电子怎样在材料里拐弯和失去能量？</h2>
  <h3>给每次相遇记两笔账</h3><p>设想能跟着一颗电子进入实心材料。每遇到一次相互作用，就记下运动方向改变了多少，动能又减少了多少。把两个问题分开，才能看清一颗电子为什么既能掉头返回，又能在沿途留下许多信号。</p><p>电子经过原子核附近时，库仑力能使它明显偏转。原子核比电子重得多，反冲带走的能量通常很小。在扫描电镜常用的近似下，把动能几乎不变的过程归作<b>弹性散射</b>。这有点像小球撞上厚重的石墙，不过电子受到的是电场作用，无需触碰原子核。</p><h3>丢失的能量去了哪里</h3><p><b>非弹性散射</b>会把部分能量交给材料。例如，一个原来被原子束缚的电子得到足够能量后，可以离开原来的轨道。入射电子继续向前，也可能只稍微偏离原方向。材料接下来还可能发出电子或光子。一次非弹性散射并不一定产生一个能被探测器接收的信号。</p><p>假设入射能量为 5000 电子伏，先转过一个大角度而动能近似不变，随后两次分别损失 20 和 80 电子伏。若忽略其他损耗，返回表面时还剩 4900 电子伏。它仍属于返回的入射电子。</p><h3>用箭头复原一次散射</h3><p>在纸上画六段等长箭头，让其中一段突然转弯，再给两段几乎笔直的箭头标上能量损失。分别求出终点位置和剩余能量。试着交换两个损失数字，终点可以不变。这个练习提醒我们，不能依据电子朝哪个方向出来，就断定它沿路有没有损失能量。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>一颗入射电子从样品返回，动能比入射时略低，哪种经历说得通？</b><br>﹙1﹚它沿途既有偏转又有能量损失　﹙2﹚它只发生了理想弹性散射　﹙3﹚所有返回电子的动能都必须相同<br><em>选 1　</em>一次旅程可以包含多种散射。弹性散射能显著改变方向，非弹性散射使动能减小。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.055358.php">JEOL 弹性散射</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.074158.php">JEOL 非弹性散射</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.072858.php">JEOL 背散射电子能谱</a></footer>
  </section><section id="lesson30">
- <header>SEM Atlas　/　电子与物质<a href="https://ayusne.github.io/sem-atlas/#learn/30">第 30 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子与物质</a><a href="#lab-origin">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/30">第 30 课</a></header>
  <h2>探针只有几纳米，为什么会读到旁边的材料？</h2>
  <h3>把许多条轨迹叠在一起</h3><p>在纸上标一个入口，从这里画出二十条向下的折线。让有的线很快转回表面，有的线拐到旁边，还有几条深入下方才停住。把轨迹密集的区域涂深，得到一张<b>相互作用体积</b>的截面草图。探针直径主要约束入口有多宽，电子进入材料后仍会散开。</p><p>低原子序数材料中的分布常被画成梨形。这个轮廓便于记忆，却没有一层真实的梨皮。材料成分、密度、入射能量以及分层结构都会改变轨迹分布。</p><h3>用硅估计距离尺度</h3><p>对于均匀块体，可以用金谷与冈山提出的经验公式估计电子射程。同一材料中，射程近似随入射能量的 1.67 次方增长。美国国家标准与技术研究院给出的硅估算值，在 5 千电子伏时约为 0.47 微米，在 10 千电子伏时约为 1.48 微米。能量加倍，估计射程增至约 3.2 倍。</p><p>这些数值描述穿透尺度。若直接把 1.48 微米当作元素图的横向分辨率，便混淆了深度与宽度，也忽略了具体信号的产生条件。</p><h3>给不同信号画不同的区域</h3><p>在入口旁画一条竖线，表示两种材料的界面。圈出折线越界后仍有足够能量激发某条特征 X 射线的位置。即使入口留在左边，能谱中也可能出现右边材料的元素峰。</p><p>换成低能二次电子，再给草图加一个限制，只保留靠近可逸出表面的部分。两次涂色会很不一样。理解一幅图的空间分辨率，需要同时问信号在哪里产生，又有多少能走出样品。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>束斑中心刚好还在界面左侧，能谱出现右侧材料的特征峰，哪项可以解释？</b><br>﹙1﹚电子散射后进入右侧并激发了该元素　﹙2﹚所有元素峰都只来自入口正下方　﹙3﹚像素边界能截住运动中的电子<br><em>选 1　</em>相互作用体积可以越过界面，元素峰的位置归到束斑地址，激发地点却可能在旁边。</div>
  <footer> <a href="https://ocw.mit.edu/courses/12-141-electron-microprobe-analysis-january-iap-2012/258d0b0a9acf7a3678d6a99ddf91cc98_MIT12_141IAP12_coursenotes.pdf#page=6">麻省理工学院 电子射程与作用体积</a> ·  <a href="https://nvlpubs.nist.gov/nistpubs/jres/092/jresv92n3p205_A1b.pdf#page=7">NIST 硅中电子射程估算表</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.070058.php">JEOL 特征 X 射线产生区域</a></footer>
  </section><section id="lesson31">
- <header>SEM Atlas　/　电子与物质<a href="https://ayusne.github.io/sem-atlas/#learn/31">第 31 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子与物质</a><a href="#lab-origin">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/31">第 31 课</a></header>
  <h2>二次电子都来自束斑正下方吗？</h2>
  <h3>先分清两类离开样品的电子</h3><p>有些入射电子绕了一圈又从样品表面出来，称为<b>背散射电子</b>，常缩写为 BSE。还有一些原本属于材料的电子，被激发后越过表面势垒逸出，低能的这一群称为<b>二次电子</b>，常缩写为 SE。</p><p>读能谱时常用约 50 电子伏划分这两群电子。这个界限是实用约定。真实能谱还会叠加俄歇电子峰，单凭读数落在界线哪一侧，无法追溯每颗电子的全部经历。</p><h3>沿着激发者找出生地</h3><p><b>SE1</b> 由入射电子直接激发。低能电子在材料中容易损失能量，能出来的大多生成于很浅的位置。对许多金属，典型逸出深度只有几纳米到约十纳米，因此入口附近的细小起伏能清楚地影响信号。</p><p><b>SE2</b> 由背散射电子在样品中激发。想象背散射电子从入口旁边较远的地方钻出，临出门又带出一颗低能电子。这颗二次电子的出生地仍然很浅，横向位置却已离开束斑。</p><p><b>SE3</b> 则产生在样品外。背散射电子离开样品后击中镜筒内的其他部件，也能激发低能电子，给图像增加背景。</p><h3>画一张出发地地图</h3><p>画出入射点、旁边的出射点和上方的金属部件，在三处各标一个小圆圈，分别连到同一个探测器。追踪这些路有点像查信件的寄出地，信封大小并不能告诉你寄件地址。数字一、二、三表示激发途径，不能把它们当作能量从小到大的三个档位。表面敏感与横向定位准确也要分别判断。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>背散射电子在离入口较远的样品表层激发出一颗低能二次电子，它属于哪一类？</b><br>﹙1﹚SE3　﹙2﹚SE1　﹙3﹚SE2<br><em>选 3　</em>激发者是背散射电子，产生地点仍在样品中。发生在镜筒部件上的同类激发才归入 SE3。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.070758.php">JEOL 二次电子来源与能谱</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.002300.php">JEOL 直接激发与逸出深度</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.072858.php">JEOL 背散射电子</a></footer>
  </section><section id="lesson32">
- <header>SEM Atlas　/　电子与物质<a href="https://ayusne.github.io/sem-atlas/#learn/32">第 32 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　电子与物质</a><a href="#lab-spectra">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/32">第 32 课</a></header>
  <h2>一条能谱峰为什么能提示元素，又为什么会认错？</h2>
  <h3>原子怎样释放一笔能量</h3><p>入射电子有时能打出原子内层的电子，留下一个空位。外层电子填补空位时，两个能级的能量差可以由一个 X 射线光子带走。不同元素的能级间隔各有特点，由此产生<b>特征 X 射线</b>。能量色散 X 射线谱仪简称 EDS，它按光子能量分组计数。</p><p>能量还有别的去处。填补空位时释放的能量可以交给另一个电子，让它逸出，形成俄歇电子。某些材料受到电子束激发后还会发光，称为阴极发光。观察发光强度或波长分布，有助于研究半导体中的缺陷等问题。</p><h3>有音高，也有底噪</h3><p>把特征峰想成乐器的音符，峰位像音高，计数像记录到的响声次数。电子经过原子核附近时受到电场作用，速度变化还能产生能量连续分布的制动辐射，形成谱峰下面的连续背景。能谱仪的分辨能力有限，原本很窄的谱线也会被记录成有宽度的峰。</p><p>例如，硅的 Kα 线约为 1.739 千电子伏，锶的 Lα 线约为 1.806 千电子伏，两者只差 67 电子伏。普通 EDS 测量中，这两个峰很容易重叠。</p><h3>用两座小山试验</h3><p>在纸上按上述峰位画两座半高处宽约 120 电子伏的钟形山，再把各处高度相加。总轮廓可能只有一个峰顶。若把整个能量窗口都涂成硅的颜色，锶丰富的地方也可能亮起来。判定元素要检查其他谱线和背景，并考虑峰重叠。音符的类比到这里就够了，峰高还受激发和吸收影响，不能直接读成元素含量。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>两条谱线只相差 67 电子伏，实测只有一个宽峰。怎样判断更可靠？</b><br>﹙1﹚只给峰顶最接近的元素记数　﹙2﹚结合其他谱线、背景和峰分离结果　﹙3﹚把整个宽峰赋给含量更高的元素<br><em>选 2　</em>探测器的能量分辨率有限，多条谱线会叠成一个宽峰，其他谱线可以提供独立线索。</div>
  <footer> <a href="https://www.jeol.com/products/science/sem.php">JEOL 扫描电镜的多种信号</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.014259.php">JEOL 俄歇电子</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.060758.php">JEOL 定性分析与硅锶峰重叠</a></footer>
  </section><section id="lesson33">
- <header>SEM Atlas　/　探测与读出<a href="https://ayusne.github.io/sem-atlas/#learn/33">第 33 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　探测与读出</a><a href="#lab-inlens">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/33">第 33 课</a></header>
  <h2>同一条沟槽，侧面的探测器和镜筒里的探测器看见什么？</h2>
  <h3>把一个微弱电子事件放大</h3><p>常见的埃弗哈特与索恩利探测器简称 <b>ET 探测器</b>。先用收集电场引导低能二次电子，让电子加速后撞到闪烁体，产生一小团光。光沿导光件到达光电倍增管，转回电子信号并逐级放大，最后由电路把电流变化转成可读的电压变化。</p><p>这条路线解释了信号怎样转换。探测器安放在哪里，则决定哪些电子更容易走上这条路线。常见的侧置 ET 位于样品室一侧，沟槽边缘的遮挡和表面的朝向都会影响收集。</p><h3>从镜筒方向收集</h3><p>一些电镜让物镜附近的电磁场引导二次电子向上运动，进入镜筒内的探测器。常见的 <b>In-lens SE</b> 就采用这种几何布局。它与侧置通道接收的出射角和能量分布可以不同，同一处细节的明暗关系随之改变。</p><p>ET 主要说明信号转换原理，In-lens 主要说明收集位置。镜筒里也可以安装使用闪烁体和光电倍增管的探测器。把两个名称当成互斥的工作原理，容易误读仪器说明。</p><h3>给沟槽画几条逃逸路线</h3><p>画一个宽 2 微米、深 2 微米的矩形沟槽。在槽底中心画一条竖直向上的直线，再画一条与水平面成三十度的斜线。前者能出槽，后者很快碰壁。想象从正上方和侧面分别看向槽底，就能理解收集方向的重要性。</p><p>直线模型只估计几何遮挡。低能电子的轨迹会被电场和磁场弯曲，实际亮度还取决于局部发射。看到暗槽底时，单凭灰度很难断言那里没有材料。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>为什么镜筒内也可能装有采用 ET 原理的探测器？</b><br>﹙1﹚所有探测器都只收集直行的电子　﹙2﹚一个名称描述收集位置，一个描述转换原理　﹙3﹚镜筒内只能接收背散射电子<br><em>选 2　</em>ET 的闪烁体与光电倍增路线可以布置在不同位置。收集几何和信号转换需要分开理解。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.070858.php">JEOL ET 探测器与镜筒内布局</a> ·  <a href="https://www.zeiss.com/content/dam/rms/countries/united-states/downloads/life-science/sem-and-xray/en_wp_intro-to-sem-for-life-science-guide.pdf#page=5">蔡司 Inlens 二次电子收集示意</a> ·  <a href="https://nvlpubs.nist.gov/nistpubs/jres/092/jresv92n3p205_A1b.pdf#page=7">NIST 探测几何与衬度</a></footer>
  </section><section id="lesson34">
- <header>SEM Atlas　/　探测与读出<a href="https://ayusne.github.io/sem-atlas/#learn/34">第 34 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　探测与读出</a><a href="#lab-quadrant">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/34">第 34 课</a></header>
  <h2>分段背散射探测器怎样把坡度和成分分开看？</h2>
  <h3>让左右两半各报一次数</h3><p>想象一个有中心孔的圆环围着入射束，左右两半分别记录背散射信号，记作左和右。样品向一侧倾斜时，背散射电子更容易进入其中一半。若样品平坦，换到平均原子序数较高的区域，背散射产额通常上升，两边可能同时变亮。</p><p>这像站在两边看同一块有坡度的屋顶。两个人同时注意到的变化，和各自看到的差别，可以分开记录。探测器收集的是一段角度范围内的电子，屋顶的比喻无法把亮度直接换算成坡角。</p><h3>相加保留什么，相减突出什么</h3><p>假设各段已经校准、没有饱和。平坦区域左右读数都是 50，总和为 100，左减右为 0。另一处平坦区域读数都变成 70，总和为 140，差值仍为 0。若同一种材料的一个斜面读数变成 80 和 60，总和仍为 140，差值变成 20。</p><p>因此，<b>和图</b>能削弱左右相反的方向变化，常用于观察成分差异。<b>差图</b>能抵消两边共有的部分，突出沿这对探测器方向的起伏。将两段互换，差值会变号。</p><h3>找出一对探测器的盲区</h3><p>把一张纸折成屋脊，让两侧坡面分别朝左和朝右。现在把纸转九十度，坡面改为朝前和朝后。左右两段可能收到相近的信号，差图里的屋脊就很难看见。四分段探测器能再组成前后通道，补充这个方向。</p><p>零差值只能说明这两段读数相近。局部遮挡、晶体取向和分段增益不一致，也会使和图或差图混入其他变化。要确认成分，还需要能谱等证据。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>左右两段都从 40 增到 65，按左减右计算，和图和差图怎样变化？</b><br>﹙1﹚和图增加 50，差图不变　﹙2﹚和图不变，差图增加 50　﹙3﹚和图增加 25，差图增加 25<br><em>选 1　</em>两边共有的增量在求和时叠加，在求差时抵消。这个结果本身还不能唯一确定材料成分。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.073058.php">JEOL 背散射成分像</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.014159.php">JEOL 分段方向与形貌像</a> ·  <a href="https://www.jeol.com/words/semterms/20190129.113542.php">JEOL 背散射图像衬度</a></footer>
  </section><section id="lesson35">
- <header>SEM Atlas　/　探测与读出<a href="https://ayusne.github.io/sem-atlas/#learn/35">第 35 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　探测与读出</a><a href="#lab-solid">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/35">第 35 课</a></header>
  <h2>半导体探测器怎样把背散射电子变成灰度？</h2>
  <h3>硅片里的一次能量交接</h3><p>硅半导体背散射探测器常用具有结区的结构。结附近有一层可自由移动的载流子较少的区域，称为<b>耗尽层</b>。一颗背散射电子进入有效区域，把一部分能量交给硅，使许多原本受束缚的电子能够移动。每释放一个电子，原处便留下一个可以看作带正电的空位，叫作空穴。</p><p>结区电场使电子与空穴向相反方向移动，在外电路形成信号。可以把它想成一笔大额款项换成许多小面额的硬币。兑换数目有统计起伏，途中还可能损失一部分能量或电荷。</p><h3>估算一次事件产生多少电荷</h3><p>硅里平均产生一对电子和空穴需要约 3.65 电子伏。若一次事件在有效区沉积 7300 电子伏，平均能产生约 2000 对。这里要用沉积的能量。电子在入射表层损失的部分，或又从硅中带走的部分，不能全部计入有效信号。</p><p>放大器把微弱电流变成适合读出的信号，数字化电路再按采样时段给出数值。普通积分读出中，两颗沉积能量各为一半的电子，可能给出与一颗电子相近的总信号。把一个灰度单位当作一颗背散射电子，很容易算错。</p><h3>用方格模拟读出拖尾</h3><p>画一排方格，只把第三格涂黑。再假设电路在本格只来得及输出信号的四分之三，其余四分之一延迟到下一格。重画一遍，原来的窄线就带上了尾巴。实际探测器的响应可能跨越更多格。扫描越快，同样的响应时间占用的像素越多，沿扫描方向的细节也越容易被抹宽。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>某次事件在硅的有效区沉积 3650 电子伏，按平均每对 3.65 电子伏估算，能生成多少对电子与空穴？</b><br>﹙1﹚约 100 对　﹙2﹚约 3650 对　﹙3﹚约 1000 对<br><em>选 3　</em>用有效沉积能量除以平均每对所需的能量，得到约 1000 对。最终收集电荷还与收集效率有关。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121023.083357.php">JEOL 半导体背散射探测器</a> ·  <a href="https://psec.uchicago.edu/Papers/RUSS_CHARACTERIZATION_OF_SEMICONDUCTOR_DETECTORS_for_backscattered_electrons.pdf#page=1">背散射硅探测器的电荷产生与收集</a> ·  <a href="https://www.jeol.com/words/semterms/20230816.php">JEOL 探测响应与快扫描拖影</a></footer>
  </section><section id="lesson36">
- <header>SEM Atlas　/　探测与读出<a href="https://ayusne.github.io/sem-atlas/#learn/36">第 36 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　探测与读出</a><a href="#lab-electronics2">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/36">第 36 课</a></header>
  <h2>拉高对比度能让噪声里的细节回来吗？</h2>
  <h3>看一片均匀区域怎样起伏</h3><p>把探测想成听雨点落进小杯子。就算雨势稳定，相同时间内各杯接到的雨滴数也有起伏。若事件独立、平均速率稳定，可以用泊松模型估算<b>散粒噪声</b>。平均收到 N 个事件，标准差约为 √N，相对起伏约为 1/√N。</p><p>平均 25 个事件时，标准差约为 5，相对起伏为 20%。平均 100 个事件时，标准差升到 10，相对起伏却降到 10%。因此在这个模型下，想把相对起伏减半，需要四倍的有效计数。真实二次电子发射可能成群出现，读出电路也会带来噪声，雨滴模型只能作估计。</p><h3>窗口决定哪些差别能被看见</h3><p>假设原始灰度有 1000、1050、1100 三个数。让 1000 对应屏幕上的黑色，1100 对应白色，线性映射到 8 位显示，三个数大致会变成 0、128、255。原来难以分辨的差异醒目了，同一范围内的随机起伏也会被拉开。此时可以回看原始数值，比较相邻区域各自的波动幅度。</p><p>若原始数据还在，可以重新选取显示窗口，找回刚才被显示成白色的层次。若采集时电子学已经饱和，把不同输入都写成同一最大值，再换窗口也分不开。</p><h3>试着辨认一条可疑细线</h3><p>在方格纸上画四张相同的淡线，再给每张随机加些点。将同位置的数值平均，独立噪声的标准差约降为一半。再把其中两张错开一格，细线也会变宽。比较多帧之前要看位置是否对齐、样品是否改变。固定条纹和漂移不会像独立随机点那样消失。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>在独立计数模型下，平均有效计数从 100 增至 400，相对起伏如何变化？</b><br>﹙1﹚从 10% 降至 5%　﹙2﹚从 10% 增至 20%　﹙3﹚从 10% 降至 2.5%<br><em>选 1　</em>相对起伏按计数平方根的倒数下降。显示窗口可以改变明暗，却不会增加实测计数。</div>
  <footer> <a href="https://qnn-rle.mit.edu/wp-content/uploads/2020/10/AAgarwal-PhD-EECS-September2020.pdf#page=116">麻省理工学院 二次电子计数与统计偏差</a> ·  <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=903741#page=3">NIST 扫描图像的噪声与漂移</a> ·  <a href="https://imagej.net/ij/docs/menus/image.html">ImageJ 灰度窗口与像素映射</a></footer>
  </section><section id="lesson37">
- <header>SEM Atlas　/　真空机械电气<a href="https://ayusne.github.io/sem-atlas/#learn/37">第 37 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　真空机械电气</a><a href="#lab-vacuumline">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/37">第 37 课</a></header>
  <h2>样品室里有气体，电子枪为什么还能保持高真空？</h2>
  <h3>一台仪器里可以有几种压强</h3><p>真空度越高，气体压强越低。电子源需要周围的气体足够稀薄，才能维持稳定发射。可是有些绝缘样品容易积累负电荷，在可变压扫描电镜里，样品室内的少量气体经电子碰撞电离，产生的正离子有助于中和负电荷。怎样才能兼顾这两种需求？</p><p>想象相邻两个房间只通一个小孔，各自都有抽气装置。气体能从压强较高的一侧穿过小孔，但单位时间内通过的量有限。另一侧持续抽走分子，就能保持较低的压强。利用小孔限制气体流动，并分别抽气，叫作<b>差分抽气</b>。束流沿轴穿过小孔，气体分子却朝各个方向运动。</p><h3>付出的代价是束流散开</h3><p>入射电子穿过有气体的区域时，一部分与气体分子碰撞，偏离原来的轨迹。于是样品上除了中央的细探针，周围还可能多出一片稀疏的照射区。它能激发附近材料的信号，使能谱混入远处的信息。</p><p>房间的类比只能解释压强为什么可以不同。小孔并不能把气体完全挡住，气体对束流的影响还与气体种类、压强、飞行距离和电子能量有关。</p><h3>在纸上比较两段路</h3><p>画两条同样粗的通道，长度分别为 2 毫米和 6 毫米。用等密度的小点代表同一种气体。画直线模拟电子通过，把靠近直线的小点圈出来。较长通道内的相遇机会平均约为三倍。实际发生过碰撞的电子比例有上限，还可能重复碰撞，不能直接把最终散射比例也乘以三。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>可变压电镜怎样让样品室保留少量气体，同时维持电子源区的高真空？</b><br>﹙1﹚让整根镜筒的压强完全相同　﹙2﹚用小孔限制气体流动并分区抽气　﹙3﹚用物镜磁场挡住所有气体分子<br><em>选 2　</em>小孔允许电子束通过，同时限制气体流量。两侧分别抽气，就能维持不同压强。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.034159.php">JEOL 差分抽气</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.060658.php">JEOL 可变压扫描电镜</a> ·  <a href="https://www.nist.gov/publications/experimental-data-and-model-simulations-beam-spread-environmental-scanning-electron">NIST 气体散射与束流展宽实验</a></footer>
  </section><section id="lesson38">
- <header>SEM Atlas　/　真空机械电气<a href="https://ayusne.github.io/sem-atlas/#learn/38">第 38 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　真空机械电气</a><a href="#lab-vacuumline">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/38">第 38 课</a></header>
  <h2>泵、阀和真空计各自告诉我们什么？</h2>
  <h3>跟着气体分子走一次</h3><p>从样品室到外界，一颗气体分子可能先遇到涡轮分子泵。高速转动的叶片把动量传给分子，使它更有可能往排气端运动。排气端还需要前级泵接力。一种常见的前级泵是干式涡旋泵，气体被困在逐渐缩小的空间里，经过压缩后排出。</p><p>阀门可以隔开不同区域，或者让它们连通。即使阀门敞开，气体经过阀体和管道也有阻力。用<b>流导</b>描述气体通过一段通路的难易程度，流导越大，气体越容易通过。</p><h3>在纸上算一次有效抽速</h3><p>把抽气看成观众散场。出口外的车来得很快，狭窄的过道仍可能限制离场速度。在给定流动条件下，一段管道的流导为 C，泵入口抽速为 S，容器端的有效抽速约为 S × C ÷ (S + C)。</p><p>假定两者都是每秒 100 升，容器端就只有每秒 50 升。把泵的抽速增至每秒 200 升，结果约为每秒 67 升。试着再加倍，看看结果渐渐接近哪个数。分子流动的规律会随压强改变，过道的比喻并不能保证 C 始终不变。</p><h3>怎样读懂一个压强数字</h3><p>真空计测量所在位置的压强。皮拉尼真空计根据气体带走热量的能力推算压强，电离真空计利用气体被电离后形成的电信号。两种读数都可能受气体种类影响。看到两个数字不同，先核对测点、单位、量程和标定气体。只看泵的铭牌抽速，也推不出样品室此刻的压强。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>泵入口抽速和管道流导分别为每秒 300 升和 100 升，按文中模型，容器端的有效抽速约为多少？</b><br>﹙1﹚每秒 400 升　﹙2﹚每秒 200 升　﹙3﹚每秒 75 升<br><em>选 3　</em>两者相乘再除以两者之和，300 × 100 ÷ 400 = 75。有限的流导会降低容器端的有效抽速。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20250204.php">JEOL 干式涡旋泵与前级抽气</a> ·  <a href="https://www.leybold.com/content/dam/brands/leybold/downloads/gated/fundamentals-of-vacuum-technology-EN.pdf#page=17">莱宝 真空技术基础与有效抽速</a> ·  <a href="https://www.leybold.com/en/knowledge/vacuum-fundamentals/vacuum-measurement/how-is-vacuum-pressure-measured">莱宝 真空计的测量原理</a></footer>
  </section><section id="lesson39">
- <header>SEM Atlas　/　真空机械电气<a href="https://ayusne.github.io/sem-atlas/#learn/39">第 39 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　真空机械电气</a><a href="#lab-stage">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/39">第 39 课</a></header>
  <h2>样品一倾斜，画面中央的颗粒为什么会跑掉？</h2>
  <h3>找出转动时保持不动的点</h3><p>常见样品台有沿 X 和 Y 的平移、沿 Z 的升降、绕倾转轴的倾斜，以及台面内的旋转。前三种运动改变位置，后两种运动改变朝向。工作距离通常从物镜下端量到束流照射的样品表面。样品有厚度和起伏，所以台面高度读数与工作距离要分开理解。</p><p>想象一本书绕书脊翻开。书脊上的点原地不动，书页边缘却会扫过一段圆弧。如果目标点正好落在倾转轴上，且位于束流中心，倾斜前后它就能留在视场中央。这是<b>共心</b>的几何含义。</p><h3>几十微米的高度差能带来多大偏移</h3><p>做一个侧视图。倾转轴垂直纸面，目标一开始正好位于轴上方 100 微米。转动三十度后，目标的横向偏移为 100 × sin 30° = 50 微米，高度也从 100 微米降到约 87 微米。若原来以目标为中心的视场只有 60 微米宽，单侧只容得下 30 微米，它就移出了画面。</p><p>书脊模型假设一根理想转轴。真实样品存在高度差，台面也有有限的运动精度。某一点满足共心条件，并不保证整个表面都保持清晰。</p><h3>用一张方格纸分清移动与缩短</h3><p>在方格纸中间画一条轴线和一枚圆，沿轴线转动纸面，从原来的正上方观察。圆心可以留在原处，圆却会看成椭圆。理想平行投影中，垂直倾转轴的长度要乘以倾角的余弦，平行方向的长度保持不变。倾斜六十度时，一个方向看起来只有原来的一半。比较尺寸前要先确认图像是否已做倾斜校正。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>一个平面圆的圆心位于倾转轴上，理想平行投影下倾斜六十度，未做校正的图像会怎样？</b><br>﹙1﹚圆心一定离开视场　﹙2﹚两个方向的直径同时缩短一半　﹙3﹚圆心保持原位，垂直倾转轴的直径缩短一半<br><em>选 3　</em>轴上的圆心不动，垂直倾转轴的长度乘以六十度的余弦，平行方向保持原长。</div>
  <footer> <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=5">JEOL 样品台的运动方向</a> ·  <a href="https://cns.fas.harvard.edu/facilities/docs/Software_Manual_SmartSEM_V05_03_NV_en01.pdf#page=39">蔡司 SmartSEM 共心几何</a> ·  <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf#page=34">JEOL 工作距离定义</a></footer>
  </section><section id="lesson40">
- <header>SEM Atlas　/　真空机械电气<a href="https://ayusne.github.io/sem-atlas/#learn/40">第 40 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　真空机械电气</a><a href="#lab-frames">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/40">第 40 课</a></header>
  <h2>电源和地板的微小变化怎样写进图像？</h2>
  <h3>一束电子也需要稳定的参照物</h3><p>加速高压决定电子获得的能量。在同一个磁透镜里，能量较高的电子通常偏转得较少，焦点更远。物镜线圈中的<b>励磁电流</b>决定磁场强度，电流变化也会改变会聚位置。即使样品静止，采集期间高压或励磁出现起伏，探针也可能反复离开最佳焦点。</p><p>再看位置。地板振动可能使样品和镜筒发生相对运动，随时间变化的外部磁场也可能偏转电子束。图像记录的是束斑相对样品的位置。隔振装置能减弱地板传来的机械扰动，外部磁场对轨迹的影响则需要单独考虑。</p><h3>把时间周期换成图像上的行数</h3><p>假设一条原本笔直的边缘，每隔 20 毫秒相对束流左右摆动一周。若每行连同回扫耗时 1 毫秒，边缘就会约每 20 行重复一次弯曲。把每行总时间改为 2 毫秒，同一扰动约每 10 行重复一次。</p><p>这像在缓缓移动的纸带上记录摆锤。摆动频率固定，纸带速度变了，波纹间距就改变。实际图像一行内也在逐点采集。若扰动快到一行里就有好几个周期，单靠逐行比较可能看错频率。</p><h3>给一条直边画两个版本</h3><p>在方格纸右侧标出每行开始的时刻，按刚才两套时序分别画出边缘。然后再画一组固定在样品上的等距刻痕。保持视场和像素网格不变，刻痕的像素间距应大致不变。若周期跟着行时间改变，就有理由考虑时间扰动。只凭接近 50 赫兹的周期，仍无法区分机械振动、外部磁场与电源波动。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>同一个周期为 20 毫秒的扰动，每行连回扫用时 0.5 毫秒，图中的重复间隔约为多少行？</b><br>﹙1﹚10 行　﹙2﹚40 行　﹙3﹚20 行<br><em>选 2　</em>用扰动周期除以每行总时间，20 ÷ 0.5 = 40。换算成立的前提是逐行采集且时序稳定。</div>
  <footer> <a href="https://imf.ucmerced.edu/sites/g/files/ufvvjh1081/f/documents/tem_talosbasicguide_1.pdf#page=20">加州大学默塞德分校馆藏 电子光学与电源稳定性</a> ·  <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf#page=24">JEOL 杂散磁场与机械振动实例</a> ·  <a href="https://www.jeol.com/service_support/installation_room/installaitonroom-06.php">JEOL 隔振原理</a></footer>
  </section><section id="lesson41">
- <header>SEM Atlas　/　样品与制备<a href="https://ayusne.github.io/sem-atlas/#learn/41">第 41 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　样品与制备</a><a href="#lab-section">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/41">第 41 课</a></header>
  <h2>一张漂亮的照片能替整批材料作证吗？</h2>
  <h3>先写下照片要回答的问题</h3><p>拿到一片边缘发白的陶瓷，先写出两种可能的委托。要找白边处有没有微裂纹，就沿白边寻找可疑位置，同时保留正常区域作对照。要估计整片有多少面积开裂，就得让中心、过渡带和边缘都有机会入选。<b>寻找一个反例</b>和<b>估计出现频率</b>需要不同的选样方案。</p><p>这像在城市里拍早高峰。堵得最厉害的路口能证明那里堵过，推算全城平均车速还需要各条路的记录。显微观察多一重限制，切取样块本身就可能改变边缘。</p><h3>给每个视野留一条回去的路</h3><p>给样品编号，在整体照片上画出取样位置、朝向和观察面。按时间记下加工、储存、清洁、切割和镀膜经历。原始表面上的粉末可能正是要找的磨屑。如果清洁发生在拍照前，图中没看到粉末，只能说明清洁后的这个视野没有检出。给未处理的对照片也留一个编号。</p><p>回看一张孤立的照片，试着把结论补成「哪一批、哪一面、经过什么处理、在多大范围内看到什么」。补不上的部分就是推论的边界。</p><h3>用方格纸试一次选样</h3><p>画十个等面积格子，两格代表白边，八格代表中心。假设白边每格有四分之一面积开裂，中心没有。只拍白边得到 25%，按整片面积加权得到 2×25%÷10＝5%。把同一张白边照片裁成十张，重新算一次。常见误解是文件数增加就扩大了取样范围。拿笔涂出十张小图在原图上的覆盖区，便能看出重复在哪里。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>要估计整片陶瓷的开裂面积占比，应怎样选图？</b><br>﹙1﹚只拍裂纹最多处　﹙2﹚按不同区域的面积和抽样设计汇总　﹙3﹚把白边大图切成更多小图<br><em>选 2　</em>不同区域的入选机会与面积权重决定了估计能否代表整片。</div>
  <footer> <a href="https://cmrf.research.uiowa.edu/scanning-electron-microscopy">爱荷华大学显微中心 · 样品选择与表面伪影</a> ·  <a href="https://ywcmatsci.yale.edu/facilities/sem/sample-preparation">耶鲁大学材料表征中心 · 清洁、装样与分析要求</a></footer>
  </section><section id="lesson42">
- <header>SEM Atlas　/　样品与制备<a href="https://ayusne.github.io/sem-atlas/#learn/42">第 42 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　样品与制备</a><a href="#lab-preparation">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/42">第 42 课</a></header>
  <h2>贴了导电胶，为什么表面还会带电？</h2>
  <h3>从束斑画到样品台</h3><p><b>固定</b>要让样品保持位置，<b>导电</b>要给多余电荷一条连续的出路。设想一片绝缘玻璃，底面紧贴导电胶，电子束照在顶面。玻璃厚度方向的高电阻仍把两面隔开。即使顶面有金属膜，如果膜在边沿断开，受照区域依旧可能积累电荷。</p><p>把路径想成屋顶排水。屋面上有水槽，还得有通到地面的落水管。这个比喻只说明连通性，电荷还会随二次电子和背散射电子离开，流入和流出的差值才决定积累方向。</p><h3>给镀层也标一个尺寸</h3><p>镀层能改善导电，还会改变二次电子产额和表面纹理。设一根直径 30 nm 的细丝，四周均匀覆盖 5 nm 厚的膜，理想外径变成 40 nm，增幅约 33%。面对直径 30 µm 的粗丝，同样的增量只占约 0.033%。<b>薄</b>要相对于待测结构判断。实际膜厚和颗粒分布可能不均，直接从图上减掉两倍标称厚度也会出错。</p><p>如果目标是观察二十纳米宽的沟槽，同样的膜还可能从两侧挤窄开口。记下膜的材料、标称厚度和覆盖方向，才有办法估计影响的量级。</p><h3>在纸上检查两个断点</h3><p>画出玻璃、顶膜、侧缘、胶和金属托。试着沿导电部分一笔从顶膜画到托底，再把玻璃中央的一块膜圈成孤岛。即便外缘仍然接通，岛内也可能荷电。最后在图旁写下镀层元素，若下一步要分析同种元素，须考虑膜本身贡献的信号。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>绝缘片顶面有连续金属膜，底面贴导电胶，最值得确认什么？</b><br>﹙1﹚胶的颜色　﹙2﹚照片的放大倍数　﹙3﹚顶膜到接地样品托之间是否导通<br><em>选 3　</em>玻璃可能隔开顶膜和底胶，固定牢固仍可能缺少电荷通路。</div>
  <footer> <a href="https://ywcmatsci.yale.edu/facilities/sem/sample-preparation">耶鲁大学材料表征中心 · 导电连接</a> ·  <a href="https://www.jeol.com/words/semterms/20240625.php">JEOL · 镀层与碳黑颗粒对照图</a></footer>
  </section><section id="lesson43">
- <header>SEM Atlas　/　样品与制备<a href="https://ayusne.github.io/sem-atlas/#learn/43">第 43 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　样品与制备</a><a href="#lab-preparation">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/43">第 43 课</a></header>
  <h2>截面上的黑洞原来就在那里吗？</h2>
  <h3>先区分破断面和抛光面</h3><p>一块含硬颗粒的软金属断开时，裂纹可能沿较弱的界面绕行。破断面适合追踪破坏经过。若想比较各层厚度，可选定方向制备平整截面，同时记录切面与层面的关系。把两种图放在一起看，先问各自怎样暴露了今天看到的表面。</p><p>想象掰开一块果仁巧克力。果仁可能留在另一半，眼前就多出一个坑。材料里的颗粒还可能在研磨时脱落，单凭坑的外形很难推回它原先装过什么。</p><h3>制备也会填平孔洞</h3><p>硬颗粒被拔出会增加暗坑，软相被拖抹到邻区可能盖住孔口。各相去除速度不同还会形成浮雕，让侧向探测器看到阴影。换用宽束离子制备的相邻截面可提供独立线索，但两个截面穿过的颗粒也会不同。一次差异还不足以认定某个孔是伪影。</p><p>寻找制备方向的线索很有用。若许多互不相邻的颗粒旁都拖着朝向一致的细尾，就值得先与抛光方向对照。</p><h3>做一次有答案的盲测</h3><p>在方格纸上涂十个黑格代表真实孔隙，请同伴盖住三个黑格，再把五个白格涂黑代表颗粒脱落。你只能数到十二格。即使观察者逐格核对无误，孔的数量仍高估两成，位置也变了。常见误解是增加图像分辨率就能找回真实孔隙。先比较不同制备方式、多个位置的孔形和拖痕方向，再决定哪些暗区适合计数。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>抛光图中暗坑数量少，哪种制备效应可能掩盖真实孔隙？</b><br>﹙1﹚软相拖抹盖住孔口　﹙2﹚硬颗粒整颗脱落　﹙3﹚额外引入凹坑<br><em>选 1　</em>软材料可能流过开口，另外两项通常增加可见凹坑。</div>
  <footer> <a href="https://www.struers.com/en/Knowledge/Grinding-and-polishing">Struers · 研磨抛光中的拖抹、浮雕与颗粒脱落</a> ·  <a href="https://www.jeol.com/products/science/cp.php">JEOL · 宽束离子截面制备及对照实例</a></footer>
  </section><section id="lesson44">
- <header>SEM Atlas　/　样品与制备<a href="https://ayusne.github.io/sem-atlas/#learn/44">第 44 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　样品与制备</a><a href="#lab-vacuumline">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/44">第 44 课</a></header>
  <h2>绝缘样品该镀膜，还是换一种观察环境？</h2>
  <h3>先列出不能改变的东西</h3><p>一片带纳米纹理的绝缘陶瓷，如果只关心微米级台阶，薄导电膜可能可以接受。若要看最外层几纳米的颗粒，膜的颗粒就可能和目标混在一起。若还要留样复查原始表面，可先评估低着陆能量下的无镀层观察。降低能量能改变进出表面的电子收支，能否稳定仍取决于材料和局部形貌。</p><h3>气体既帮忙也添麻烦</h3><p>可变压力扫描电镜允许样品室保留一定气体。电子碰撞气体分子产生正离子，有助于中和表面负电荷。与此同时，一部分入射电子被气体散射，偏离焦点，在周边激发信号。好比雾中的手电筒，中心还亮，周围已有一圈散光。这个比喻只解释扩散，气体电离对电荷的影响还要另外考虑。</p><p>选型时可以事先写两条验收标准，一条规定需要分辨多窄的纹理，另一条规定邻区信号会不会改变结论。两条标准可能需要分别采集证据。</p><h3>给同一片陶瓷换一道题</h3><p>画一个小圆代表夹杂，圆外涂成另一种成分。先用铅笔点在圆心，再在圆外补几个点表示被散射的电子。若只问大台阶有没有，少量外围信号也许无碍。若问圆心是否含有外围元素，能谱已有混入的可能。<b>图像稳定和成分定位准确要分别验证</b>。把低真空等同于保湿也是误解，保持含水状态还要核对温度和水蒸气分压。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>低真空下小夹杂的能谱出现邻相元素，首先要考虑什么？</b><br>﹙1﹚成像稳定就能确定元素来自夹杂　﹙2﹚气体散射可能使电子在邻相激发信号　﹙3﹚夹杂必定发生了反应<br><em>选 2　</em>偏离焦点的电子也会产生 X 射线，谱峰位置本身不提供激发地点。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.060658.php">JEOL · 低真空成像与电荷中和</a> ·  <a href="https://www.nist.gov/publications/x-ray-microanalyses-variable-pressure-environmental-scanning-electron-microscope">NIST · 可变压力下的局部与远程 X 射线激发</a> ·  <a href="https://documents.thermofisher.com/TFS-Assets/MSD/Application-Notes/ESEM-hydrated-samples.pdf">赛默飞 · 环境电镜中的温度、水蒸气压与相对湿度</a></footer>
  </section><section id="lesson45">
- <header>SEM Atlas　/　实操与参数取舍<a href="https://ayusne.github.io/sem-atlas/#learn/45">第 45 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　实操与参数取舍</a><a href="#lab-stage">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/45">第 45 课</a></header>
  <h2>从收到样品到找到目标，要保留哪些线索？</h2>
  <h3>先决定这件样品能否受理</h3><p>先核对样品编号、成分、处理史和观察目的。未知残留物、可能挥发的液体、容易脱落的粉末或强磁性材料，都要向平台说明，由负责人员判断仪器是否适用。装样后的最高点、外伸部分和预期姿态共同决定所需空间。资料不足时先暂停，由受训人员按本机规程核实。其他机型的许可清单和尺寸限制不能直接套用。</p><h3>借助两个地标找回同一个角落</h3><p>低倍概览相当于城市地图。先在整片照片上标出样品的朝向，再在概览图上认出缺口和一组大孔，给两者之间的小颗粒画框。地图往往默认北向朝上，电镜画面方向却可能因装样和扫描旋转而改变。两个不重合的地标能帮助判断方向，再加一个偏离连线的地标还能检查左右是否颠倒。</p><p>给地标命名时尽量加上邻近关系，例如「缺口和三联孔之间的小颗粒」。只写「右上角颗粒」很难跨越不同视野复用。</p><h3>亲手模拟一次目标丢失</h3><p>在纸上画一个宽 1 mm 的视野，把颗粒标在中心右侧 0.3 mm 处。假设画面中心不动，倍率提高五倍，新视野宽 0.2 mm，向右只覆盖 0.1 mm。颗粒会消失，原因是裁取范围变小。</p><p>试着先用小纸框套住颗粒，再逐层画出中倍和高倍图的边界。只保存最后一张高倍图很容易把相似颗粒认错。<b>把各级图框和样品编号一起留存</b>，让另一位读者也能沿图找到同一处。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>视野宽 1 mm，颗粒在中心右侧 0.3 mm，中心不变放大五倍会怎样？</b><br>﹙1﹚颗粒会移到中心　﹙2﹚颗粒恰在右边界　﹙3﹚颗粒落在新视野外<br><em>选 3　</em>新视野半宽只有 0.1 mm，原位置超出边界。</div>
  <footer> <a href="https://gsecars.uchicago.edu/wp-content/uploads/2019/09/SEM_SOP_2019.pdf">芝加哥大学 GSECARS · 样品适用性与装样限制</a> ·  <a href="https://cores.research.utdallas.edu/manuals/scanning-electron-microscope-operation-zeiss-supra-40/">得克萨斯大学达拉斯分校 · 样品几何、视野与倾斜</a></footer>
  </section><section id="lesson46">
- <header>SEM Atlas　/　实操与参数取舍<a href="https://ayusne.github.io/sem-atlas/#learn/46">第 46 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　实操与参数取舍</a><a href="#lab-stigma">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/46">第 46 课</a></header>
  <h2>画面总差一点清晰，是失焦还是像散？</h2>
  <h3>看模糊怎样经过焦点</h3><p>把电子束斑想成在纸上盖章的小印头。普通失焦像是圆印头变粗，细节向各方向一起摊开。<b>像散</b>发生在电子透镜沿两个互相垂直的方向聚焦位置不一致时。焦点从一侧跨到另一侧，细小颗粒的拖长方向可能转过约 90°。真实图像还叠加了样品起伏和信号扩散，印头大小只能解释部分模糊。</p><h3>为什么中间看起来圆，仍可能有像散</h3><p>假设束斑在三个焦位的宽和高依次为 2×8、5×5、8×2 nm。中间一张看似对称，两个方向都还有改善余地。若只挑最圆的一帧，就会漏掉两侧呈现的方向差。</p><p>选择稳定、近乎同高、包含多方向细节的区域，比较近焦两侧的图。受训操作者可按机型规程小幅调整消像散的两个分量，重新检查焦点，再比较各方向边缘是否一起变清。若图像正持续漂移或变形，先弄清变化原因。</p><p>还有一种很像失焦的情况。粗糙样品上，突起顶部已经清楚，谷底仍然模糊。若改变焦点只是让清晰区域上下交替，要先考虑景深能否覆盖这段起伏。</p><h3>用十字线试试方向的陷阱</h3><p>画一条横线和一条竖线，用宽头铅笔横着拖过整幅图，想象每个点都留下水平短痕。竖线横向变宽，横线中段看起来几乎没变。把纸转 90° 再试。只看一排平行划痕很容易误判清晰度，换成十字或散布的小颗粒就多了一组证据。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>哪条线索最支持存在像散？</b><br>﹙1﹚越过焦点后多颗粒的模糊方向近乎正交　﹙2﹚画面整体偏暗　﹙3﹚有一根细丝呈椭圆形<br><em>选 1　</em>像散造成两个方向的最佳焦位分离，穿过焦点时模糊方向随之变化。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.074458.php">JEOL · 欠焦、过焦与像散对照图</a> ·  <a href="https://www.cnfusers.cornell.edu/sites/default/files/Equipment-Resources/CNF_SEM_basicsv2_0.pdf">康奈尔大学纳米设施 · 电镜调焦与消像散讲义</a></footer>
  </section><section id="lesson47">
- <header>SEM Atlas　/　实操与参数取舍<a href="https://ayusne.github.io/sem-atlas/#learn/47">第 47 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　实操与参数取舍</a><a href="#lab-channels">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/47">第 47 课</a></header>
  <h2>着陆能量、工作距离和探测器该怎样搭配？</h2>
  <h3>决定要看多深</h3><p>想看金属上极薄的表层纹理，先考虑电子抵达样品时的动能，称为<b>着陆能量</b>。对同一种块体材料，能量降低通常能缩小入射电子在内部扩散的范围，减弱深处对某些信号的贡献。但能量低时，普通电子光学系统更容易受色差影响，束斑可能变大。表面敏感度和横向分辨能力要分开评价。</p><h3>给起伏留出景深</h3><p>工作距离 WD 通常从物镜下端附近的参考面量到合焦的样品表面。对同一常规镜筒和光阑，较长 WD 往往对应较小的束流会聚角，让更多高度同时显得清楚。较短 WD 常有利于减小透镜像差。具体取值还受探测器接收角度和样品几何限制。像拍微距照片时取舍景深一样，电镜还有一层差别，改变几何也会改变收集到的电子。</p><p>观察台阶时还应明确目标。若只量顶面上一道细沟，谷底略糊也许无碍。若要追踪贯穿整个斜面的裂纹，清晰范围就很重要。</p><h3>给两张图设计一次对照</h3><p>在纸上画一个有凸台的双相合金截面。二次电子图常突出边缘与表面起伏，背散射电子图在平整区常显示平均原子序数差异，也受倾斜和晶体取向影响。猜猜凸台边缘和两相内部各会在哪里变亮。</p><p>先比较同一视野、同一条件的两个通道，再单独改变一个条件。若同时换能量、WD 和探测器，看到细节增多也无法归功于其中一项。把每幅图要验证的猜测写在图旁。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>想比较两种探测器各自突出的细节，怎样设计第一组图？</b><br>﹙1﹚同时更换能量和探测器　﹙2﹚同一区域保持束流与几何条件，只换通道　﹙3﹚用不同样品各拍一张<br><em>选 2　</em>先控制其他变量，才比较容易把差异归到信号收集方式。</div>
  <footer> <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf">JEOL · 电子光学、工作距离与图像质量</a> ·  <a href="https://www.jeol.com/words/semterms/20121024.070758.php">JEOL · 着陆能量与二次电子来源</a> ·  <a href="https://www.jeol.com/solutions/applications/details/sm2025-01.php">JEOL · 同一电镜不同探测器的成像对比</a></footer>
  </section><section id="lesson48">
- <header>SEM Atlas　/　实操与参数取舍<a href="https://ayusne.github.io/sem-atlas/#learn/48">第 48 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　实操与参数取舍</a><a href="#lab-frames">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/48">第 48 课</a></header>
  <h2>多花四倍扫描时间，照片会清楚多少？</h2>
  <h3>把一帧拆成许多次短暂计数</h3><p>电子束在一个像素停留的时间叫驻留时间。假设图宽 2048 像素、高 1024 像素，每点停留 1 µs，逐点相乘得到约 2.10 秒。实际采集还要计入换行、回扫和传输等开销。宽和高各加倍，每点时间不变，单帧采样时间就变成四倍，同一面积承受的入射电子总量也会增加。</p><h3>为什么收益越来越小</h3><p>想象用杯子接随机落下的雨滴。若每次平均接到 N 滴，理想独立计数的标准差约为 √N，相对波动约为 1÷√N。每像素平均探测到 25 个有效事件时，相对波动约 20%。提高到 100 个，降到约 10%。在计数噪声占主导、信号稳定的前提下，四倍时间大约换来两倍信噪比。雨滴模型无法解释漂移、放大器噪声或样品随照射改变。</p><p>留意公式中的计数指被探测到的有效事件。进入样品的电子只会有一部分转化为可用信号，图像文件里的灰度值也可能已经过放大和偏置。</p><h3>交付前检查原图</h3><p>在透明纸上描同一条边四次，把每张依次错开一个格子叠放。即使随机斑点平均后淡了，边也会变宽。再对齐四张纸比较，就能理解多帧平均前为何要检查位移。慢扫同样可能把漂移写进一帧。</p><p>打开实际保存的文件，核对目标位置、标尺、探测器和采集条件，查看明暗两端有没有大片截断。保留原始像素和处理记录。<b>画面平滑不能单独证明细节保真。</b></p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>理想计数从每像素 25 次增到 100 次，相对波动约变成多少？</b><br>﹙1﹚5%　﹙2﹚20%　﹙3﹚10%<br><em>选 3　</em>相对波动约等于计数平方根的倒数，100 次对应 10%。</div>
  <footer> <a href="https://www.nist.gov/publications/nanomanufacturing-concerns-about-measurements-made-sem-part-v-dealing-noise">NIST 研究团队 · 扫描电镜测量中的噪声</a> ·  <a href="https://ag.purdue.edu/department/arge/facilities-and-research/microscopy/training/sem-pixel-dwell-time.html">普渡大学 · 像素驻留时间对信噪比的影响</a></footer>
  </section><section id="lesson49">
- <header>SEM Atlas　/　异常诊断<a href="https://ayusne.github.io/sem-atlas/#learn/49">第 49 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　异常诊断</a><a href="#lab-history">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/49">第 49 课</a></header>
  <h2>亮斑突然闪过，怎样判断有没有荷电？</h2>
  <h3>做一笔电子收支账</h3><p>给受照区域划个边界。假设一小段时间内进入 100 个电子，二次电子和背散射电子合计逸出 75 个，另有 20 个电子经导电路径离开。忽略其他交换，局部多了 5 个电子，倾向带负电。若逸出数超过进入数，局部也可能带正电。</p><p>水库进出水量能帮我们理解积累，但电荷会反过来改变附近电场，影响入射电子轨迹和低能二次电子的去向。刚才的差额不能一直照原数累加。</p><h3>找到随时间改变的证据</h3><p>积累的电荷可能让局部异常明亮、发暗，甚至把笔直边缘拉弯。若电荷突然释放，局部电势会迅速变化，图上可能留下短促的亮纹、跳变或错位。<b>亮和暗都不能直接标定电荷正负</b>，成像通道、收集效率和显示设置也参与决定灰度。</p><p>这也会影响长度测量。若局部电场让入射束偏离预定位置，即使标尺完全正确，两个边缘在图上的间距也可能失真。</p><h3>在旧图上标出事件顺序</h3><p>找两帧同一区域的原图，先用稳定地标对齐，再按已知扫描方向给各行编号。假设两帧的同一绝缘岛旁都有拖尾，一条横向跳变却只出现在第二帧中部。把局部重复现象与一次性事件分开标注，再查装样记录和其他通道。单条亮纹也可能受到外部干扰。若出现反复闪变或设备告警，暂停采集并交由平台人员核查，保留时间和原图即可。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>一小块区域在二次电子图中异常明亮，能直接判定什么？</b><br>﹙1﹚局部必定带正电　﹙2﹚该处记录灰度偏高，电荷符号还待验证　﹙3﹚局部必定带负电<br><em>选 2　</em>电场和探测器共同影响收集效率，单凭亮度无法确定电荷符号。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.054158.php">JEOL · 荷电引起的异常反差与畸变</a> ·  <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=21">JEOL · 扫描电镜基础中的样品荷电与放电示例</a> ·  <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=918741">NIST · 荷电对显微测量的影响</a></footer>
  </section><section id="lesson50">
- <header>SEM Atlas　/　异常诊断<a href="https://ayusne.github.io/sem-atlas/#learn/50">第 50 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　异常诊断</a><a href="#lab-history">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/50">第 50 课</a></header>
  <h2>为什么反复看过的区域留下一个方框？</h2>
  <h3>辨认扫描留下的形状</h3><p>在低倍图中央发现一块边界笔直的暗区，长宽比恰好等于刚才的高倍窗口。先把旧视野轮廓叠上去。若四边吻合，说明历史照射值得追查。样品表面或周围的烃类分子在电子束作用下可能形成含碳沉积，改变表面信号。即使真空读数正常，也不能排除这样的局部污染。</p><p>这像在玻璃上反复描同一个方框，痕迹记住了笔走过的地方。类比只能提示位置，电镜里的反差还可能来自荷电或材料自身变化。</p><h3>分清多了一层和少了一块</h3><p>电子束还可能使某些聚合物发生变化。研究人员用原子力显微镜复查受过电子束照射的光刻胶线条，观察到收缩。假设同一线条的三次表观宽度为 100、96、93 nm，简单取平均约为 96.3 nm，会把随照射变化的趋势藏起来。也不能直接认定 100 nm 就是原宽，第一次读数已经需要照射。</p><p>给每次测量保留原始轮廓和取边规则，可以帮助区分真实形变与反差变化造成的边界移动。</p><h3>把预览也计入照射记录</h3><p>画两个面积相同的方框，甲框有十次预览和一次正式采图，乙框仅有一次正式采图。假设每次预览输入电荷是正式采图的十分之一，则甲框累计输入约为乙框的两倍。把两框的顺序、时间和尺度写在同一张纸上，再对比首次图、后续图和邻近未反复扫描区。剂量相同也不保证变化相同，还要考虑材料和能量。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>同一条线连续三次读数持续下降，怎样处理更可靠？</b><br>﹙1﹚保留顺序和照射记录，检查样品是否在变　﹙2﹚只报三次平均值　﹙3﹚只保留最平滑的一帧<br><em>选 1　</em>持续变化可能是束损或其他时间相关效应，平均值会掩盖趋势。</div>
  <footer> <a href="https://www.nist.gov/publications/active-monitoring-and-control-electron-beam-induced-contamination">NIST · 电子束诱导污染与真空读数</a> ·  <a href="https://www.jstage.jst.go.jp/article/photopolymer/29/1/29_81/_article/-char/en">光刻胶线条在电镜观察中的收缩研究</a></footer>
  </section><section id="lesson51">
- <header>SEM Atlas　/　异常诊断<a href="https://ayusne.github.io/sem-atlas/#learn/51">第 51 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　异常诊断</a><a href="#lab-faults">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/51">第 51 课</a></header>
  <h2>直边变成斜线或波浪，怎样读出时间信息？</h2>
  <h3>把图的纵轴当成一只钟</h3><p>常见的逐行扫描从上到下依次写入图像。假设一帧历时 4 秒，样品特征相对扫描坐标每秒横移 3 nm，那么末行与首行之间会累积约 12 nm 横移。若每像素代表 2 nm，一条本应竖直的边就可能偏出约 6 个像素。缓慢的相对位移叫<b>漂移</b>，热变化、样品位置变化和局部电场变化都可能参与。</p><p>就像在移动的纸上逐行抄写一列字。这个比喻默认每行耗时相等，遇到回扫、暂停或不规则采样，要用实际时间记录。</p><h3>周期性扰动留下另一种笔迹</h3><p>假设一行连同回扫共需 2 ms，某个横向扰动每 20 ms 重复一次，图上可能每隔十行出现一轮波纹。若每行改为 1 ms，同一扰动会隔二十行重复。机械振动和变化的磁场都可能留下规律波纹。采样太稀还可能把高频变化记录成低频起伏，不能靠一次数波峰锁定干扰源。</p><p>还可比较画面左右两条边。如果两边在同一行一起拐弯，宽度却几乎不变，整行相对错位就值得优先排查。</p><h3>用方格纸区分两种痕迹</h3><p>给三十行方格各点一个点。第一列每五行右移一格，第二列每十行完成一次左右往返。连线后，把整张图平移两格。两种变形都还在。多帧对齐能减少帧间位移，单次整帧平移无法消除帧内的逐行扭曲。比较不同行时间的原图和多个相距较远的边缘，能检验干扰是否同步。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>某扰动周期为 20 ms，每行共用 1 ms，无遮挡且采样充分时一轮波纹约跨几行？</b><br>﹙1﹚十行　﹙2﹚两行　﹙3﹚二十行<br><em>选 3　</em>扰动周期除以每行时间得到对应的行数。</div>
  <footer> <a href="https://www.nist.gov/publications/does-your-sem-really-tell-truth-how-would-you-know-part-3-vibration-and-drift">NIST · 振动与漂移对扫描电镜的影响</a> ·  <a href="https://www.nist.gov/publications/real-time-image-composition-correction-drift-distortion">NIST · 漂移畸变与多帧合成</a> ·  <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf#page=24">JEOL · 外部干扰与图像畸变</a></footer>
  </section><section id="lesson52">
- <header>SEM Atlas　/　异常诊断<a href="https://ayusne.github.io/sem-atlas/#learn/52">第 52 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　异常诊断</a><a href="#lab-mystery">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/52">第 52 课</a></header>
  <h2>一条亮边究竟来自新相、斜坡还是伪影？</h2>
  <h3>先写出会给出不同结果的解释</h3><p>在合金颗粒旁看到一条亮边，可列出三个猜测。局部成分改变可能使背散射电子产额上升。斜坡可能把更多电子送向某一侧探测器。局部荷电还可能改变电子的飞行方向。常见误解是把亮度直接翻译成元素名称。即使成分均匀，晶体取向改变也可能产生反差。</p><h3>让两个方向的信号互相作证</h3><p>设环形背散射探测器有左右两个对称分区，增益已经匹配。把它想成从两侧观看同一个山坡的两位观察者。共同变化容易保留在两侧信号的和里，方向差异容易保留在差里。真实探测器还受遮挡和收集角度限制，和图与差图都可能残留其他反差。</p><p>先确认两路读数能直接比较。若一侧经过单独的自动亮度调整，另一侧保留原始增益，即使面对平面也可能算出明显的左右差。</p><h3>用六个数检验猜测</h3><p>在纸上写下三个位置的左右读数。平面为 50 和 50，亮边为 80 和 20，颗粒内部为 70 和 70。逐行相加得 100、100、140，相减得 0、60、0。亮边更符合方向性起伏，颗粒内部值得进一步核对成分和取向。</p><p>把亮边两数互换再算一遍。差值变号而总和不变，这说明方向信息在哪里。若有同视野元素图和不同时间的原图，再查亮边是否与元素分布重合、是否随扫描改变。真实斜坡也能引起误判，错误有时发生在解释这一步。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>两个对称分区从 50 和 50 变为 80 和 20，优先检查哪种解释？</b><br>﹙1﹚方向性起伏或遮挡　﹙2﹚两侧信号一同增大　﹙3﹚此处一定出现了新元素<br><em>选 1　</em>总和不变而左右差显著增大，方向性因素值得优先核对。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.014159.php">JEOL · 分段背散射探测器的形貌图</a> ·  <a href="https://www.jeol.com/words/semterms/20190129.113542.php">JEOL · 背散射电子图的成分、取向与形貌反差</a></footer>
  </section><section id="lesson53">
- <header>SEM Atlas　/　材料与计量<a href="https://ayusne.github.io/sem-atlas/#learn/53">第 53 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　材料与计量</a><a href="#lab-datacube">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/53">第 53 课</a></header>
  <h2>一座谱峰下面藏着几种元素？</h2>
  <h3>读懂两种分光办法</h3><p>入射电子可能打掉原子内层电子。较外层电子填补空位时，有机会释放带有特定能量的 X 射线。能量色散谱仪 EDS 按每个被测光子的能量归类，在一段较宽的能区同时积累计数。波长色散谱仪 WDS 用分析晶体在特定角度选择波长，常用来细查彼此靠近的谱线。</p><p>把它们想成两种听和弦的办法，先听整段，再细辨相邻音高。这个比喻有个限制，一种元素自己就可能贡献一组谱线，峰数和元素数并不一一对应。</p><h3>看一处真正容易混淆的峰</h3><p>硅的 Kα 线约为 1.739 keV，锶的 Lα 线约为 1.806 keV，相隔约 67 eV。若仪器在这个能区的响应宽度与间距相当甚至更大，两条线可能挤在一起。探测器标称的分辨率有指定参考谱线，判断这里能否分开，还要看本能区的峰宽、计数和强弱比。</p><p>谱线名称里的字母指明跃迁涉及的电子层和谱线系列。比较另一条线时，先确认入射电子能量足以激发对应内层空位，否则缺峰的证据就很弱。</p><h3>亲手画一次拟合残差</h3><p>画两个相邻的小山包，逐点相加，再试着只画一座山拟合总轮廓。把观测值减去拟合值，若一侧反复留下凸肩，可能遗漏了谱线，也可能是背景模型不合适。核查其他可激发的伴随线、参考谱或 WDS 结果。别把自动标峰当作定论，定量还得考虑基体对电子散射和 X 射线吸收的影响。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>一个宽峰可能同时包含硅与锶的信号，怎样进一步判别？</b><br>﹙1﹚只保留峰顶最近的元素　﹙2﹚把纵轴放大后直接数元素　﹙3﹚查伴随谱线和拟合残差，必要时用 WDS 复核<br><em>选 3　</em>有限峰宽会把邻近谱线叠在一起，需要更多独立约束。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.060758.php">JEOL · 硅与锶的重叠谱线</a> ·  <a href="https://www.jeol.com/words/emterms/20121023.082257.php">JEOL · 波长色散谱仪的晶体分光</a> ·  <a href="https://www.nist.gov/publications/iterative-qualitative-quantitative-sequential-analysis-strategy-electron-excited-x-ray">NIST · 用拟合残差发现被遮蔽的谱线</a></footer>
  </section><section id="lesson54">
- <header>SEM Atlas　/　材料与计量<a href="https://ayusne.github.io/sem-atlas/#learn/54">第 54 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　材料与计量</a><a href="#lab-kikuchi">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/54">第 54 课</a></header>
  <h2>彩色晶粒图能直接告诉我们材料由什么组成吗？</h2>
  <h3>从条带读出晶格朝向</h3><p>晶体里的原子有规律地排列。电子在晶体中散射和衍射，能在屏上形成一组明暗条带，称为菊池带。电子背散射衍射 EBSD 把条带的几何关系与候选晶体结构比较，找出相符的结构和朝向，这一步叫<b>标定衍射花样</b>。在许多位置重复，就得到可以绘成地图的数据。</p><p>想象转动一把展开的折扇，扇骨的投影会随朝向改变。晶体多了对称性，有些旋转在物理上等价，不能把每个看似不同的方向都当成新晶粒。</p><h3>先找图例，再看颜色</h3><p>逆极图着色的取向图常用颜色表示样品的某个指定方向对应晶体的哪个方向。相图则用颜色区分被识别出的晶体相。同一片铜里两个相邻晶粒，在取向图上可能一红一绿，在相图里却完全同色。未能可靠匹配的点也可能来自表面变形或花样重叠，不能一概标成非晶。</p><p>检查原图上未匹配点分布在哪里。如果它们恰好排在晶粒交界处，用邻居颜色自动填满就可能掩盖最需要核查的区域。</p><h3>给一条界面做交叉验证</h3><p>画两个相邻方块，分别涂红和绿，再覆上一张整片均匀的铜元素图。假设两侧衍射花样都与铜匹配，只有朝向不同，晶界是合理解释。若两种候选相的花样近似，再用 EDS 检查化学差异。把元素图想象成较粗的笔刷，窄界面附近可能混入两侧信号。对齐地标，回看两侧内部的原始花样和谱，再给边界命名。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>逆极图着色的取向图上两个区域颜色不同，首先应怎样理解？</b><br>﹙1﹚指定参考方向对应的晶体方向可能不同　﹙2﹚必定含有不同元素　﹙3﹚必定属于不同的相<br><em>选 1　</em>取向颜色依赖图例和参考方向，同一晶体相也能呈现多种颜色。</div>
  <footer> <a href="https://www.jeol.com/words/semterms/20121024.032159.php">JEOL · 电子背散射衍射与晶体取向</a> ·  <a href="https://www.ebsd.com/ebsd-techniques/displaying-ebsd-data">牛津仪器 · EBSD 数据与地图的读法</a> ·  <a href="https://www.ebsd.com/ebsd-techniques/integration-with-eds">牛津仪器 · 联用 EBSD 与 EDS 的识别边界</a></footer>
  </section><section id="lesson55">
- <header>SEM Atlas　/　材料与计量<a href="https://ayusne.github.io/sem-atlas/#learn/55">第 55 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　材料与计量</a><a href="#lab-transfer">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/55">第 55 课</a></header>
  <h2>从像素换算到纳米，误差会从哪里来？</h2>
  <h3>用已知间距给像素定长</h3><p>设一块参考样品的相邻刻线中心距为 500 nm，图上从第一条线中心量到第十一条线中心跨越 1000 像素。中间有十个间距，因此每像素代表 10×500÷1000＝5 nm。待测结构沿同方向跨 80 像素，换算得 400 nm。实际标定要用参考件给出的校准值和不确定度，分别检查横纵方向以及适用的倍率和扫描条件。</p><p>像把尺子贴到地图上，比例尺只能换算图中投影。倾斜表面上的实际距离还牵涉方向和倾角，图像拉伸后也要更新换算关系。</p><h3>一把准尺仍要配一条边界规则</h3><p>一条材料边缘可能跨好几个灰度级。先规定是取灰度跃迁的中点，还是按经过验证的模型定边。把同一条边反复点到相同位置，说明重复性好。如果边界定义偏移，每次都可能偏向同一边。能读出小数位也不能替代不确定度评估。</p><p>想象把原图放大两倍再量，原来一个像素的模糊边界也被放大两倍。换算时虽然每个显示像素代表的长度减半，边缘本身的信息并没有增加。</p><h3>试算一个简化的不确定度</h3><p>假设长度换算系数的相对标准不确定度为 1%，对 400 nm 贡献 4 nm。两端共同决定的像素跨度标准不确定度为 0.6 像素，贡献 3 nm。若两项独立且其他影响可忽略，合成标准不确定度约为 √(4²＋3²)＝5 nm。</p><p>在纸上把跨度改为 160 像素，其他输入不变。比例项随长度加倍，定边项仍为 3 nm。由此能看出，下次应优先改进哪一项。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>两项独立的标准不确定度贡献分别为 4 nm 和 3 nm，合成后约为多少？</b><br>﹙1﹚7 nm　﹙2﹚5 nm　﹙3﹚1 nm<br><em>选 2　</em>独立分量按平方和开方合成，结果为 5 nm。</div>
  <footer> <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.250-96.pdf">NIST · 扫描电镜倍率校准、横纵方向与不确定度预算</a> ·  <a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty">NIST · 合成标准不确定度</a></footer>
  </section><section id="lesson56">
- <header>SEM Atlas　/　材料与计量<a href="https://ayusne.github.io/sem-atlas/#learn/56">第 56 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　材料与计量</a><a href="#lab-section">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/56">第 56 课</a></header>
  <h2>数了一千颗粒子，为什么平均粒径还会差很多？</h2>
  <h3>先规定一颗和一个直径</h3><p>看见一串相接的小球，按连通轮廓可记为一个团聚体，按清晰可辨的单颗粒边界又可能记为多个对象。先写明研究的是哪一层级，哪些边界证据允许拆分，以及无法判断时如何标记。若用投影面积 A 计算<b>等效圆直径</b>，公式是 d＝2√(A÷π)。它保留面积，细长颗粒的最长尺寸却会丢失。</p><p>想象把一块面团摊成等面积圆饼，原来的长短形状就看不出来。这里连体积也未知，仅凭二维轮廓难以恢复真实三维尺寸。</p><h3>同一堆颗粒有不同的多数</h3><p>假设有九个直径 1 µm 的圆和一个直径 5 µm 的圆，彼此不遮挡。按个数算，平均直径为 1.4 µm，大颗粒只占一成。按投影面积算，大颗粒却占 25÷(9＋25)，约 74%。拿到粒径分布先看每颗计一票，还是按面积加权。</p><p>再把最大的圆分错成几个小块，保持涂黑总面积不变。此时总投影面积看起来完全正确，粒子个数和按个数统计的平均直径却都发生了变化。</p><h3>移动一张纸框看看谁被漏掉</h3><p>画出大小混杂的圆，用小纸框随机取景。若只数完整落在框里的圆，大圆更容易碰边而落选。再用较大底图保留框外信息，按圆心是否落入内框计数，并从底图量完整轮廓，比较两次结果。</p><p>预先安排多个位置和独立样块，报告视野数、颗粒数、边界规则与可检出的最小尺寸。一个团聚区的千颗粒子仍然只代表很小的取样范围。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>随机放置同样大小的取景框，只统计完整落在框内的圆，哪类对象更容易漏掉？</b><br>﹙1﹚小圆　﹙2﹚所有尺寸机会相同　﹙3﹚大圆<br><em>选 3　</em>大圆的圆心必须离框边更远才能完整落入，可供入选的位置更少。</div>
  <footer> <a href="https://www.nist.gov/publications/nist-recommended-practice-guide-particle-size-characterization">NIST · 颗粒尺寸表征与抽样指南</a> ·  <a href="https://www.mdpi.com/2079-4991/12/13/2238">电子显微图中小颗粒计数规则的比较实验</a></footer>
  </section><section id="lesson57">
- <header>SEM Atlas　/　前沿与智能<a href="https://ayusne.github.io/sem-atlas/#learn/57">第 57 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　前沿与智能</a><a href="#lab-immersion">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/57">第 57 课</a></header>
  <h2>电子能先跑得快，到样品前再慢下来吗？</h2>
  <h3>把镜筒内和表面处的能量分开</h3><p>想观察薄膜最外层，又希望电子束聚得足够细。一种办法是让电子以较高能量穿过大部分镜筒，减轻色差带来的展宽，再由样品附近的电场使电子减速。电子到达表面时的动能较低，通常可以缩小在样品内部的散射范围。这种思路叫<b>束流减速</b>。</p><p>设电子在镜筒里有 5 keV 动能，经过减速区损失 4 keV，落到表面时还剩 1 keV。这像自行车在平路上快骑，临近终点遇到上坡。区别在于电场还会改变逸出电子的轨迹，两个模式即使着陆能量相同，探测器收到的信号也可能不同。</p><h3>给环境也记一份条件</h3><p>另一条思路是控制样品周围的气体。例如在环境扫描电镜中研究涂层表面的水滴，要同时记录样品温度和水蒸气分压。对平坦纯水表面，可比较实际水蒸气分压与该温度下的饱和蒸气压。前者低时倾向蒸发，高时有利于凝结。只看样品室总压，就漏掉了气体成分和温度。</p><p>如果水滴边界在扫描时仍在移动，一幅图里的不同位置还可能属于不同时间。比较两次记录时，记下每帧用了多久。</p><h3>画两张对照卡</h3><p>第一张卡写上两种镜筒能量，给它们分配不同的减速量，使着陆能量相同。第二张卡把水蒸气分压固定为某个值，假设两种温度下的饱和蒸气压分别是它的一倍和两倍，相对湿度就分别是 100% 和 50%。试着指出每张卡上还要补记什么，才能解释两幅图的差别。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>镜筒中电子动能为 5 keV，经过减速区损失 4 keV，着陆能量约为多少？</b><br>﹙1﹚1 keV　﹙2﹚4 keV　﹙3﹚9 keV<br><em>选 1　</em>到达样品时的动能等于进入减速区的动能减去这段损失。</div>
  <footer> <a href="https://documents.thermofisher.com/TFS-Assets/MSD/Handbooks/Exploring-uncharted-realms-with-electron-microscopy.pdf#page=31">赛默飞 · 束流减速与电子光学</a> ·  <a href="https://documents.thermofisher.com/TFS-Assets/MSD/brochures/prisma-e-sem-brochure.pdf#page=13">赛默飞 · 减速成像与背散射电子收集</a> ·  <a href="https://documents.thermofisher.com/TFS-Assets/MSD/Application-Notes/ESEM-hydrated-samples.pdf">赛默飞 · 环境电镜中的温度、分压和湿度</a></footer>
  </section><section id="lesson58">
- <header>SEM Atlas　/　前沿与智能<a href="https://ayusne.github.io/sem-atlas/#learn/58">第 58 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　前沿与智能</a><a href="#lab-section">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/58">第 58 课</a></header>
  <h2>怎样从一叠截面判断孔道是否连通？</h2>
  <h3>外形和内部需要不同证据</h3><p>从多个角度观察同一颗粒，可利用地标在各视图中的相对位移估算可见表面的形状。完全埋在内部的孔道却没有露面。聚焦离子束与扫描电镜联用的 FIB-SEM 采用另一种办法，离子束逐层移除材料，电子束记录每次新露出的截面。把这些截面按位置对齐，再标出孔与固体，就能研究内部结构。被移除的部分无法留待原样复查。</p><h3>给每一层配上真实厚度</h3><p>想象把一本透明翻页书叠起来，每页上的圆点连成一条斜线。若将所有圆点强行对齐，斜线会被改造成直线。真实截面之间还会有漂移，配准时要借助独立地标，避免把孔道本来的倾斜一起消掉。</p><p>若图中每个像素宽和高都是 5 nm，相邻截面间距为 20 nm，一个体素所代表的小块就是 5×5×20 nm。按正方体直接显示会把深度压缩到四分之一。插值可以改善显示，层间缺失的细节仍然未知。</p><p>还可以先把重构体换个方向切开看。如果沿层间方向出现整齐的台阶，先核对实际层间距，再判断这些台阶是否属于材料。</p><h3>用三张透明纸做连通实验</h3><p>在三张纸上各画两个圆，只在中间一张添一条连接两圆的窄线。叠好后抽掉中间一张，观察你对连通性的判断如何改变。再把窄线改浅，想象灰度阈值稍变就把它分给固体。<b>连接若只靠极少数体素维持</b>，应回看原始切片，报告对层间距和分割规则的敏感程度。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>截面内像素间距 5 nm，层间距 20 nm，按等边体素直接显示会怎样？</b><br>﹙1﹚深度拉长四倍　﹙2﹚深度压缩到四分之一　﹙3﹚三轴比例恰好正确<br><em>选 2　</em>层间实际距离是面内像素间距的四倍，显示时要分别指定轴向尺度。</div>
  <footer> <a href="https://www.jeol.com/products/scientific/fib/JIB-4700F/special.php">JEOL · 双束系统的连续截面与三维重构</a> ·  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8321189/">岩石连续截面的配准与孔隙几何实验</a> ·  <a href="https://nvlpubs.nist.gov/nistpubs/jres/125/jres.125.014.pdf">NIST · 多角度颗粒表面重构的原理与限制</a></footer>
  </section><section id="lesson59">
- <header>SEM Atlas　/　前沿与智能<a href="https://ayusne.github.io/sem-atlas/#learn/59">第 59 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　前沿与智能</a><a href="#lab-channels">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/59">第 59 课</a></header>
  <h2>同一处材料的形貌、发光和电流怎样对上号？</h2>
  <h3>给每幅图加上时间</h3><p>原位观察让研究者在显微镜中跟踪条件改变时的材料响应。例如在铜的拉伸研究中，形貌图能看到滑移痕迹，EBSD 图能显示晶粒内部的取向变化。解释一条纹路何时出现，要把每帧的起止时刻与载荷记录对应起来。假设采一帧花 4 秒，前 2 秒载荷仍在变化，上半幅与下半幅就可能记录了不同状态。</p><h3>让不同信号各回答一个问题</h3><p>在半导体中，电子束能激发电子和空穴。它们复合时可能发光，阴极发光 CL 记录光的强度或光谱。若有适合收集载流子的结构，电子束感生电流 EBIC 可以反映载流子被收集的情况。再用衍射图标出晶界，就能比较结构与局部光电响应。</p><p>这像把街道图、夜间灯光图和客流图叠在一起。真实载流子在复合或被收集前还会移动，所以一个暗斑的宽度未必等于缺陷的宽度。</p><p>关联图应保留各通道的原始尺度和对应点。两张图即使导出成同样宽的文件，覆盖的实际范围也可能不同。</p><h3>给叠图留一个检查点</h3><p>在两张纸上画出同一组四个地标和一条弯曲晶界。用三个不共线的地标调整平移、旋转和拉伸，拿第四个检查残余偏移。若检查点错开 3 个像素，而发光暗线离晶界只有 2 个像素，现有叠图还难以证明二者分离。即便重合，也要考虑表面状态和采集时序，再讨论因果。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>叠图独立检查点偏差为 3 像素，暗线离晶界 2 像素，应如何表述？</b><br>﹙1﹚暗线必定位于晶界外　﹙2﹚暗线必定与晶界重合　﹙3﹚现有配准精度不足以确认分离<br><em>选 3　</em>观察到的间距小于检查点偏差，需先评估局部配准误差。</div>
  <footer> <a href="https://www.jeol.com/solutions/applications/details/sm2025-03.php">JEOL · 铜的原位形变与晶粒取向观察</a> ·  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4927739/">半导体缺陷的阴极发光、感生电流与衍射关联研究</a></footer>
  </section><section id="lesson60">
- <header>SEM Atlas　/　前沿与智能<a href="https://ayusne.github.io/sem-atlas/#learn/60">第 60 课</a></header>
+ <header><a href="#cover">SEM Atlas　/　前沿与智能</a><a href="#lab-metrics">配套实验</a><a href="https://ayusne.github.io/sem-atlas/#learn/60">第 60 课</a></header>
  <h2>自动找样很快，怎样知道它漏掉了什么？</h2>
  <h3>从没入选的图里找证据</h3><p>自动流程可以在低倍图上找候选颗粒，再采集高倍图。若筛选依赖灰度差，暗淡的小颗粒可能连候选名单都进不了。图像分割模型还会给每个像素分配类别，把相邻颗粒粘成一团或拆成碎片，后续粒径统计就会跟着变。</p><p>把它想成整理照片的助手。只翻精选相册能发现选错的照片，漏选了多少却得回到整批底片。电镜多了一重代价，遗漏区域可能根本没拍高倍图，需要预留独立抽查的视野。</p><h3>在纸上测一次看似完美的分类器</h3><p>画一百个格子，五格标为真实缺陷。一个程序把所有格子都判为正常，准确率有 95%，五个缺陷却全漏了。换一个程序，找到四个真缺陷，另报两个假缺陷。它的召回率是 4÷5＝80%，报出的六处有四处属实，精确率约 67%。两种指标分别回答漏掉多少和要复核多少。</p><p>把例子里的误报放在小颗粒一栏、漏报放在低反差一栏，看看下一批抽样复核时，哪几类视野应当单独统计。</p><h3>给新样品一次独立考试</h3><p>先按样品或批次分开训练集和测试集，再裁图。同一原图的相邻小块高度相似，分到两边会让测试成绩虚高。换材料、探测器或制备方法后，复核明暗两端、被拒绝区域和失败图。保留原图、模型版本、阈值、候选框及人工修改记录。遇到超出验证范围的图像，先交给人复核，再决定是否继续自动采集。</p>
  <figure><canvas aria-label="模型示意"></canvas><figcaption></figcaption></figure>
  <div class="q"><b>一百个视野中五个有缺陷，程序全部报正常，缺陷召回率是多少？</b><br>﹙1﹚95%　﹙2﹚0%　﹙3﹚5%<br><em>选 2　</em>五个真实缺陷中一个也没找到，召回率为零，整体准确率仍可达到 95%。</div>
  <footer> <a href="https://www.jeol.com/solutions/applications/details/sm2025-02.php">JEOL · 颗粒筛选与自动高倍采集实验</a> ·  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13571523/">背散射图像中颗粒分割的数据拆分与验证研究</a></footer>
  </section>
-<script src="core.js"></script><script src="samples.js"></script><script src="experiments.js"></script><script src="labs.js"></script>
+<section id="manual"><header><a href="#cover">SEM Atlas　/　返回总目录</a><a href="https://ayusne.github.io/sem-atlas/#lab">进入实验室 ↗</a></header>
+<h2>实验手册</h2><p>每张图都截取自实验的初始条件。点右上角的实验编号，在线改变条件，检验自己的预测。离线时打开同目录下的 index.html，按路线和标题查找。</p>
+<div class="contents"><div><h3>走进电镜</h3><a href="#lab-column">01　完整电子光路</a><a href="#lab-magnet">02　从导线到磁透镜</a><a href="#lab-vacuumline">03　分区真空与电子束裙边</a><a href="#lab-stage">04　五轴样品台与拼接</a></div><div><h3>跟随电子</h3><a href="#lab-atom">05　一颗电子与一个原子</a><a href="#lab-transport">06　三维电子输运</a><a href="#lab-lattice">07　灯丝里的能量交换</a><a href="#lab-quanta">08　金属里的电子</a><a href="#lab-guns">09　四种电子枪</a><a href="#lab-phase">10　相空间与亮度</a><a href="#lab-stop">11　光阑、偏心与污染</a><a href="#lab-electrostatic">12　三电极静电透镜</a><a href="#lab-immersion">13　浸没磁场与束流减速</a><a href="#lab-airy">14　电子衍射与艾里斑</a><a href="#lab-correct">15　复合像差与理想极限</a></div><div><h3>理解成像</h3><a href="#lab-journey">16　一幅图像的诞生</a><a href="#lab-origin">17　像素的来源</a><a href="#lab-et">18　ET 探测器</a><a href="#lab-inlens">19　镜筒内收集</a><a href="#lab-quadrant">20　四象限背散射探测</a><a href="#lab-solid">21　半导体与硅漂移探测器</a><a href="#lab-transfer">22　从点扩散到混叠</a><a href="#lab-electronics2">23　从电压到数字灰度</a></div><div><h3>操作与诊断</h3><a href="#lab-stigma">24　四极场与消像散</a><a href="#lab-wobble">25　光轴对中与摆动</a><a href="#lab-history">26　照射历史与时间回放</a><a href="#lab-preparation">27　制样改变了什么</a><a href="#lab-frames">28　帧平均、配准与频谱</a><a href="#lab-metrics">29　清晰度算法擂台</a></div><div><h3>分析材料</h3><a href="#lab-texture">30　坡面、沟槽与材料</a><a href="#lab-section">31　二维切面与三维孔道</a><a href="#lab-spectra">32　特征线与伪峰</a><a href="#lab-datacube">33　像素背后的整张谱</a><a href="#lab-kikuchi">34　晶体与菊池带</a></div><div><h3>自由探索</h3><a href="#lab-coupling">35　整条链路，哪个环节限制细节？</a><a href="#lab-channels">36　同一样品的十二个通道</a><a href="#lab-faults">37　复合异常与排查</a><a href="#lab-blind">38　未知视场诊断</a><a href="#lab-design">39　设计自己的电镜</a><a href="#lab-mystery">40　两张相同的图</a></div></div></section><section class="manual" id="lab-column">
+ <header><a href="#manual">实验手册　/　走进电镜</a><a href="https://ayusne.github.io/sem-atlas/#lab/column">在线实验 01 ↗</a></header>
+ <h2>完整电子光路</h2><p>两级聚光镜先后改变电子束的会聚程度，决定电子源的像缩小多少，也决定哪些轨迹能穿过光阑。物镜把通过的电子聚到样品附近。束流在镜筒中途也能收成细腰，只有落在样品面上的束斑才是这里要研究的探针。</p>
+ <div class="plate"><canvas aria-label="完整电子光路"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>沿一组彩色轨迹移动观察截面，找出束腰</li><li>分别改变两级聚光镜的强度，看看哪些颜色的轨迹被光阑挡住</li><li>保持光阑不变，改变物镜强度，比较束腰和样品面的位置</li></ol>
+ <p class="boundary"><b>读图提示　</b>近轴薄透镜，焦度单位 mm⁻¹。沿轴坐标以交叉点为零，透镜示意环不截束，仅光阑截束。枪极为结构示意。光路横向放大，截面独立缩放。每条射线携带相同份额的入射电流。改变镜片焦度为零可观察缺少该片时的束路。</p>
+ <div class="q"><b>镜筒中途的束腰变细，怎样判断样品上的探针也变细了？</b><br>﹙1﹚数一数进入第一枚透镜的轨迹　﹙2﹚比较前后两次样品面上的束斑宽度　﹙3﹚比较光阑前的束腰高度<br><em>选 2　</em>电子越过束腰还会发散，后续透镜也会改变它们到达样品时的位置。</div>
+ <footer><a href="#lesson9">原理课 09</a> · <a href="https://www.jeol.com/words/semterms/20121024.041259.php">JEOL 多级聚光镜与光阑</a> · <a href="https://www.jeol.com/words/semterms/20121024.063858.php">JEOL 样品面上的探针直径</a></footer>
+ </section><section class="manual" id="lab-magnet">
+ <header><a href="#manual">实验手册　/　走进电镜</a><a href="https://ayusne.github.io/sem-atlas/#lab/magnet">在线实验 02 ↗</a></header>
+ <h2>从导线到磁透镜</h2><p>磁透镜的线圈产生磁场，极靴的间隙和孔径决定轴上磁场的分布。铁磁材料接近饱和时，继续增加励磁，材料贡献的磁化增量逐渐减小。磁滞则让同一励磁下的磁场取决于此前的磁化过程，单次上升曲线难以显示这种差别。</p>
+ <div class="plate"><canvas aria-label="从导线到磁透镜"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>固定励磁，分别改变极靴间隙和孔径，比较轴上磁场的分布</li><li>固定几何尺寸，逐步增大励磁，找出曲线变缓的一段</li><li>让励磁沿原路减小，在同一励磁值比较往返读数</li></ol>
+ <p class="boundary"><b>读图提示　</b>结构图按功能分层，磁通线表示闭合方向。回线用平移双曲正切表示，极靴场以洛伦兹线型近似。磁畴是示意，实际场需材料曲线和边界求解。</p>
+ <div class="q"><b>哪项现象最能表明模型中存在磁滞？</b><br>﹙1﹚同一励磁值在上升和下降时对应不同磁场　﹙2﹚励磁越大，曲线的斜率越小　﹙3﹚缩小极靴间隙后峰值改变<br><em>选 1　</em>磁滞的关键是磁场与先前经历有关。只看一条逐渐变缓的曲线，也可能看到的是饱和。</div>
+ <footer><a href="#lesson17">原理课 17</a> · <a href="https://www.jeol.com/words/emterms/20121023.060558.php">JEOL 极靴结构与物镜磁场</a> · <a href="https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter">OpenStax 磁饱和与磁滞回线</a></footer>
+ </section><section class="manual" id="lab-vacuumline">
+ <header><a href="#manual">实验手册　/　走进电镜</a><a href="https://ayusne.github.io/sem-atlas/#lab/vacuumline">在线实验 03 ↗</a></header>
+ <h2>分区真空与电子束裙边</h2><p>前级泵为涡轮分子泵提供低压排气环境。镜筒各区分别抽气，小孔限制气体流动，使电子源区能维持比样品室更低的压强。部分电子穿过样品室气体时偏离束轴，在束心周围形成散射裙。只看束心宽度会低估受照范围。</p>
+ <div class="plate"><canvas aria-label="分区真空与电子束裙边"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>顺着气路找到各级泵和限流小孔，对照孔两侧的压强</li><li>保持气体路径长度不变，提高样品室压强，观察束心之外的电子</li><li>固定压强，比较不同气体路径长度下的散射裙</li></ol>
+ <p class="boundary"><b>读图提示　</b>分区压强采用两个简化传输比。不同泵结构为工作原理分镜，分子泵由前级泵提供排气环境。裙边概率采用假设的指数衰减，忽略气体成分和真实泵速。</p>
+ <div class="q"><b>束心仍然很细，邻近区域却也出现了 X 射线激发，哪种解释最合理？</b><br>﹙1﹚小孔让两侧压强完全相同　﹙2﹚前级泵改变了样品的元素组成　﹙3﹚部分入射电子被气体散射到了邻近区域<br><em>选 3　</em>未被散射的电子仍可形成细束心，偏离束轴的电子则照亮更大范围。两部分信号可以同时存在。</div>
+ <footer><a href="#lesson37">原理课 37</a> · <a href="https://www.jeol.com/words/semterms/20250204.php">JEOL 前级泵</a> · <a href="https://www.jeol.com/words/semterms/20121024.034159.php">JEOL 差分抽气</a> · <a href="https://www.nist.gov/publications/experimental-data-and-model-simulations-beam-spread-environmental-scanning-electron">NIST 散射裙实验</a> · <a href="https://www.nist.gov/publications/x-ray-microanalyses-variable-pressure-environmental-scanning-electron-microscope">NIST 远处的 X 射线激发</a></footer>
+ </section><section class="manual" id="lab-stage">
+ <header><a href="#manual">实验手册　/　走进电镜</a><a href="https://ayusne.github.io/sem-atlas/#lab/stage">在线实验 04 ↗</a></header>
+ <h2>五轴样品台与拼接</h2><p>五轴台用 X、Y 平移，Z 改变高度，T 倾转，R 旋转。理想共心高度下，束轴和倾转轴的交点落在样品表面，这一点在倾转时保持原位。束移只偏转扫描区域，台移会移动样品。拼图时，台面坐标还需用重叠区的纹理核对。</p>
+ <div class="plate"><canvas aria-label="五轴样品台与拼接"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>在虚拟台上比较共心和偏高两种位置，观察同一个点随倾角怎样移动</li><li>分别用束移和台移把点移回中央，比较台面坐标</li><li>在相邻视野的重叠区找同一组颗粒，检查拼缝两侧是否对齐</li></ol>
+ <p class="boundary"><b>读图提示　</b>刚体点先绕 Z 旋转，再绕 X 倾转，最后叠加台面平移。束移只改变视野坐标。包络只演示一个平面与圆盘的几何关系，忽略真实夹具和传感器。</p>
+ <div class="q"><b>用束移把偏高的标记移回中央，再次倾转会怎样？</b><br>﹙1﹚标记必定保持居中　﹙2﹚标记仍可能偏离中心　﹙3﹚台面高度会自动改变<br><em>选 2　</em>束移改变了扫描位置，标记与倾转轴之间的高度差依然存在。</div>
+ <footer><a href="#lesson39">原理课 39</a> · <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=5">JEOL · 五轴台与共心几何</a> · <a href="https://engineering.unl.edu/downloads/files/UserManual-Quanta200SEM-sm.pdf#page=185">FEI · 束移和台移</a> · <a href="https://epmalab.uoregon.edu/UCB_EPMA/mosaic.htm">俄勒冈大学 · 电镜拼图误差</a></footer>
+ </section><section class="manual" id="lab-atom">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/atom">在线实验 05 ↗</a></header>
+ <h2>一颗电子与一个原子</h2><p>在原子核附近，带负电的入射电子受到吸引。理想库仑散射角取决于核电荷、初始能量和未经偏转时的最近距离。真实原子的电子云会屏蔽核电场，不能把孤立核的公式直接当作块体散射的概率。</p>
+ <div class="plate"><canvas aria-label="一颗电子与一个原子"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>固定入射能量，逐渐减小瞄准距离</li><li>保持距离更换材料，比较轨迹弯曲</li><li>切到非弹性事件，查看能量转移与出射能量</li></ol>
+ <p class="boundary"><b>读图提示　</b>采用非相对论吸引库仑场的双曲线与 Rutherford 偏角，忽略核反冲和电子云屏蔽。附加损失单列收支，不重算该弹性轨迹。标记按轨迹序号移动。</p>
+ <div class="q"><b>以相同瞄准距离靠近同一裸核，增加能量会怎样？</b><br>﹙1﹚偏转通常减小　﹙2﹚偏转一定加倍　﹙3﹚电子始终沿磁力线前进<br><em>选 1　</em>在非相对论库仑模型里，偏转半角的正切与入射动能成反比。</div>
+ <footer><a href="#lesson29">原理课 29</a> · <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication400-95.pdf#page=12">NIST · 电子弹性散射与屏蔽</a> · <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf">JEOL · 电子与样品</a></footer>
+ </section><section class="manual" id="lab-transport">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/transport">在线实验 06 ↗</a></header>
+ <h2>三维电子输运</h2><p>三维蒙特卡洛模拟随机抽取散射事件，追踪电子在铝膜和硅衬底中的转向与能量损失。膜厚相同时，束能越高通常越容易进入硅。增加轨迹数能减小抽样波动。进入硅的电子仍需有足够能量才能激发硅的特征 X 射线。</p>
+ <div class="plate"><canvas aria-label="三维电子输运"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>在铝膜与硅的交界处找出穿过界面的轨迹</li><li>保持膜厚不变提高束能，再固定束能增厚铝膜，比较进入硅的比例</li><li>只增加轨迹数，比较穿过界面的条数和比例</li></ol>
+ <p class="boundary"><b>读图提示　</b>简化三维蒙特卡洛，步长按能量损失与经验射程差估计，散射角采用屏蔽散射的近似分布，单步跨界按起点材料处理。仅用于比较趋势。坐标随射程缩放，颗粒按球内判定铝相，球下狭缝近似为硅。碳中孔顶深 35 nm，孔内直线飞行，不计能量损失。</p>
+ <div class="q"><b>保持束能和膜厚不变，把模拟轨迹数增至四倍，最合理的预期是什么？</b><br>﹙1﹚每条轨迹的射程增至四倍　﹙2﹚进入硅的比例增至四倍　﹙3﹚穿透比例的估计通常更稳定<br><em>选 3　</em>每条轨迹仍按相同的散射规律生成。独立抽样时，比例估计的标准误差随样本数的平方根成反比，轨迹数增至四倍，标准误差约减半。</div>
+ <footer><a href="#lesson29">原理课 29</a> · <a href="https://etd.lib.metu.edu.tr/upload/12612822/index.pdf#page=71">中东技术大学 图 4.5 硅上 100 nm 铝膜的电子轨迹</a> · <a href="https://nvlpubs.nist.gov/nistpubs/jres/092/jresv92n3p205_A1b.pdf#page=6">NIST 电子射程经验式</a> · <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=916968#page=5">NIST 图 4 硅上铝颗粒的束能对照</a> · <a href="https://nvlpubs.nist.gov/nistpubs/jres/107/6/j76new1.pdf#page=6">NIST 特征线激发阈值</a> · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm">NIST 二项分布与抽样波动</a></footer>
+ </section><section class="manual" id="lab-lattice">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/lattice">在线实验 07 ↗</a></header>
+ <h2>灯丝里的能量交换</h2><p>导电电子通过电场获得能量，再与晶格交换。热平衡时，电子能态的占据概率由温度和能量决定。焦耳热随电流的平方变化，升温速度还受热容与散热影响。动画的小球只表示能量传递方向。</p>
+ <div class="plate"><canvas aria-label="灯丝里的能量交换"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>接通加热电流，观察输入功率和温度时间曲线</li><li>电流加倍，对照升温初段斜率</li><li>断开电流，在冷却曲线上比较散热快慢</li></ol>
+ <p class="boundary"><b>读图提示　</b>集中热容模型 C dT/dt = I²R − k(T−300 K)。电阻、热容、散热系数固定，忽略辐射的非线性和材料变化。微观动画只表示能量传递关系。</p>
+ <div class="q"><b>电阻固定，加热电流从 1 A 到 2 A，输入功率怎样变化？</b><br>﹙1﹚变成四倍　﹙2﹚变成两倍　﹙3﹚不变<br><em>选 1　</em>焦耳热功率按 I²R 计算，温升还受散热和热容制约。</div>
+ <footer><a href="#lesson6">原理课 06</a> · <a href="https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power">OpenStax · 电功率</a> · <a href="https://www.jeol.com/words/semterms/20121024.071558.php">JEOL · 热发射</a></footer>
+ </section><section class="manual" id="lab-quanta">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/quanta">在线实验 08 ↗</a></header>
+ <h2>金属里的电子</h2><p>加热金属晶格，达到热平衡后，占据高能态的电子增多，更多电子有机会越过表面势垒。外电场能降低势垒峰值，也能使势垒变窄。能量低于峰值的电子仍有一定概率通过量子隧穿逸出，概率还取决于势垒的宽度。</p>
+ <div class="plate"><canvas aria-label="金属里的电子"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>固定电场，升高晶格温度，观察电子能量分布的高能尾部</li><li>固定温度，增强电场，比较势垒的峰高和宽度</li><li>想象电子能量始终低于峰值，预测势垒变窄会怎样影响隧穿概率</li></ol>
+ <p class="boundary"><b>读图提示　</b>晶格振动和电子云为示意。局部场用反比尺度，平面镜像势取 −0.36/x eV，x 单位 nm，近表面仅示趋势。波函数用半经典衰减包络，不能读作实际电子发射率。</p>
+ <div class="q"><b>电子能量始终低于势垒峰值，势垒变窄后，为什么逸出概率仍可上升？</b><br>﹙1﹚所有电子都获得了相同的热能　﹙2﹚金属内部的电子数增加了　﹙3﹚波函数在势垒内衰减的距离缩短了<br><em>选 3　</em>在势垒内部，电子波函数随距离衰减。其余条件相近时，较薄的势垒让更多电子透过。</div>
+ <footer><a href="#lesson6">原理课 06</a> · <a href="https://user.eng.umd.edu/~neil/enee307/Goldsman_Darmody_QM_Dev_Text.pdf#page=118">马里兰大学的费米分布与温度</a> · <a href="https://www.jeol.com/words/emterms/20121023.045259.php">JEOL 肖特基效应</a> · <a href="https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers">OpenStax 势垒宽度与隧穿</a></footer>
+ </section><section class="manual" id="lab-guns">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/guns">在线实验 09 ↗</a></header>
+ <h2>四种电子枪</h2><p>钨丝和六硼化镧（LaB₆）靠热发射供给电子。冷场发射依靠隧穿，通常能量分布较窄。肖特基发射利用电场降低热发射势垒，常能提供较大而稳定的探针电流。电流描述单位时间通过的电荷量，单凭它无法推断电子的能量分散程度。</p>
+ <div class="plate"><canvas aria-label="四种电子枪"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>对照钨丝和六硼化镧，分别记录电流与能散</li><li>换到冷场发射和肖特基发射，找出哪一种能量分布更窄</li><li>按电流和能散分别给四组示例排序，比较两次排序</li></ol>
+ <p class="boundary"><b>读图提示　</b>参考量级用于比较概念。电流用饱和响应示意，空间电荷展宽和 Boersch 效应用独立趋势项表示，忽略实际电极场和电子间逐对作用。</p>
+ <div class="q"><b>想判断哪组电子的能量更集中，最直接的依据是什么？</b><br>﹙1﹚单位时间通过的电荷量　﹙2﹚按同一标准量出的能量分布宽度　﹙3﹚所有电子的平均能量<br><em>选 2　</em>能散越小，电子能量越集中。平均能量相同的两束电子也可能有不同的能散。</div>
+ <footer><a href="#lesson13">原理课 13</a> · <a href="https://www.jeol.com/words/semterms/20121024.071558.php">JEOL 热发射阴极</a> · <a href="https://www.jeol.com/words/emterms/20121023.105957.php">JEOL 冷场发射</a> · <a href="https://www.jeol.com/words/semterms/20121024.042659.php">JEOL 肖特基源与探针电流</a> · <a href="https://www.jeol.com/words/semterms/20121024.013100.php">JEOL 电子源的能散</a></footer>
+ </section><section class="manual" id="lab-phase">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/phase">在线实验 10 ↗</a></header>
+ <h2>相空间与亮度</h2><p>在归一化相空间图里，每个点同时记录一条轨迹的横向位置和倾角。束能固定、两轴互不耦合时，理想线性透镜能改变点云的形状，却保持同一批电子占据的面积。光阑截去一部分电子后，面积可以缩小，透过的电流也会减少。</p>
+ <div class="plate"><canvas aria-label="相空间与亮度"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>分别增大源尺寸和发散角，辨认点云的两个方向</li><li>固定电子源，放宽光阑，改变透镜强度，跟踪同一批点</li><li>缩小光阑直到点云被截去一部分，比较透过电流</li></ol>
+ <p class="boundary"><b>读图提示　</b>单方向相空间。固定能量下用协方差矩阵行列式的平方根估计几何均方根发射度。截束时只统计保留的射线。</p>
+ <div class="q"><b>光阑截去外围的点后，剩余点云面积缩小，能推出什么？</b><br>﹙1﹚电子源的亮度提高了　﹙2﹚每个电子的动能降低了　﹙3﹚参与面积比较的电子变少了<br><em>选 3　</em>面积守恒要跟踪同一批电子。光阑筛掉了部分轨迹，剩余点云更小也能与守恒相容。</div>
+ <footer><a href="#lesson16">原理课 16</a> · <a href="https://cds.cern.ch/record/2743947/files/Wilson-Holzer2020_Chapter_BeamDynamics_2.pdf#page=21">CERN 横向相空间与刘维尔定理</a> · <a href="https://www.jeol.com/words/emterms/20121023.015859.php">JEOL 电子源亮度</a></footer>
+ </section><section class="manual" id="lab-stop">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/stop">在线实验 11 ↗</a></header>
+ <h2>光阑、偏心与污染</h2><p>当圆孔正对一束轴对称的电子时，缩小孔径会从四周截去外缘轨迹。孔心偏移或孔边局部遮挡会让一侧损失更多。孔边积累的电荷还会产生电场，使经过的电子偏转。仅凭通过的总电流，很难区分这些原因。</p>
+ <div class="plate"><canvas aria-label="光阑、偏心与污染"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>让圆孔居中，缩小孔径，观察透过区域的轮廓</li><li>恢复孔径，依次尝试偏心和局部遮挡，找出缺损的一侧</li><li>保持遮挡形状不变，改变孔边电荷，追踪孔后轨迹</li></ol>
+ <p class="boundary"><b>读图提示　</b>孔前为均匀圆束，右侧颗粒形成局部几何遮挡。孔后图分开模拟三阶球差和随孔边距离变化的偏转，电场采用相对强度。</p>
+ <div class="q"><b>入射轨迹和孔口轮廓没变，电子通过孔时却发生偏转，哪项最能解释？</b><br>﹙1﹚孔边电荷改变了局部电场　﹙2﹚圆孔均匀缩小了　﹙3﹚孔边新增了单侧遮挡<br><em>选 1　</em>电场可以改变经过电子的运动方向，即使这些电子完全避开了孔边。</div>
+ <footer><a href="#lesson19">原理课 19</a> · <a href="https://www.jeol.com/words/semterms/20121024.041259.php">JEOL 物镜光阑与束流</a> · <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf#page=31">JEOL 光阑偏心的影响</a> · <a href="https://www.jeol.com/words/emterms/20121023.085457.php">JEOL 光阑带电与轴上像散</a></footer>
+ </section><section class="manual" id="lab-electrostatic">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/electrostatic">在线实验 12 ↗</a></header>
+ <h2>三电极静电透镜</h2><p>电子在真空中经过不同电势的带孔电极时，电场可能具有横向分量。即使入口与出口电势相同，中段加速和减速时的速度不同，最终也可能留下会聚效果。与磁透镜比较时，注意中间动能的变化。</p>
+ <div class="plate"><canvas aria-label="三电极静电透镜"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>保持两端等势，提高中间电极电势</li><li>对照同一入射半径下的速度与轴向位置</li><li>将中间电势调回零，观察直线传播</li></ol>
+ <p class="boundary"><b>读图提示　</b>假设轴上电势呈高斯形，非相对论小角近轴方程数值积分。横向比例放大。极端电压下仅看趋势。</p>
+ <div class="q"><b>等势两端之间的电子出射时，与入射时相比，什么一定相同？</b><br>﹙1﹚速度方向　﹙2﹚动能　﹙3﹚横向位置<br><em>选 2　</em>只在静电场中运动，初末电势相等意味着初末动能相同，传播方向仍然可以改变。</div>
+ <footer><a href="#lesson5">原理课 05</a> · <a href="https://www.jeol.com/words/semterms/20121024.051158.php">JEOL · 静电透镜</a> · <a href="https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference">OpenStax · 电势差</a></footer>
+ </section><section class="manual" id="lab-immersion">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/immersion">在线实验 13 ↗</a></header>
+ <h2>浸没磁场与束流减速</h2><p>浸没式物镜让聚焦磁场延伸到样品附近，静磁场改变电子的运动方向，动能保持不变。样品前的减速电场可以降低电子的落地能量。电子因此能以较高能量穿过镜筒，再以较低能量抵达表面。这里假定样品表面平坦且电势均匀。</p>
+ <div class="plate"><canvas aria-label="浸没磁场与束流减速"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>固定镜筒能量，改变浸没磁场，比较轨迹和落地能量</li><li>保持磁场不变，增强减速电场，观察能量在哪里下降</li><li>找出两组镜筒能量不同、落地能量相同的组合</li></ol>
+ <p class="boundary"><b>读图提示　</b>能量按静电势差计算。几何束路、浸没场和静电透镜聚焦为定性示意，反射分支只绘制到转折处。</p>
+ <div class="q"><b>电子在镜筒内具有 3 keV 动能，在减速电场中损失 2 keV，落地时还剩多少？</b><br>﹙1﹚1 keV　﹙2﹚3 keV　﹙3﹚5 keV<br><em>选 1　</em>落地动能等于镜筒内的动能减去电场造成的动能损失，静磁场只改变运动方向。</div>
+ <footer><a href="#lesson57">原理课 57</a> · <a href="https://www.jeol.com/words/semterms/20121024.051258.php">JEOL 半浸没式物镜</a> · <a href="https://www.jeol.com/words/semterms/20121024.031259.php">JEOL 镜筒能量与落地能量</a> · <a href="https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field">OpenStax 磁场中的带电粒子</a></footer>
+ </section><section class="manual" id="lab-airy">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/airy">在线实验 14 ↗</a></header>
+ <h2>电子衍射与艾里斑</h2><p>有限圆孔让不同方向的波叠加。即使几何光学把射线都送到一点，波的相干叠加仍然给出中央亮斑与一圈圈暗环和亮环。把两个强度分布相加，能展示相邻特征的反差为何会减弱。</p>
+ <div class="plate"><canvas aria-label="电子衍射与艾里斑"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>固定半角，提高电子能量，观察第一暗环的位置</li><li>固定电子能量，缩小半角，比较两点之间的暗谷</li><li>切换对数显示，找出平时难见的旁瓣</li></ol>
+ <p class="boundary"><b>读图提示　</b>含相对论修正的电子波长。无像差圆孔模型按 [2 J₁(u)/u]² 计算，两个独立点的强度相加。忽略相干干涉与有限源尺寸，极弱远端旁瓣截断。</p>
+ <div class="q"><b>半角减半，波长不变，第一暗环半径如何变？</b><br>﹙1﹚减半　﹙2﹚加倍　﹙3﹚不变<br><em>选 2　</em>理想圆孔衍射第一暗环半径近似为 0.61 倍波长除以会聚半角。</div>
+ <footer><a href="#lesson21">原理课 21</a> · <a href="https://www.jeol.com/words/semterms/20121024.063858.php">JEOL · 电子衍射与探针</a> · <a href="https://oaktrust.library.tamu.edu/server/api/core/bitstreams/16528152-eb15-4541-b516-d6ecade04713/content#page=22">Texas A&amp;M · 圆孔衍射和贝塞尔零点</a></footer>
+ </section><section class="manual" id="lab-correct">
+ <header><a href="#manual">实验手册　/　跟随电子</a><a href="https://ayusne.github.io/sem-atlas/#lab/correct">在线实验 15 ↗</a></header>
+ <h2>复合像差与理想极限</h2><p>电子源的像、衍射、球差和色差都会影响探针宽度。常见的近似算法是把各项宽度的平方相加，再开平方。缩小光阑能削弱大角度轨迹带来的球差，却会加重衍射展宽。即使用多极场补偿了球差，其他因素仍会限制束斑大小。</p>
+ <div class="plate"><canvas aria-label="复合像差与理想极限"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>逐渐放大光阑，找出衍射和球差各自占主导的区间</li><li>固定光阑，改变多极校正强度，比较各项展宽和合成宽度</li><li>再扫一遍光阑范围，看看最细束斑对应的孔径是否改变</li></ol>
+ <p class="boundary"><b>读图提示　</b>球差系数 5 mm，色差系数 2 mm，源像 1.4 nm。焦偏按附加等效展宽表示。曲线合成采用平方和开方，点云为方向与趋势示意。补偿按有效球差系数缩放，允许过补偿。</p>
+ <div class="q"><b>球差已很小，继续缩小光阑反而使束斑变宽，先检查哪一项？</b><br>﹙1﹚探针电流是否增加　﹙2﹚小会聚角下的衍射展宽　﹙3﹚电子源的能散是否突然增大<br><em>选 2　</em>光阑限制会聚角时，衍射斑会展宽。球差得到补偿后，衍射更容易成为主要限制。</div>
+ <footer><a href="#lesson21">原理课 21</a> · <a href="https://www.jeol.com/words/semterms/20121024.063858.php">JEOL 探针宽度的四项贡献</a> · <a href="https://www.jeol.com/words/semterms/20121024.020259.php">JEOL 衍射与会聚半角</a> · <a href="https://www.jeol.com/words/emterms/20200611.132453.php">JEOL 多极像差校正</a></footer>
+ </section><section class="manual" id="lab-journey">
+ <header><a href="#manual">实验手册　/　理解成像</a><a href="https://ayusne.github.io/sem-atlas/#lab/journey">在线实验 16 ↗</a></header>
+ <h2>一幅图像的诞生</h2><p>电子束逐行扫过样品。每个像素的灰度来自该位置停留期间累积的探测信号，一个像素通常对应许多入射电子。探针越粗，邻近区域的细节越容易混在一起。探测器响应太慢时，前一点的信号还会拖到后面的像素里。</p>
+ <div class="plate"><canvas aria-label="一幅图像的诞生"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>跟着一个入射电子走到样品，再看一个像素怎样累积信号</li><li>从一行推进到整帧，增大探针直径，比较细节边缘</li><li>恢复原来的探针，延长探测器响应时间，沿扫描方向找拖尾</li></ol>
+ <p class="boundary"><b>读图提示　</b>镜筒轨迹为放大示意。图像从虚拟电镜同一合成样品取 96 × 64 点，每行首点复位。为便于分辨，将近似球差、色差和衍射的合成宽度按每 10 nm 对应 1 显示像素放大，加到探针半宽。局部信号经方窗平均、近似计数噪声及一阶响应，再写入指令坐标。单电子和单像素分别拉长时间。空间权重按末级方窗反推，底图已包含探针和样品影响。时间权重包含探测器历史和噪声；两者都不代表实测单电子定位。</p>
+ <div class="q"><b>探针直径固定，亮区后面的暗像素也变亮了，哪种机制最符合这个方向性？</b><br>﹙1﹚像素间距缩小　﹙2﹚前一位置的信号还没衰减完　﹙3﹚探针在各方向均匀变粗<br><em>选 2　</em>扫描位置已经越过边界，探测器仍在输出一部分亮区的信号。越晚采到的像素，受到的影响通常越小。</div>
+ <footer><a href="#lesson4">原理课 04</a> · <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=5">JEOL 扫描成像与探针</a> · <a href="https://www.nature.com/articles/s41467-023-40875-w">扫描探测器的时间响应与拖尾实验</a></footer>
+ </section><section class="manual" id="lab-origin">
+ <header><a href="#manual">实验手册　/　理解成像</a><a href="https://ayusne.github.io/sem-atlas/#lab/origin">在线实验 17 ↗</a></header>
+ <h2>像素的来源</h2><p>入射电子直接激发的二次电子叫 SE1。背散射电子（BSE）从别处返回表面时，也能激发二次电子 SE2。两类二次电子都主要从浅层逸出。X 射线能从更深处传出，途中也可能被吸收。逸出的信号还要进入探测器的接收范围。</p>
+ <div class="plate"><canvas aria-label="像素的来源"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>移动入射点，对照 SE1 的产生位置和 BSE 的出射位置</li><li>沿返回表面的 BSE 寻找 SE2，再与 X 射线的来源比较</li><li>固定入射点，逐项比较产生、逸出和被收集的信号</li></ol>
+ <p class="boundary"><b>读图提示　</b>SE1、SE2 按传播方向和出射事件分组，BSE 标在出射点，X 射线在阈值以上按能量沉积取权。深度衰减与方位接受率为教学权重，只比较同一通道。统计 240 条，绘制前 190 条。</p>
+ <div class="q"><b>一个二次电子从离入射点较远的浅层逸出，哪条路径能解释这个现象？</b><br>﹙1﹚背散射电子在返回表面时激发了它　﹙2﹚它从样品深处直接飞出且没有损失能量　﹙3﹚探测器把入射点移到了远处<br><em>选 1　</em>背散射电子可以先在样品内横向传播，再在另一处表面附近激发 SE2。二次电子自身只需走过很短的逸出路径。</div>
+ <footer><a href="#lesson30">原理课 30</a> · <a href="https://www.jeol.com/words/semterms/20121024.070758.php">JEOL 二次电子的来源</a> · <a href="https://nvlpubs.nist.gov/nistpubs/jres/092/jresv92n3p205_A1b.pdf#page=7">NIST 图 4 逸出位置与收集几何</a> · <a href="https://www.nist.gov/publications/simulating-electron-excited-energy-dispersive-x-ray-spectra-nist-dtsa-ii-open-source">NIST X 射线的产生与自吸收</a></footer>
+ </section><section class="manual" id="lab-et">
+ <header><a href="#manual">实验手册　/　理解成像</a><a href="https://ayusne.github.io/sem-atlas/#lab/et">在线实验 18 ↗</a></header>
+ <h2>ET 探测器</h2><p>在 ET 探测器里，收集极的电场引导二次电子飞向闪烁体，电子撞击后发光。光导把光送到光电倍增管的光阴极，打出光电子。光电子撞击各级倍增极，释放更多电子。提高后级增益可以放大电脉冲，无法补回入口漏收的信号。</p>
+ <div class="plate"><canvas aria-label="ET 探测器"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>改变收集作用，数一数到达闪烁体的电子</li><li>从闪烁体沿光导走到光阴极，找出载体改变的两处位置</li><li>保持入口条件相同，比较各级倍增极前后的电子数</li></ol>
+ <p class="boundary"><b>读图提示　</b>收集轨迹为简化几何，统计口径为通过示意接收窗。倍增按独立平均增益的乘积计算，未计量子效率、饱和和时间展宽。</p>
+ <div class="q"><b>光电倍增管的输出增大了，进入闪烁体的电子数却没变。哪种变化能解释？</b><br>﹙1﹚样品发射了更多二次电子　﹙2﹚收集极捕获了更多电子　﹙3﹚倍增极的增益提高了<br><em>选 3　</em>光电倍增管放大的是光阴极产生的电子信号。倍增发生在收集与光传输之后，入口电子数可以保持不变。</div>
+ <footer><a href="#lesson33">原理课 33</a> · <a href="https://www.jeol.com/words/semterms/20121024.070858.php">JEOL ET 探测器的信号路径</a> · <a href="https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/etd/PMT_handbook_v4E.pdf#page=27">滨松光子 光电倍增管工作原理</a></footer>
+ </section><section class="manual" id="lab-inlens">
+ <header><a href="#manual">实验手册　/　理解成像</a><a href="https://ayusne.github.io/sem-atlas/#lab/inlens">在线实验 19 ↗</a></header>
+ <h2>镜筒内收集</h2><p>在浸没式物镜附近，磁场使电子绕磁力线螺旋运动，抽取电场把电子引向镜筒。即使从同一点出发，初始能量和出射角不同，电子也可能落在不同位置。这里的接收范围取决于示意电磁场和孔口几何，实际机型各有差异。</p>
+ <div class="plate"><canvas aria-label="镜筒内收集"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>固定初始能量，只改变出射角，寻找刚好能通过孔口的轨迹</li><li>固定出射角，比较不同能量电子的落点</li><li>分别改变磁场约束和电场抽取作用，观察哪些轨迹进入接收区</li></ol>
+ <p class="boundary"><b>读图提示　</b>在 4 mm 均匀平行电磁场中求解析螺旋轨迹。仅判断末端是否进入圆孔，忽略镜筒内部遮挡与真实探测器响应。</p>
+ <div class="q"><b>来自同一点、初始能量相同的两个电子，为什么可能只有一个被接收？</b><br>﹙1﹚同一位置只能发出一个二次电子　﹙2﹚出射角改变了横向运动和通过孔口的位置　﹙3﹚磁场给其中一个电子补充了动能<br><em>选 2　</em>能量相同时，速度在沿轴和垂轴方向的分量仍可能不同。磁场改变运动方向，电场可以改变动能，孔口只放行部分轨迹。</div>
+ <footer><a href="#lesson33">原理课 33</a> · <a href="https://www.mdpi.com/1996-1944/12/14/2307">镜筒内探测器的能量与角度选择实验</a> · <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2818.2009.03189.x">浸没式物镜与二次电子收集</a></footer>
+ </section><section class="manual" id="lab-quadrant">
+ <header><a href="#manual">实验手册　/　理解成像</a><a href="https://ayusne.github.io/sem-atlas/#lab/quadrant">在线实验 20 ↗</a></header>
+ <h2>四象限背散射探测</h2><p>环形背散射电子探测器分成四个象限，每块接收不同方向的电子。对称布局下，四路求和可以减弱方向性明暗，便于比较成分。相对两侧相减可以突出沿该方向的坡度。差值还受遮挡和各路灵敏度影响，单点差值无法给出绝对高度。</p>
+ <div class="plate"><canvas aria-label="四象限背散射探测"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>让表面向一侧倾斜，比较四个象限的信号</li><li>在求和与左右差分之间切换，再把坡向反过来</li><li>改看上下差分，找出哪一方向对原来的倾斜更敏感</li></ol>
+ <p class="boundary"><b>读图提示　</b>左侧单点几何按正弦倾角分配四路相对信号，右图把分区规律用于一条起伏的脊。高角与低角为示例权重，未指定某台设备的收集角范围。</p>
+ <div class="q"><b>理想对称条件下，同一块材料的坡向从左改为右，倾角大小不变，左右差值怎样变化？</b><br>﹙1﹚符号翻转，绝对值近似不变　﹙2﹚符号不变，绝对值加倍　﹙3﹚差值总会变成零<br><em>选 1　</em>左右两侧接收到的信号近似互换。原来用左减右得到的正差值会变成负差值，四路总和却可以近似不变。</div>
+ <footer><a href="#lesson34">原理课 34</a> · <a href="https://www.jeol.com/words/semterms/20121023.083357.php">JEOL 分段背散射电子探测器</a> · <a href="https://www.jeol.com/words/semterms/20121024.014159.php">JEOL 背散射电子形貌像</a></footer>
+ </section><section class="manual" id="lab-solid">
+ <header><a href="#manual">实验手册　/　理解成像</a><a href="https://ayusne.github.io/sem-atlas/#lab/solid">在线实验 21 ↗</a></header>
+ <h2>半导体与硅漂移探测器</h2><p>背散射电子和 X 射线光子都能在硅中产生电子与空穴，平均每形成一对需要沉积约 3.6 eV。硅漂移探测器（SDD）把电子引向小阳极，按单次脉冲高度估计光子能量。能量部分逃逸或电荷收集不全时，脉冲会偏低。</p>
+ <div class="plate"><canvas aria-label="半导体与硅漂移探测器"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>对照背散射电子和 X 射线光子在硅中沉积能量的位置</li><li>跟踪 SDD 中的电子向小阳极漂移，观察脉冲形成</li><li>比较不同沉积能量下的电子与空穴对数和脉冲高度</li></ol>
+ <p class="boundary"><b>读图提示　</b>按硅中平均 3.6 eV 产生一对载流子计算。每个标记代表约 25 个载流子。运动方向和电路成形波形为教学示意。</p>
+ <div class="q"><b>一颗 5.9 keV 的光子把能量全部留在硅里，平均能产生多少对电子与空穴？</b><br>﹙1﹚约 16 对　﹙2﹚约 1,640 对　﹙3﹚约 21,240 对<br><em>选 2　</em>5.9 keV 等于 5,900 eV。把沉积能量除以每对所需的平均能量 3.6 eV，得到约 1,640 对。单次事件的实际数目会波动。</div>
+ <footer><a href="#lesson35">原理课 35</a> · <a href="https://www.jeol.com/words/semterms/20121023.083357.php">JEOL 图 2 硅背散射电子探测器</a> · <a href="https://www.jeol.com/words/semterms/20121024.042859.php">JEOL 硅漂移探测器与锰 Kα 光子</a></footer>
+ </section><section class="manual" id="lab-transfer">
+ <header><a href="#manual">实验手册　/　理解成像</a><a href="https://ayusne.github.io/sem-atlas/#lab/transfer">在线实验 22 ↗</a></header>
+ <h2>从点扩散到混叠</h2><p>在线性、平移不变的近似下，理想图与点扩散函数（PSF）卷积后得到模糊图。调制传递函数（MTF）描述不同空间频率的条纹还保留多少相对反差。若采样前仍有超过采样频率一半的成分，它们可能混叠成虚假的粗条纹。</p>
+ <div class="plate"><canvas aria-label="从点扩散到混叠"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>保持采样足够密，逐渐加宽点扩散函数，比较粗细条纹的反差</li><li>恢复较窄的点扩散函数，逐渐加大采样间距</li><li>微调采样间距，看新出现的粗纹是否随之改变</li></ol>
+ <p class="boundary"><b>读图提示　</b>以固定的 180 个探针样本近似卷积，MTF 取其横向傅里叶变换的模。二维图最多预览 127 × 61 个位置，单行最多 512 个，曲线显示中心行，数字放大只截取中央视野。</p>
+ <div class="q"><b>周期为 10 纳米的正弦条纹，每 6 纳米采一个点，首要风险是什么？</b><br>﹙1﹚条纹亮度一定饱和　﹙2﹚采样不足，可能出现假周期　﹙3﹚点扩散函数必然加宽<br><em>选 2　</em>每周期只采到约 1.67 个点，低于每周期两点的采样界限。放大显示也无法唯一还原原始周期。</div>
+ <footer><a href="#lesson2">原理课 02</a> · <a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2324.pdf">NIST · 电子显微图像的点扩散模型</a> · <a href="https://www.microscopyu.com/microscopy-basics/modulation-transfer-function">尼康 · 调制传递函数</a> · <a href="https://isl.stanford.edu/~abbas/ee392b/lect09.pdf#page=3">斯坦福大学 · 空间采样与混叠</a></footer>
+ </section><section class="manual" id="lab-electronics2">
+ <header><a href="#manual">实验手册　/　理解成像</a><a href="https://ayusne.github.io/sem-atlas/#lab/electronics2">在线实验 23 ↗</a></header>
+ <h2>从电压到数字灰度</h2><p>像素驻留时间很短时，探测器的输出可能还没稳定，电子束就扫到了下一点，于是亮边会沿快扫方向拖尾。若信号超过模数转换器（ADC）的量程，不同强度会被记成同一极值。直方图端点堆积提示削顶风险，也可能来自大片均匀背景。</p>
+ <div class="plate"><canvas aria-label="从电压到数字灰度"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>在模拟亮暗交界处缩短驻留时间，观察尾巴的长度</li><li>保持驻留不变，缩短探测器响应时间，再看同一条边</li><li>提高模拟增益，比较亮区细节和直方图最右端的计数</li></ol>
+ <p class="boundary"><b>读图提示　</b>一阶指数响应后加增益和偏置，再量化、截断。直方图合并成 40 个区间。屏幕使用 8 位预览，右上限分组也包括接近饱和的值。</p>
+ <div class="q"><b>两个原本不同的信号都超过 ADC 上限，怎样保留它们的差别？</b><br>﹙1﹚调暗已保存图的显示亮度　﹙2﹚把已保存图转成更高位深　﹙3﹚降低转换前的增益，重新模拟采集<br><em>选 3　</em>一旦两者被记成相同数值，后续显示变换就无法恢复它们原来的差别。</div>
+ <footer><a href="#lesson35">原理课 35</a> · <a href="https://www.jeol.com/words/semterms/20230816.php">JEOL · 探测器响应与快扫模糊</a> · <a href="https://andor.oxinst.com/assets/uploads/andor-support-resources/FAQ063.pdf">Andor · 模数转换器饱和</a> · <a href="https://www.analog.com/en/resources/technical-articles/histogram-testing-determines-dnl-and-inl-errors.html">ADI · 模数转换直方图</a></footer>
+ </section><section class="manual" id="lab-stigma">
+ <header><a href="#manual">实验手册　/　操作与诊断</a><a href="https://ayusne.github.io/sem-atlas/#lab/stigma">在线实验 24 ↗</a></header>
+ <h2>四极场与消像散</h2><p>两重像散让电子束沿两个互相垂直的方向在不同高度收得最窄。两个焦面之间可能出现近似圆斑，单看这一层容易漏掉像散。消像散器把两组相差四十五度的四极场叠加起来，能改变补偿的方向和强度，让两个焦面靠近。</p>
+ <div class="plate"><canvas aria-label="四极场与消像散"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>保留一些像散，把离焦量从负值移到正值，辨认两侧的长轴方向</li><li>分别改变两个四极分量，看两个焦面怎样移动</li><li>再次扫过相同的离焦范围，比较两边的束斑</li></ol>
+ <p class="boundary"><b>读图提示　</b>正交基的两重像散向量按双角相加，主方向取合成角的一半。场图表示等效横向作用，蓝绿和金色球是两组磁极位置，忽略镜筒旋转。</p>
+ <div class="q"><b>中间一层的束斑近似圆形，哪项观察仍支持存在两重像散？</b><br>﹙1﹚离焦两侧都呈大小相近的圆斑　﹙2﹚离焦两侧的椭圆长轴互相垂直　﹙3﹚各层的束斑中心都在光轴上<br><em>选 2　</em>在一个焦面附近，束斑沿一个方向最窄，移到另一个焦面附近，最窄的方向会转过直角。</div>
+ <footer><a href="#lesson22">原理课 22</a> · <a href="https://www.jeol.com/words/semterms/20201020.111014.php">JEOL 消像散器与离焦序列</a> · <a href="https://www.jeol.com/words/emterms/20121023.104457.php">JEOL 四极场与正交焦距</a></footer>
+ </section><section class="manual" id="lab-wobble">
+ <header><a href="#manual">实验手册　/　操作与诊断</a><a href="https://ayusne.github.io/sem-atlas/#lab/wobble">在线实验 25 ↗</a></header>
+ <h2>光轴对中与摆动</h2><p>电子束偏离物镜光轴时，周期性改变聚焦强度，束斑中心可能随之往返。入射位置和倾角都会影响电子经过物镜的位置。样品缓慢漂移会让整条往返轨迹逐渐挪动。只看一个时刻的横向位移，无法分辨这两种运动。</p>
+ <div class="plate"><canvas aria-label="光轴对中与摆动"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>把漂移设为零，改变束偏移，观察中心怎样随焦点摆动</li><li>保持调制幅度不变，改变束倾角，比较往返距离</li><li>加入漂移，比较连续几个周期中相同相位的中心位置</li></ol>
+ <p class="boundary"><b>读图提示　</b>一维几何对中示意，位移、倾角与传递系数均为相对值。多个偏差可互相抵消，单次摆动实验无法唯一定位误差源。</p>
+ <div class="q"><b>每次焦点回到相同相位，中心都比上一周期更靠右，最符合哪种情况？</b><br>﹙1﹚只有重复的离焦变化　﹙2﹚只有固定不变的束偏移　﹙3﹚周期运动上叠加了向右漂移<br><em>选 3　</em>相同相位的周期位移会重复。逐周期累积的位置差能显出慢漂移。</div>
+ <footer><a href="#lesson24">原理课 24</a> · <a href="https://www.cnfusers.cornell.edu/sites/default/files/Equipment-Resources/CNF_SEM_basicsv2_0.pdf#page=28">康奈尔大学纳米中心的焦点摆动图解</a> · <a href="https://www.jeol.com/words/emterms/20121023.050258.php">JEOL 样品漂移</a></footer>
+ </section><section class="manual" id="lab-history">
+ <header><a href="#manual">实验手册　/　操作与诊断</a><a href="https://ayusne.github.io/sem-atlas/#lab/history">在线实验 26 ↗</a></header>
+ <h2>照射历史与时间回放</h2><p>均匀照射时，单位面积的入射电荷量等于束流乘照射时间再除以面积。样品存下多少电荷还取决于电子逸出和电荷泄漏。束照也可能使残留烃沉积，或让某些光刻胶收缩。即使荷电反差减弱，已改变的轮廓也可能保留。</p>
+ <div class="plate"><canvas aria-label="照射历史与时间回放"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>选一条模拟胶线，记下初始宽度和周围灰度</li><li>保持面积和束流不变，延长照射时间，分别观察电荷、沉积与线宽</li><li>比较相同累计剂量下有无间隔的两次观察，找出哪些变化会随时间减弱</li></ol>
+ <p class="boundary"><b>读图提示　</b>假定像素面积 400 nm²，显示图像按 1 nm/显示点插值。净荷电采用带符号的注入与指数泄放，色阶与边缘偏转为定性结果。放电阈值、沉积和收缩系数均为示意。</p>
+ <div class="q"><b>面积和束流不变，照射时间加倍，哪一项一定加倍？</b><br>﹙1﹚表面净电荷　﹙2﹚胶线收缩量　﹙3﹚单位面积入射电荷量<br><em>选 3　</em>入射电荷随时间累加，净电荷还受泄漏影响，材料收缩也可能趋于饱和。</div>
+ <footer><a href="#lesson50">原理课 50</a> · <a href="https://www.jeol.com/applications/pdf/sm/sem_atoz_all.pdf#page=21">JEOL · 荷电与放电</a> · <a href="https://www.nist.gov/publications/active-monitoring-and-control-electron-beam-induced-contamination">NIST · 电子束诱导污染</a> · <a href="https://www.jstage.jst.go.jp/article/photopolymer/29/1/29_81/_article/-char/en">ZEP 光刻胶线条的剂量与收缩实验</a></footer>
+ </section><section class="manual" id="lab-preparation">
+ <header><a href="#manual">实验手册　/　操作与诊断</a><a href="https://ayusne.github.io/sem-atlas/#lab/preparation">在线实验 27 ↗</a></header>
+ <h2>制样改变了什么</h2><p>若竖直沟壁两侧各覆一层等厚薄膜，沟口会缩窄两倍膜厚。实际覆盖可能不均，表面金属膜也要有通往样品托的连续导电路径，才能导走多余电荷。抛光时若有硬颗粒被拔出，留下的坑容易被误计为原有孔隙。</p>
+ <div class="plate"><canvas aria-label="制样改变了什么"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>在模型里记下未镀膜的沟宽，增加膜厚并估算新宽度</li><li>保持膜厚不变，比较导电路径断开和连通时的反差</li><li>对照颗粒脱落前后的同一位置，数一数新增的暗坑</li></ol>
+ <p class="boundary"><b>读图提示　</b>两侧均匀等厚附着的几何上限。表面颗粒、划痕和亮度扰动为示意。开口闭合后，模型只报告剩余宽度为零。</p>
+ <div class="q"><b>宽 30 纳米的直槽，两侧壁各均匀覆盖 4 纳米，剩余开口多宽？</b><br>﹙1﹚22 纳米　﹙2﹚26 纳米　﹙3﹚38 纳米<br><em>选 1　</em>两侧都向槽内占去 4 纳米，剩余宽度为 30 减 8。真实沟槽还需考虑膜厚分布。</div>
+ <footer><a href="#lesson42">原理课 42</a> · <a href="https://www.jeol.com/words/semterms/20240625.php">JEOL · 导电镀层与细节</a> · <a href="https://ywcmatsci.yale.edu/facilities/sem/sample-preparation">耶鲁大学 · 样品导电连接</a> · <a href="https://www.struers.com/en/Knowledge/Grinding-and-polishing">Struers · 抛光中的颗粒脱落</a></footer>
+ </section><section class="manual" id="lab-frames">
+ <header><a href="#manual">实验手册　/　操作与诊断</a><a href="https://ayusne.github.io/sem-atlas/#lab/frames">在线实验 28 ↗</a></header>
+ <h2>帧平均、配准与频谱</h2><p>逐行扫描把不同时间的位移写进同一幅图。慢扫时，持续漂移会拉斜轮廓。多幅快扫图先对齐再平均，能减小帧间平移造成的重影，并降低独立随机噪声。若振动在一帧内已让直边变弯，整帧平移无法把每一行同时对齐。</p>
+ <div class="plate"><canvas aria-label="帧平均、配准与频谱"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>保持总驻留时间接近，比较一帧慢扫与多帧快扫的直边</li><li>在同一组快帧上切换直接平均和配准后平均</li><li>保持扫描时序，只改振动频率，观察边缘波纹的间距</li></ol>
+ <p class="boundary"><b>读图提示　</b>假设同一行同时读出。配准仅抵消已知的各帧中点漂移，频谱对行位移作离散傅里叶变换。总时长相同时令快帧起伏按帧数平方根增加，未计回扫。</p>
+ <div class="q"><b>多帧配准后重影消失，单帧里已有的弯曲仍在，主要限制是什么？</b><br>﹙1﹚整帧平移无法校正帧内各行的不同位移　﹙2﹚平均必然放大随机噪声　﹙3﹚采集帧数过多会使探针散焦<br><em>选 1　</em>配准能补偿每帧整体的偏移，帧内变化还需要随时间或位置变化的校正。</div>
+ <footer><a href="#lesson48">原理课 48</a> · <a href="https://www.nist.gov/publications/real-time-image-composition-correction-drift-distortion">NIST · 快帧配准与漂移校正</a> · <a href="https://www.nist.gov/publications/does-your-sem-really-tell-truth-how-would-you-know-part-3-vibration-and-drift">NIST · 振动与漂移</a></footer>
+ </section><section class="manual" id="lab-metrics">
+ <header><a href="#manual">实验手册　/　操作与诊断</a><a href="https://ayusne.github.io/sem-atlas/#lab/metrics">在线实验 29 ↗</a></header>
+ <h2>清晰度算法擂台</h2><p>一类自动对焦算法在一系列焦点上比较相邻像素的灰度变化。清晰边缘会抬高梯度分数，随机噪声和数字锐化也会抬高它。只有在同一区域、相近噪声和相同处理条件下，分数峰值才适合用来比较候选焦点。</p>
+ <div class="plate"><canvas aria-label="清晰度算法擂台"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>选定一对相邻细线，改变焦点，记下两线分开时的分数</li><li>固定焦点，只增加噪声，观察分数与两线间隙</li><li>关闭噪声再逐步锐化，对照原图，检查两线之间的暗谷是否原本就存在</li></ol>
+ <p class="boundary"><b>读图提示　</b>对同一 64² 场景做 41 档扫焦。梯度用前向差分，Tenengrad 用 Sobel 平方和，Brenner 用两点差，高频用二阶差分能量，熵用 64 箱，边缘取平均梯度模，方向性取两轴能量差比。左上角 10² 区域估计信噪比，标准差下限 0.0001。</p>
+ <div class="q"><b>焦点固定，锐化后分数提高，能直接说明什么？</b><br>﹙1﹚探针直径减小了　﹙2﹚图像中参与评分的灰度变化增强了　﹙3﹚样品出现了新细节<br><em>选 2　</em>锐化能增强已有边缘和噪声。判断分辨能力还要检查原始图中相邻结构能否稳定分开。</div>
+ <footer><a href="#lesson60">原理课 60</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0168900203030304">SEM 的反差梯度与焦点实验</a> · <a href="https://www.mdpi.com/1424-8220/25/10/3144">对焦评价算子的加噪对照研究</a> · <a href="https://imagej.net/ij/docs/menus/process.html">ImageJ · 锐化对边缘和噪声的影响</a></footer>
+ </section><section class="manual" id="lab-texture">
+ <header><a href="#manual">实验手册　/　分析材料</a><a href="https://ayusne.github.io/sem-atlas/#lab/texture">在线实验 30 ↗</a></header>
+ <h2>坡面、沟槽与材料</h2><p>迎向探测器的坡面与背向它的坡面，能送达探测器的背散射电子数不同。凸起还会遮挡低角度出射的电子，留下收集阴影。层状材料各层的成分和晶体取向也会改变亮度，因此单幅灰度图很难直接换算成高度图。</p>
+ <div class="plate"><canvas aria-label="坡面、沟槽与材料"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>在同一材料上改变坡度，观察坡面两侧的明暗差</li><li>保持坡度，交换左右收集方向，看暗带是否换边</li><li>把起伏降到零，记录层与层之间仍然存在的反差</li></ol>
+ <p class="boundary"><b>读图提示　</b>剖面上逐点判断直线视线是否被表面截断。电子还会受收集场影响，不能把几何方向当作真实轨迹。信号取坡度与假设层间权重的组合。</p>
+ <div class="q"><b>换到对侧探测器后，暗带从脊线左边移到右边，优先考虑什么？</b><br>﹙1﹚脊线两侧的收集几何不同　﹙2﹚两侧晶体取向有差异　﹙3﹚暗带处缺少某种元素<br><em>选 1　</em>几何遮挡随收集方向改变，材料界面仍在原处。判定元素分布还要结合特征谱线。</div>
+ <footer><a href="#lesson44">原理课 44</a> · <a href="https://www.jeol.com/words/semterms/20121023.083357.php">JEOL · 低角度收集与阴影</a> · <a href="https://www.jeol.com/words/semterms/20190129.113542.php">JEOL · 背散射图中的成分和取向</a></footer>
+ </section><section class="manual" id="lab-section">
+ <header><a href="#manual">实验手册　/　分析材料</a><a href="https://ayusne.github.io/sem-atlas/#lab/section">在线实验 31 ↗</a></header>
+ <h2>二维切面与三维孔道</h2><p>随机平面更容易切中大球，而同一个球只有过球心的截面才显示完整直径。这两种偏差会同时影响截面粒径统计。孔道还可能绕出截面再折回，判断连通性需要追踪相邻切片，切片间距过大时可能漏掉细小的连接通道。</p>
+ <div class="plate"><canvas aria-label="二维切面与三维孔道"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>移动虚拟切面穿过同一个球，找出截圆最大的那一层</li><li>选取同一平面上分开的两个孔，逐层追踪它们是否汇合</li><li>隔几层再看一次，比较对连通性的判断</li></ol>
+ <p class="boundary"><b>读图提示　</b>21 层等距截面。窄桥只占中间一层，赋予 62% 相对强度。每隔指定层数取一次，从第一层开始。</p>
+ <div class="q"><b>同一切片上两个孔彼此分开，下一层出现连接两孔的细颈，能推断什么？</b><br>﹙1﹚两孔在整个材料中都独立　﹙2﹚两孔在所见体积内可能相通　﹙3﹚孔道贯穿了整个样品<br><em>选 2　</em>细颈提供了局部连接的证据，仍要核对层间配准和分割结果，也不能由此断定孔道贯穿整个样品。</div>
+ <footer><a href="#lesson58">原理课 58</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4890128/">Wicksell 截球问题与抽样偏差</a> · <a href="https://pubs.acs.org/doi/10.1021/acsomega.3c08640">页岩孔隙与孔喉的三维电镜研究</a></footer>
+ </section><section class="manual" id="lab-spectra">
+ <header><a href="#manual">实验手册　/　分析材料</a><a href="https://ayusne.github.io/sem-atlas/#lab/spectra">在线实验 32 ↗</a></header>
+ <h2>特征线与伪峰</h2><p>电子减速产生连续的轫致辐射，原子内层空位被填补时可发出特征 X 射线。过压比是束能与相应壳层电离阈值之比。能量分辨率有限会让相邻谱峰重叠。两个光子的脉冲若来得太近，还可能被记成一个能量相加的事件。</p>
+ <div class="plate"><canvas aria-label="特征线与伪峰"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>改变束能，让过压比跨过 1，对照特征峰和连续背景</li><li>保持束能不变，增大峰的半高全宽，观察近邻峰</li><li>改变脉冲堆积程度，在强峰能量的两倍处寻找和峰</li></ol>
+ <p class="boundary"><b>读图提示　</b>XrayDB 10.0 提供线能量与吸收边。峰形为高斯，谱高为相对值，蓝点为硅逃逸峰，红点为同能和峰，仅画所选能窗。另用 4 µs 非延长型死时间估计总输出率。谱图不能直接给出元素浓度。</p>
+ <div class="q"><b>一条强峰位于 1.5 keV，脉冲堆积增多时 3.0 keV 处的弱峰明显增强。首先应核查什么？</b><br>﹙1﹚两个 1.5 keV 光子的脉冲是否合并　﹙2﹚原来的特征线能量是否翻倍　﹙3﹚连续背景是否失去了所有低能光子<br><em>选 1　</em>若电子学系统把两个相近的脉冲记为一次，记录的能量可能接近二者之和。峰位恰好相加是线索，还应对照堆积程度改变前后的谱图。</div>
+ <footer><a href="#lesson53">原理课 53</a> · <a href="https://www.jeol.com/words/semterms/20121024.070058.php">JEOL 特征 X 射线</a> · <a href="https://nvlpubs.nist.gov/nistpubs/jres/107/6/j76new1.pdf#page=6">NIST 过压比、连续背景与谱峰展宽</a> · <a href="https://www.jeol.com/words/emterms/20121023.035959.php">JEOL 脉冲堆积与和峰</a></footer>
+ </section><section class="manual" id="lab-datacube">
+ <header><a href="#manual">实验手册　/　分析材料</a><a href="https://ayusne.github.io/sem-atlas/#lab/datacube">在线实验 33 ↗</a></header>
+ <h2>像素背后的整张谱</h2><p>能量色散 X 射线谱（EDS）面扫为每个像素保存一条能谱。沿能量轴选定感兴趣区间（ROI），逐点累加其中的计数，就得到一幅计数图。能窗里可能混入背景和邻峰，样品还会吸收一部分 X 射线。亮度不能直接换算成元素含量。</p>
+ <div class="plate"><canvas aria-label="像素背后的整张谱"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>在图上挑选一亮一暗两个像素，比较各自的完整能谱</li><li>移动或改变能窗宽度，看哪些像素随邻峰进入而变亮</li><li>保持能窗相同，改变吸收程度，再比较两处计数</li></ol>
+ <p class="boundary"><b>读图提示　</b>64 × 48 × 131 个合成期望计数。采用 XrayDB 线能量，两个区域的自吸收权重分别设置。亮度按窗内每道平均计数显示，数值报告总和，窗口在谱段边缘截断。</p>
+ <div class="q"><b>某处的元素含量保持不变，为什么该处的特征峰计数仍会降低？</b><br>﹙1﹚像素坐标改变了特征线能量　﹙2﹚更多光子在离开样品前被吸收　﹙3﹚能窗里混入了更多连续背景<br><em>选 2　</em>从产生位置到表面，光子走过的路径越长，沿途被吸收的机会通常越多。要从计数进一步推断含量，还要处理背景、重叠峰和吸收等影响。</div>
+ <footer><a href="#lesson53">原理课 53</a> · <a href="https://www.jeol.com/words/semterms/20121024.031359.php">JEOL 像素能谱、能窗计数与定量图</a> · <a href="https://www.nist.gov/publications/simulating-electron-excited-energy-dispersive-x-ray-spectra-nist-dtsa-ii-open-source">NIST X 射线自吸收与谱模拟</a></footer>
+ </section><section class="manual" id="lab-kikuchi">
+ <header><a href="#manual">实验手册　/　分析材料</a><a href="https://ayusne.github.io/sem-atlas/#lab/kikuchi">在线实验 34 ↗</a></header>
+ <h2>晶体与菊池带</h2><p>电子背散射衍射（EBSD）花样中的菊池带对应晶面。晶体转动时，带在屏幕上的位置随之变化。把多条带与候选晶体的预测花样匹配，可以推断取向。这里仅画出简化带形。不同物相若晶体结构相近，还需借助成分信息辨别。</p>
+ <div class="plate"><canvas aria-label="晶体与菊池带"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>转动晶体，跟踪一条菊池带和两条带的交点</li><li>比较候选取向，先对齐一条带，再检查其余带</li><li>若多个候选物相都吻合，对照同一区域的 EDS 元素信息</li></ol>
+ <p class="boundary"><b>读图提示　</b>以立方晶面法向在平面投影屏上构造带中心，按相对论电子波长、指定晶面间距与一级布拉格条件估计带宽。每次换晶面族时保持指定间距，用它反推晶格常数。忽略动力学强度、晶体等价取向与真实仪器几何。EDS 为设定的互补证据。</p>
+ <div class="q"><b>两种物相的菊池带几何非常相似，但所含元素不同，哪项证据最有助于区分它们？</b><br>﹙1﹚把同一条带画得更宽　﹙2﹚只比较最亮一条带的方向　﹙3﹚核对同一区域的 EDS 元素谱<br><em>选 3　</em>EDS 可以检验候选物相所需的元素是否出现。若两者成分也相同，单靠元素谱仍不能区分，还需寻找可辨认的衍射差异。</div>
+ <footer><a href="#lesson54">原理课 54</a> · <a href="https://www.ebsd.com/ebsd-explained/interpreting-the-diffraction-pattern">牛津仪器 菊池带与晶体取向</a> · <a href="https://www.ebsd.com/ois-ebsd-system/advanced-phase-discrimination">牛津仪器 相似物相的区分</a> · <a href="https://www.ebsd.com/ebsd-techniques/integration-with-eds">牛津仪器 EDS 与 EBSD 联用</a></footer>
+ </section><section class="manual" id="lab-coupling">
+ <header><a href="#manual">实验手册　/　自由探索</a><a href="https://ayusne.github.io/sem-atlas/#lab/coupling">在线实验 35 ↗</a></header>
+ <h2>整条链路，哪个环节限制细节？</h2><p>相同的样品，在电子源能散不同、光阑允许的角度不同、探测器收集的信号不同的条件下，探针宽度、信噪比和边缘反差都会改变。要解释改善来自哪里，应先固定其他变量，再分别关闭各项限制。</p>
+ <div class="plate"><canvas aria-label="整条链路，哪个环节限制细节？"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>锁定样品，比较四种电子源的能散和探针</li><li>保持时间，改变光阑，看细节和计数能否同时提高</li><li>加入信号扩散，再与关闭各项展宽时的理想图比较</li></ol>
+ <p class="boundary"><b>读图提示　</b>固定线距 14 nm。束流按源系数和会聚角平方估计，源像、衍射、球差、色差、离焦与通道展宽取平方和开根，用高斯核模糊后加计数起伏。参数为教学假设。理想参照只保留图形和采样。</p>
+ <div class="q"><b>有限束斑已充分缩小，边界仍然模糊，应再观察什么？</b><br>﹙1﹚显示窗口的颜色　﹙2﹚界面按钮的形状　﹙3﹚样品中贡献到当前通道的信号范围<br><em>选 3　</em>物镜只能控制入射探针，散射、探测和采样也会限制分辨细节的能力。</div>
+ <footer><a href="#lesson47">原理课 47</a> · <a href="https://www.jeol.com/words/semterms/20121024.063858.php">JEOL · 电子源与束斑</a> · <a href="https://www.nist.gov/publications/simulated-sem-images-resolution-measurement">NIST · 受控图像评估</a></footer>
+ </section><section class="manual" id="lab-channels">
+ <header><a href="#manual">实验手册　/　自由探索</a><a href="https://ayusne.github.io/sem-atlas/#lab/channels">在线实验 36 ↗</a></header>
+ <h2>同一样品的十二个通道</h2><p>阴极发光（CL）记录发出的光，电子束感生电流（EBIC）反映载流子的收集。特征 X 射线提供元素线索，电子背散射衍射（EBSD）可测晶体取向。配准让各图中的同一位置对齐，各信号的产生和收集范围仍有差别。</p>
+ <div class="plate"><canvas aria-label="同一样品的十二个通道"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>以同一条晶界为参照，对齐各通道中的标志点</li><li>对比晶界两侧的取向和元素信号，观察过渡带宽度</li><li>再看发光和电流是否同时减弱，列出还需验证的解释</li></ol>
+ <p class="boundary"><b>读图提示　</b>假想异质材料的同位置合成图。地形、材料分区、取向、发光及载流子响应分别建模。读数为相对显示强度。实际设备、样品和采集条件未必允许十二路同时观测。</p>
+ <div class="q"><b>两侧晶体取向不同，元素图却几乎均匀，哪种解释成立？</b><br>﹙1﹚元素图能排除所有晶界　﹙2﹚两图一定错位了　﹙3﹚同种成分的晶粒也可以取向不同<br><em>选 3　</em>衍射图反映晶格取向，元素图反映成分，两者的空间分辨能力也可能不同。</div>
+ <footer><a href="#lesson59">原理课 59</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4927739/">半导体缺陷的 CL、EBIC 与衍射关联研究</a> · <a href="https://www.ebsd.com/ebsd-techniques/integration-with-eds">牛津仪器 · EBSD 与 X 射线能谱的空间分辨能力</a></footer>
+ </section><section class="manual" id="lab-faults">
+ <header><a href="#manual">实验手册　/　自由探索</a><a href="https://ayusne.github.io/sem-atlas/#lab/faults">在线实验 37 ↗</a></header>
+ <h2>复合异常与排查</h2><p>像散常让欠焦和过焦图中的拉伸方向近乎垂直。周期振动可把直边写成波纹，随机噪声会让平坦区斑驳，荷电还会改变局部反差并偏转电子束。几种现象可以叠加，消掉一种异常后，剩余图样往往更容易解释。</p>
+ <div class="plate"><canvas aria-label="复合异常与排查"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>在叠加异常的模拟图中，对照欠焦和过焦时的拉伸方向</li><li>只关掉振动，区分消失的边缘波纹与留下的随机颗粒</li><li>分别关掉噪声和荷电，记录哪些异常亮斑及形变随之消失</li></ol>
+ <p class="boundary"><b>读图提示　</b>沿用虚拟电镜的探针模糊与样品场，附加周期位移、漂移、局部电场和噪声。只改一个因素时保持相同的随机序列，便于判断贡献。</p>
+ <div class="q"><b>跨过焦点后拉伸方向转了近九十度，直边波纹仍在，怎样验证两种效应？</b><br>﹙1﹚同时改变焦点和振动，看能否消除两者　﹙2﹚只改变振动，检查波纹是否单独变化　﹙3﹚只增加显示对比度，比较两种异常的亮度<br><em>选 2　</em>方向翻转支持像散解释，固定焦点再改变振动能独立检验波纹的来源。</div>
+ <footer><a href="#lesson51">原理课 51</a> · <a href="https://www.jeol.com/words/semterms/20121024.074458.php">JEOL · 像散的焦点序列</a> · <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf#page=24">JEOL · 机械振动实例</a> · <a href="https://www.jeol.com/words/semterms/20121024.054158.php">JEOL · 荷电反差与畸变</a> · <a href="https://www.nist.gov/publications/real-time-image-composition-correction-drift-distortion">NIST · 多帧与噪声</a></footer>
+ </section><section class="manual" id="lab-blind">
+ <header><a href="#manual">实验手册　/　自由探索</a><a href="https://ayusne.github.io/sem-atlas/#lab/blind">在线实验 38 ↗</a></header>
+ <h2>未知视场诊断</h2><p>图像的一处模糊可能叠加了方向性失焦和扫描运动。一次改变一种条件，先预测会消失的现象，再查看残留。能指出目前还有哪些解释无法排除，比只给故障名称更有用。</p>
+ <div class="plate"><canvas aria-label="未知视场诊断"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>先比较同一微区的两帧，记录边缘与亮度变化</li><li>选择一项干预，观察它究竟改变了形状还是信号</li><li>提交两个最有把握的解释，揭晓后逐个恢复验证</li></ol>
+ <p class="boundary"><b>读图提示　</b>每题由预设的两个干扰合成，题号固定，便于回访。同一个现象在真实仪器上可能有更多成因。时间轴分为十三个离散时刻。</p>
+ <div class="q"><b>调焦后颗粒变圆，周期波纹仍在，下一步最有针对性的对照是什么？</b><br>﹙1﹚只提高显示亮度　﹙2﹚改变行周期并比较波纹间距　﹙3﹚只把原图插值放大<br><em>选 2　</em>比较时间特征可以帮助区分扫描中的周期位移与固定的形貌细节，具体来源仍需独立记录。</div>
+ <footer><a href="#lesson51">原理课 51</a> · <a href="https://www.nist.gov/publications/simulated-sem-images-resolution-measurement">NIST · 受控图像模拟</a> · <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=916112">NIST · 振动与漂移</a></footer>
+ </section><section class="manual" id="lab-design">
+ <header><a href="#manual">实验手册　/　自由探索</a><a href="https://ayusne.github.io/sem-atlas/#lab/design">在线实验 39 ↗</a></header>
+ <h2>设计自己的电镜</h2><p>虚拟镜筒用电子源、聚光镜、光阑和物镜形成探针。源像、衍射、球差和色差共同限制束斑。减小会聚半角能减轻球差，却会加大衍射展宽。细线分辨和弱信号计数对束斑与束流的要求不同，理想模型给出的排序只适用于设定条件。</p>
+ <div class="plate"><canvas aria-label="设计自己的电镜"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>在虚拟镜筒里沿电子路径找出限制电子束通过范围的光阑</li><li>保持电子源不变，比较不同会聚半角下的束斑和束流</li><li>先以分开细线为目标，再以固定时间收集弱信号为目标，分别说明取舍</li></ol>
+ <p class="boundary"><b>读图提示　</b>虚拟选型使用假设系数。噪声用独立计数趋势，排除在宽度合成之外。其他限制项折算为等效尺度。理想极限用于思想实验，不代表仪器可以绕过衍射、采样或统计规律。</p>
+ <div class="q"><b>为什么最小会聚半角未必得到最细探针？</b><br>﹙1﹚半角过小时，衍射展宽会增大　﹙2﹚半角越小，球差必然越大　﹙3﹚光阑越小，电子源亮度必然越高<br><em>选 1　</em>衍射项和球差项随半角变化的趋势相反，束斑最小值要看各项合起来的结果。</div>
+ <footer><a href="#lesson16">原理课 16</a> · <a href="https://www.jeol.com/words/semterms/20121024.063858.php">JEOL · 探针直径的四项贡献</a> · <a href="https://www.jeol.com/words/semterms/20121024.041259.php">JEOL · 聚光镜与光阑的配合</a></footer>
+ </section><section class="manual" id="lab-mystery">
+ <header><a href="#manual">实验手册　/　自由探索</a><a href="https://ayusne.github.io/sem-atlas/#lab/mystery">在线实验 40 ↗</a></header>
+ <h2>两张相同的图</h2><p>一条亮边既可能来自成分差异，也可能来自朝向探测器的斜坡。对称的两段背散射探测器各自看见不同方向的电子。两路相加能减弱部分方向性反差，相减则突出坡度。真实材料还会受晶体取向和遮挡影响，一次对照只能缩小解释范围。</p>
+ <div class="plate"><canvas aria-label="两张相同的图"></canvas><p></p></div>
+ <h3>观察步骤</h3><ol><li>先遮住原因，为两张相似图各写出两种可能解释</li><li>选一个能让两种解释给出不同预测的变量，先记下预测再看结果</li><li>比较预测与实际变化，指出仍不能排除的原因</li></ol>
+ <p class="boundary"><b>读图提示　</b>人为构造的等价观测，不对应实测样品。每题只允许两种候选机制，揭示答案说明如何进一步验证。</p>
+ <div class="q"><b>想区分亮边来自坡度还是成分，哪组对照最有用？</b><br>﹙1﹚同一张图分别放大两倍和四倍　﹙2﹚给同一张图换两种伪彩色　﹙3﹚对同一视野的两路探测信号分别求和、求差<br><em>选 3　</em>和图与差图利用了两个收集方向。若亮边主要在差图中突出，坡度差异值得优先检验。</div>
+ <footer><a href="#lesson52">原理课 52</a> · <a href="https://www.jeol.com/words/semterms/20121024.014159.php">JEOL · 分段背散射探测器的差图</a> · <a href="https://www.jeol.com/applications/pdf/sm/844_en.pdf#page=12">JEOL · 和信号、差信号与成像对照</a></footer>
+ </section>
+<script src="core.js"></script><script src="alloy.js"></script><script src="samples.js"></script><script src="experiments.js"></script><script src="labs.js"></script><script src="studio.js"></script>
 <script>
 function paintBook(){
  document.querySelectorAll('figure').forEach((el,i)=>{
  const id=chapterTools[i],e=experiments[id],args=e[2].map(a=>a[3]);
  const result=renderExperiment(el.firstChild,id,args,0);
  el.lastChild.textContent=e[0]+'　'+(e[5]?.[0]||'')+' '+e[2].map(a=>a[0]+' '+a[3]+a[5]).join('，')+'。'+result
+ });
+ document.querySelectorAll('.manual').forEach(el=>{
+   const lab=workshop[el.id.slice(4)],canvas=el.querySelector('canvas');
+   const state={...lab.defaults,t:lab.start??.54,yaw:lab.yaw??.37,pitch:lab.pitch??.38,memo:Studio.memo()};
+   canvas.nextSibling.textContent=lab.draw(Studio.paint(canvas),state)
  })
 }
 paintBook();window.addEventListener('beforeprint',paintBook);
