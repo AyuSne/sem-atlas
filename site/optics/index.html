@@ -10,11 +10,13 @@
 <link rel="stylesheet" href="electron.css">
 <link rel="stylesheet" href="scan.css">
 <link rel="stylesheet" href="aberration.css">
-<link rel="stylesheet" href="devices/navigation.css">
+<link rel="stylesheet" href="sampling.css">
+<link rel="stylesheet" href="coils.css">
+<link rel="stylesheet" href="saddle.css">
+<link rel="stylesheet" href="lens-lab.css">
 </head>
 <body data-mode="lens">
 <svg class="defs" aria-hidden="true"><defs id="icons"></defs></svg>
-<div id="families"></div><dialog id="allDevices" aria-label="三维设备目录"></dialog>
 <header>
   <div class="brand">
     <svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.25">
@@ -31,9 +33,11 @@
     <button data-mode="gun" aria-pressed="false"><i data-icon="gun"></i>热发射电子枪</button>
     <button data-mode="scan" aria-pressed="false"><i data-icon="scan"></i>扫描偏转</button>
     <button data-mode="aberration" aria-pressed="false"><i data-icon="aberration"></i>像差实验</button>
+    <button data-mode="sampling" aria-pressed="false"><i data-icon="sampling"></i>扫描采样</button>
+    <button data-mode="coils" aria-pressed="false"><i data-icon="coils"></i>三大线圈</button>
     <div id="indicator"></div>
   </nav>
-  <div class="utility"><button id="deviceTwin">精细实验</button>
+  <div class="utility">
     <button id="guide" aria-label="原理手册"><i data-icon="book"></i><span>原理手册</span></button>
     <button id="theme" class="icon" aria-label="切换为浅色"><i data-icon="sun"></i></button>
   </div>
@@ -49,6 +53,7 @@
       <button data-view="iso" aria-pressed="true"><i data-icon="cube"></i>立体</button>
       <button data-view="front" aria-pressed="false">正视</button>
       <button data-view="top" aria-pressed="false">俯视</button>
+      <button data-view="close" class="only-samp-over" aria-pressed="false">贴近</button>
     </div>
     <svg id="notes" aria-hidden="true"></svg>
     <div class="only-ab" id="abChoices" role="group" aria-label="选择像差">
@@ -82,13 +87,13 @@
     </svg>
     <div class="only-scan" id="scanMap">
       <div class="row">样品俯视 <small>mm</small><span id="scanStatus"></span></div>
-      <svg viewBox="-94 -75 188 150" role="img" aria-label="样品上的束斑，向右为正 X，向下为正 Y">
-        <path id="mapGrid" d="M-88 0H88M0 -69V69M84 -3L88 0L84 3M-3 65L0 69L3 65"/>
-        <text x="78" y="-7">X</text><text x="6" y="68">Y</text>
-        <path id="scanFuture"/><path id="scanDone"/>
-        <g id="mapSpot"><circle r="10"/><circle r="4.5"/></g>
-      </svg>
+      <canvas id="scanLanding" role="img" aria-label="样品轨迹，虚线圈为目标，实心点为实际束位"></canvas>
       <div class="row" id="spotPosition"><span></span><span></span></div>
+      <div id="scanCapture">
+        <div class="row"><span>理想条纹</span><span>采集结果</span></div>
+        <canvas id="scanPixels" role="img" aria-label="理想条纹与逐像素采集的灰度图"></canvas>
+        <div id="scanWindow"></div><div class="scan-track"><div id="scanFill"></div></div>
+      </div>
     </div>
     <svg id="flightScene" class="when-track" aria-hidden="true">
       <defs>
@@ -137,7 +142,152 @@
       <g color="#689efa"><line x1="34" y1="34"/><text>Z</text></g>
       <circle cx="34" cy="34" r="3" fill="var(--text)"/>
     </svg>
+    <div id="coilsTrioBar" class="only-coils coils-only-trio" aria-label="点击任意一台进入解剖">
+      <button data-pick="solenoid"><strong>螺线管<em>聚焦</em></strong><small></small></button>
+      <button data-pick="saddle"><strong>鞍形线圈<em>扫描</em></strong><small></small></button>
+      <button data-pick="octupole"><strong>八极线圈<em>消像散</em></strong><small></small></button>
+    </div>
+    <div id="coilsHud" class="only-coils" aria-label="二维截面与实时响应">
+      <section class="coils-card coils-only-solo">
+        <div class="coils-head">
+          <strong>截面显微镜</strong>
+          <div class="coils-mini-seg" role="group" aria-label="切面方向">
+            <button data-coils-slice="xy" aria-pressed="true">XY 横切</button>
+            <button data-coils-slice="xz" aria-pressed="false">XZ 纵切</button>
+          </div>
+        </div>
+        <canvas id="coilsSliceCanvas" role="img" aria-label="实时截面磁场、洛伦兹力与束斑形状"></canvas>
+        <div class="coils-legend"><span>⊙/⊗ 电流 · 青 B · 红 F</span><span>白金 = 12点珠</span></div>
+        <div class="coils-cap" id="coilsSliceCap"></div>
+        <div class="coils-slice-ctrl" id="coilsSliceZRow">
+          <div class="coils-slice-top"><span>切面高度</span><output id="coilsSliceZOut">z = +0.0 mm</output></div>
+          <input type="range" id="coilsSliceZ" min="-12.5" max="13.5" step="0.25" value="0" aria-label="沿光轴上下拖动截面高度">
+          <div class="coils-slice-stops">
+            <button data-slice-z="-5.5">入口边缘</button>
+            <button data-slice-z="0">线圈中心</button>
+            <button data-slice-z="13.5">样品屏面</button>
+          </div>
+        </div>
+      </section>
+      <section class="coils-card coils-only-solo">
+        <div class="coils-head">
+          <strong id="coilsWaveTitle">驱动电流与响应</strong>
+          <span class="coils-tag" id="coilsWaveTag"></span>
+        </div>
+        <canvas id="coilsWaveCanvas" role="img" aria-label="指令电流与线圈实际电流波形对照"></canvas>
+        <div class="coils-wave-note" id="coilsWaveNote"></div>
+        <button id="coilsChallengeNext" hidden>换一道随机散光题</button>
+      </section>
+      <section class="coils-card coils-only-stack">
+        <div class="coils-head">
+          <strong>样品实时成像</strong>
+          <span class="coils-tag">金微球标样</span>
+        </div>
+        <canvas id="coilsStackCanvas" role="img" aria-label="三级线圈联动下的模拟 SEM 图像与实时束斑"></canvas>
+        <div class="coils-legend"><span>右上小窗 = 样品面实时束斑</span><span>实时卷积</span></div>
+      </section>
+    </div>
+    <svg id="sampFan" class="only-samp-over" aria-hidden="true"></svg>
+    <svg id="sampLink" class="only-samp-over" aria-hidden="true"></svg>
+    <div id="sampMonitor" class="only-samp-over" aria-label="输出像素与电流波形">
+      <section class="samp-float" id="sampOutCard">
+        <div class="samp-head">
+          <strong>输出画面<span class="samp-tag" id="sampMonTag">外框锁死</span></strong>
+          <span class="samp-meta" id="sampMonMeta"></span>
+          <div class="samp-mini-seg" id="sampZoomSeg" role="group" aria-label="放大方式" hidden>
+            <button data-digital="0" aria-pressed="true">真升倍</button>
+            <button data-digital="1" aria-pressed="false">数码拉大</button>
+          </div>
+        </div>
+        <canvas id="sampMonCanvas" role="img" aria-label="尺寸锁死的输出像素网格"></canvas>
+      </section>
+      <div class="samp-causal" id="sampCausal" data-changed="" aria-label="参数因果联动">
+        <div class="samp-chain">
+          <div class="samp-node" data-part="mag">
+            <span class="k">线圈电流<em class="lock">不变</em></span>
+            <strong id="scCurrent">±4.0 A</strong>
+            <span class="bar"><i id="scBarI"></i></span>
+          </div>
+          <span class="samp-arrow" aria-hidden="true">→</span>
+          <div class="samp-node" data-part="mag">
+            <span class="k">中心磁场<em class="lock">不变</em></span>
+            <strong id="scField">9.4 mT</strong>
+            <span class="bar"><i id="scBarB"></i></span>
+          </div>
+          <span class="samp-arrow" aria-hidden="true">→</span>
+          <div class="samp-node" data-part="mag">
+            <span class="k">扫描 FOV<em class="lock">不变</em></span>
+            <strong id="scFov">1.27 mm</strong>
+            <span class="bar"><i id="scBarF"></i></span>
+          </div>
+          <span class="samp-sep" aria-hidden="true"></span>
+          <div class="samp-node" data-part="grid">
+            <span class="k">行停顿点<em class="lock">不变</em></span>
+            <strong id="scSteps">24 格</strong>
+            <span class="dots" id="scDots" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="samp-causal-note" id="scNote">拖倍率看前 3 项缩水 · 切网格看第 4 项加密</div>
+      </div>
+      <section class="samp-float" id="sampWaveCard">
+        <div class="samp-head">
+          <strong>X 线圈电流 Iₓ(t)</strong>
+          <span class="samp-meta" id="sampWaveMeta"></span>
+          <div class="samp-mini-seg" id="sampWaveSeg" role="group" aria-label="扫描驱动方式">
+            <button data-ramp="0" aria-pressed="true">阶梯</button>
+            <button data-ramp="1" aria-pressed="false">斜坡</button>
+          </div>
+        </div>
+        <canvas id="sampWaveCanvas" role="img" aria-label="X 扫描线圈驱动电流波形与微距阶梯"></canvas>
+      </section>
+    </div>
+    <div class="only-samp" id="samplingStage" aria-label="束斑与采样微距实验区">
+      <div id="sampTop">
+        <svg id="sampBridge" aria-hidden="true"></svg>
+        <section class="samp-card" id="sampLeft">
+          <div class="samp-head">
+            <strong>真实连续样品<span class="samp-tag">1.50 × 1.00 µm</span></strong>
+            <span class="samp-meta" id="sampLeftMeta"></span>
+          </div>
+          <div class="samp-body"><canvas id="sampLeftCanvas" role="img" aria-label="微距真实连续样品与高斯束斑"></canvas></div>
+        </section>
+        <section class="samp-card locked" id="sampRight">
+          <div class="samp-head">
+            <strong>实际采到的像素图<span class="samp-tag">真实卷积</span></strong>
+            <span class="samp-meta" id="sampRightMeta"></span>
+          </div>
+          <div class="samp-body">
+            <canvas id="sampRightCanvas" role="img" aria-label="微距实际采到的离散像素图"></canvas>
+            <div id="sampPinHint" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+      <section class="samp-card" id="sampBottom">
+        <div class="samp-head">
+          <strong>亮度剖面（沿虚线扫描行）</strong>
+          <div class="samp-legend" id="sampLegendMicro">
+            <span class="raw"><i class="dash"></i>真实样品</span>
+            <span class="conv"><i></i>束斑模糊后</span>
+            <span class="dots"><i class="dot"></i><span id="sampLegendMicroA">采样像素</span></span>
+            <span class="dots-b" id="sampLegendMicroB" hidden><i class="dot"></i>B · 1536</span>
+          </div>
+          <span class="samp-meta" id="sampBottomMeta"></span>
+        </div>
+        <div class="samp-body"><canvas id="sampBottomCanvas" role="img" aria-label="一维亮度剖面对比"></canvas></div>
+      </section>
+    </div>
     <div class="dock">
+      <div class="only-samp" id="sampTimeline">
+        <button class="samp-step" id="sampPrev" aria-label="上一格"><i data-icon="back"></i></button>
+        <button class="samp-step" id="sampNext" aria-label="下一格"><i data-icon="next"></i></button>
+        <div id="sampStops" role="group" aria-label="跳转到关键进度">
+          <button id="stopStart">起点</button>
+          <button id="stopMid">50%</button>
+          <button id="stopEnd">整帧</button>
+        </div>
+        <input type="range" id="sampScrub" min="0" max="1" step="0.001" value="0.42" aria-label="扫描进度">
+        <span id="sampTimeRead"></span>
+      </div>
       <div id="flightTransport" class="when-track">
         <div id="lesson">
           <div id="equation"></div>
@@ -179,11 +329,13 @@
     <section class="params">
       <div class="row section-head">
         <h2><i data-icon="sliders"></i>实验参数</h2>
+        <button class="only-scan" id="scanLayers" aria-expanded="false">显示图层</button>
         <button id="reset" aria-label="还原本实验参数"><i data-icon="undo"></i><span>重置</span></button>
       </div>
       <div class="coil-mode" id="lensMode" role="group" aria-label="透镜观察对象">
         <button data-lens="beam" aria-pressed="true">电子束</button>
         <button data-lens="electron" aria-pressed="false">单电子</button>
+        <button id="lensDeep" aria-haspopup="dialog">聚焦实验 ↗</button>
       </div>
       <div class="only-gun">
         <div class="comparisons">
@@ -217,7 +369,133 @@
           <button data-ab-view="current">当前像差</button><button data-ab-view="ideal">理想聚焦</button>
         </div>
       </div>
+      <div class="only-samp" id="sampControls">
+        <div class="coil-mode" role="group" aria-label="观察尺度">
+          <button data-samp-view="overview" aria-pressed="true">全景 · 3D 扫描</button>
+          <button data-samp-view="micro" aria-pressed="false">微距 · 束斑</button>
+        </div>
+        <div class="samp-field">
+          <div class="samp-field-label">
+            <span>像素网格</span>
+            <div class="samp-mini-seg samp-only-over" role="group" aria-label="网格尺度">
+              <button data-samp-tier="teach" aria-pressed="true" title="肉眼可见真实 1:1 格子">原理格</button>
+              <button data-samp-tier="real" aria-pressed="false" title="真实 SEM 像素档位">真实档</button>
+            </div>
+            <output id="sampGridOut" class="samp-only-micro">768×512</output>
+          </div>
+          <div class="samp-pills" id="sampGridPills" role="group" aria-label="图像像素网格">
+            <button data-grid="0">12×8</button>
+            <button data-grid="1" aria-pressed="true">24×16</button>
+            <button data-grid="2">48×32</button>
+            <button data-grid="3">96×64</button>
+          </div>
+        </div>
+        <div class="samp-field samp-only-micro">
+          <div class="samp-field-label"><span>测试样品</span></div>
+          <div class="samp-pills three" role="group" aria-label="微距测试样品">
+            <button data-samp-spec="pair" aria-pressed="true">双纳米线</button>
+            <button data-samp-spec="grating">周期光栅</button>
+            <button data-samp-spec="beads">纳米微球</button>
+          </div>
+        </div>
+      </div>
+      <div class="only-coils">
+        <div class="coil-mode" role="group" aria-label="观察视角">
+          <button data-coils-act="trio" aria-pressed="true">三台同框</button>
+          <button data-coils-act="solo" aria-pressed="false">单台解剖</button>
+          <button data-coils-act="stack" aria-pressed="false">镜筒串联</button>
+        </div>
+        <div class="coil-mode coils-only-solo" role="group" aria-label="选择线圈">
+          <button data-coils-coil="solenoid" aria-pressed="true">螺线管</button>
+          <button data-coils-coil="saddle" aria-pressed="false">鞍形</button>
+          <button data-coils-coil="octupole" aria-pressed="false">八极</button>
+        </div>
+        <div class="coil-mode coils-only-solo coils-is-sad" role="group" aria-label="扫描驱动">
+          <button data-coils-sad="sweep" aria-pressed="true">高速阶梯扫</button>
+          <button data-coils-sad="manual" aria-pressed="false">手动偏转</button>
+        </div>
+      </div>
       <div id="ranges"></div>
+      <div class="only-coils">
+        <div class="coils-actions coils-only-trio one">
+          <button class="coils-act-btn" id="coilsRevBtn" aria-pressed="false">反转电流方向（三台同步对比）</button>
+        </div>
+        <div class="coils-actions coils-only-solo coils-is-sol">
+          <button class="coils-act-btn" id="coilsSolRevBtn">反转电流 ±</button>
+          <button class="coils-act-btn" id="coilsSolIronBtn" aria-pressed="true">极靴与铁壳</button>
+          <button class="coils-act-btn warn" id="coilsSolAcBtn" aria-pressed="false">高频锯齿波</button>
+          <button class="coils-act-btn" id="solDeep" aria-haspopup="dialog">磁场解剖 ↗</button>
+        </div>
+        <div class="coils-actions coils-only-solo coils-is-sad">
+          <button class="coils-act-btn warn" id="coilsSadIronBtn" aria-pressed="false">套上实心铁壳</button>
+          <button class="coils-act-btn" id="saddleOpen" aria-haspopup="dialog">磁场解剖 ↗</button>
+        </div>
+        <div class="coils-actions coils-only-solo coils-is-oct">
+          <button class="coils-act-btn warn" id="coilsFourPoleBtn" aria-pressed="false">只留 4 极(关B)</button>
+          <button class="coils-act-btn" id="coilsChallengeBtn" aria-pressed="false">亲手消像散挑战</button>
+        </div>
+        <div class="coils-field coils-hide-stack" id="coilsBeamField">
+          <div class="coils-field-label"><span>入射电子环形状</span></div>
+          <div class="coils-pills two" role="group" aria-label="入射束形状">
+            <button data-coils-beam="circle" aria-pressed="true">正圆环</button>
+            <button data-coils-beam="ellipse" aria-pressed="false">斜椭圆（带像散）</button>
+          </div>
+        </div>
+        <div class="coils-field coils-hide-stack" id="coilsShellField">
+          <div class="coils-field-label"><span>外观透视</span></div>
+          <div class="coils-pills" role="group" aria-label="外壳透视模式">
+            <button data-coils-shell="cut" aria-pressed="true">剖切整机</button>
+            <button data-coils-shell="xray" aria-pressed="false">透明磁路</button>
+            <button data-coils-shell="wire" aria-pressed="false">裸铜绕法</button>
+          </div>
+        </div>
+        <div class="coils-only-stack">
+          <div class="coils-stack-list">
+            <button class="coils-stack-sw" id="coilsStackFocusBtn" aria-pressed="false">
+              <span><strong>① 聚焦 · 物镜螺线管</strong><small>把粗电子束螺旋拧细</small></span>
+              <span class="pill" aria-hidden="true"></span>
+            </button>
+            <button class="coils-stack-sw" id="coilsStackStigBtn" aria-pressed="false">
+              <span><strong>② 消像散 · 八极线圈</strong><small>把拉丝椭圆焦斑捏回正圆</small></span>
+              <span class="pill" aria-hidden="true"></span>
+            </button>
+            <button class="coils-stack-sw" id="coilsStackScanBtn" aria-pressed="false">
+              <span><strong>③ 扫描 · 鞍形偏转</strong><small>带着细圆束斑逐行刷出图像</small></span>
+              <span class="pill" aria-hidden="true"></span>
+            </button>
+          </div>
+          <button id="coilsStackStepBtn">一步步开启演示 →</button>
+        </div>
+      </div>
+      <div class="only-samp">
+        <div class="samp-pills samp-only-over" role="group" aria-label="常用倍率">
+          <button data-mag-stop="100" aria-pressed="true">100×</button>
+          <button data-mag-stop="200">200×</button>
+          <button data-mag-stop="500">500×</button>
+          <button data-mag-stop="1000">1000×</button>
+        </div>
+        <div class="samp-field samp-only-over">
+          <div class="samp-field-label"><span>驻点时间 τ</span><output id="sampDwellOut">0.5 µs</output></div>
+          <div class="samp-pills" role="group" aria-label="每像素驻点时间">
+            <button data-dwell="0.25">0.25</button>
+            <button data-dwell="0.5" aria-pressed="true">0.5</button>
+            <button data-dwell="1">1</button>
+            <button data-dwell="2">2 µs</button>
+          </div>
+        </div>
+        <div class="samp-field samp-only-micro">
+          <div class="samp-field-label"><span>扫描方式</span></div>
+          <div class="samp-pills two" role="group" aria-label="扫描方式">
+            <button data-ramp="0" aria-pressed="true">数字阶梯</button>
+            <button data-ramp="1">连续斜坡</button>
+          </div>
+        </div>
+        <button class="compare" id="sampCompare" aria-pressed="false"><i data-icon="split"></i><span>对比 12×8 / 24×16</span></button>
+        <div class="coil-mode" id="sampSync" role="group" aria-label="对比同步方式" hidden>
+          <button data-samp-sync="clock" aria-pressed="true">同一时钟</button>
+          <button data-samp-sync="pos" aria-pressed="false">同一落点</button>
+        </div>
+      </div>
       <div class="only-ab" id="abAdjust">
         <div id="abFocusStops" class="milestones" role="group" aria-label="焦面位置">
           <button></button><button></button><button></button>
@@ -250,24 +528,30 @@
     </section>
     <section class="only-scan" id="scanReadings">
       <div id="scanSweep">
-        <div class="row section-head"><h2><i data-icon="chart"></i>扫描电流</h2><span id="lineNumber"></span></div>
-        <div id="waves">
-          <div class="row scan-x"><span>X 快扫</span><span id="readX"></span></div>
-          <svg viewBox="0 -32 264 170" preserveAspectRatio="none" aria-hidden="true">
-            <path id="waveGrid" d="M0 22H264M0 107H264"/>
-            <path class="scan-x"/><path class="scan-y"/>
-            <path d="M0 0V44M0 85V129" id="waveCursor"/>
-            <circle class="scan-x" r="3.5"/><circle class="scan-y" r="3.5"/>
-          </svg>
-          <div class="row scan-y"><span>Y 慢扫</span><span id="readY"></span></div>
-          <input type="range" min="0" max="1" step="any" id="scanScrub" aria-label="拖动扫描电流波形查看帧内进度" title="拖动曲线暂停，左右键微调">
+        <div class="coil-mode" aria-label="X 正扫方式" role="group">
+          <button data-scan-ramp="continuous">连续扫描</button><button data-scan-ramp="step">阶梯扫描</button>
         </div>
+        <div class="control">
+          <label class="row" for="scanDwell">驻留时间 · Dwell Time <output id="scanDwellValue"></output></label>
+          <input id="scanDwell" type="range" min="0" max="8" step="1" value="3">
+        </div>
+        <button id="scanLag" class="row switch">线圈响应 <small>τ = 0.18 µs</small><span></span></button>
+        <div id="scanTimes"></div>
+        <div class="row section-head"><h2><i data-icon="chart"></i>扫描电流</h2><span id="lineNumber"></span></div>
+        <div class="coil-mode" role="group" aria-label="波形时间范围">
+          <button data-scope="0">整帧</button><button data-scope="1">单行</button><button data-scope="2">单像素</button>
+        </div>
+        <div id="waves">
+          <canvas id="scanWave" role="img" aria-label="指令与实际响应"></canvas>
+          <input type="range" min="0" max="1" step="0.00001" id="scanScrub" aria-label="拖动波形暂停并定位">
+        </div>
+        <div class="row" id="scanLegend"><span>┄ 指令　━ 实际</span><span id="scanSpan"></span></div>
         <div class="milestones">
           <button id="scanStart">帧起点</button><button id="prevLine">上一行</button><button id="nextLine">下一行</button>
         </div>
       </div>
-      <div class="row" id="scanField"><span class="field">中心磁场 B</span><span></span></div>
-      <div class="row" id="scanAngle"><span>偏转角</span><span></span></div>
+      <div class="scan-stats"><div class="row" id="scanField"><span class="field">中心磁场 B</span><span></span></div>
+      <div class="row" id="scanAngle"><span>偏转角</span><span></span></div></div>
       <p id="scanLesson"></p>
     </section>
     <section class="when-track" id="flightInfo">
@@ -293,6 +577,73 @@
         </div>
       </div>
       <p id="directions">+z 沿入射方向，+r 远离光轴，+φ 从上往下看为顺时针。</p>
+    </section>
+    <section class="only-coils" id="coilsLayers">
+      <h2><i data-icon="layers"></i>显示图层</h2>
+      <div class="coils-toggles">
+        <button id="coilsFieldBtn" aria-pressed="true"><i data-icon="wave"></i>磁感线</button>
+        <button id="coilsBeamBtn" aria-pressed="true"><i data-icon="ray"></i>电子束</button>
+        <button id="coilsMarkerBtn" aria-pressed="true"><i data-icon="target"></i>12点珠</button>
+        <button id="coilsSliceShowBtn" class="coils-only-solo" aria-pressed="true"><i data-icon="cut"></i>玻璃切面</button>
+        <button id="coilsNotesBtn" class="coils-only-stack" aria-pressed="true"><i data-icon="tag"></i>结构标注</button>
+      </div>
+    </section>
+    <section class="only-coils coils-only-trio">
+      <h2><i data-icon="chart"></i>三种绕法对照</h2>
+      <div id="coilsCompareRows">
+        <button data-pick="solenoid"><span><strong>螺线管（聚光 / 物镜）</strong><span>轴向磁场 · 螺旋收拢 · 极稳直流</span></span><em>解剖 →</em></button>
+        <button data-pick="saddle"><span><strong>鞍形线圈（扫描偏转）</strong><span>横向切过 · 整团拐弯 · 高速阶梯</span></span><em>解剖 →</em></button>
+        <button data-pick="octupole"><span><strong>八极线圈（消像散器）</strong><span>四叶草场 · 压扁拉长 · 微调直流</span></span><em>解剖 →</em></button>
+      </div>
+    </section>
+    <section class="only-coils coils-only-solo" id="coilsReadings">
+      <h2><i data-icon="chart"></i>关键物理读数</h2>
+      <div class="row" style="margin-top:6px"><span id="coilsR1K"></span><strong id="coilsR1V"></strong></div>
+      <div class="row"><span id="coilsR2K"></span><strong id="coilsR2V"></strong></div>
+      <div class="row"><span id="coilsR3K"></span><strong id="coilsR3V"></strong></div>
+      <p id="coilsReadNote"></p>
+    </section>
+    <section class="only-coils coils-only-stack">
+      <h2><i data-icon="chart"></i>样品束斑诊断</h2>
+      <div class="row" style="margin-top:6px"><span>样品束斑尺寸</span><strong id="coilsStackSize"></strong></div>
+      <div class="row"><span>束斑圆度</span><strong id="coilsStackRound"></strong></div>
+      <div class="row"><span>扫描状态</span><strong id="coilsStackState"></strong></div>
+      <p id="coilsStackDiag"></p>
+    </section>
+    <section class="only-samp" id="sampLayers">
+      <h2><i data-icon="layers"></i>显示图层</h2>
+      <div class="samp-toggles samp-only-over">
+        <button id="sampFieldToggle" aria-pressed="true"><i data-icon="wave"></i>磁感线</button>
+        <button id="sampGrid3dToggle" aria-pressed="true"><i data-icon="sampling"></i>3D 网格</button>
+        <button id="sampRefToggle" aria-pressed="true"><i data-icon="target"></i>100× 参照</button>
+        <button id="sampCutToggle" aria-pressed="true"><i data-icon="cut"></i>剖切线圈</button>
+      </div>
+      <div class="samp-toggles samp-only-micro">
+        <button id="sampGridToggle" aria-pressed="true"><i data-icon="sampling"></i>采样网格</button>
+        <button id="sampOverlapToggle" aria-pressed="true"><i data-icon="orbit"></i>邻格重叠</button>
+      </div>
+    </section>
+    <section class="only-samp" id="sampReadings">
+      <h2><i data-icon="chart"></i>物理读数</h2>
+      <div class="row" style="margin-top:6px"><span>视场宽 FOV</span><strong id="srFov"></strong></div>
+      <div class="row"><span>单像素当量</span><strong id="srPitch"></strong></div>
+      <div class="row"><span>有效行 / 帧耗时</span><strong id="srTime"></strong></div>
+      <div class="row samp-only-over"><span>单步增量 ΔI</span><strong id="srDeltaI"></strong></div>
+      <div class="row samp-only-over"><span>表面平均扫速</span><strong id="srSpeed"></strong></div>
+      <div class="samp-dose">
+        <div class="row"><span id="srDoseLabel">单位面积剂量</span><strong id="srDose"></strong></div>
+        <div class="samp-dose-track">
+          <div class="samp-dose-fill" id="srDoseFillA"></div>
+          <div class="samp-dose-fill b" id="srDoseFillB" hidden></div>
+        </div>
+      </div>
+      <div class="samp-verdict">
+        <div class="samp-verdict-top">
+          <span class="samp-badge" id="sampBadge"></span>
+          <span class="samp-verdict-ratio" id="sampRatio"></span>
+        </div>
+        <p class="samp-note" id="sampNote"></p>
+      </div>
     </section>
     <section class="layers">
       <h2><i data-icon="layers"></i>显示图层</h2>
@@ -351,10 +702,14 @@
 <script src="data/lens.js"></script><script src="data/coil.js"></script><script src="data/gun.js"></script>
 <script src="optics.js"></script><script src="instruments.js"></script><script src="paths.js"></script>
 <script src="trend.js"></script><script src="components.js"></script><script src="electron.js"></script>
-<script src="scan-optics.js"></script><script src="scan.js"></script><script src="scan-scene.js"></script>
+<script src="scan-optics.js"></script><script src="scan-timing.js"></script><script src="scan-display.js"></script><script src="scan.js"></script><script src="scan-scene.js"></script>
 <script src="aberration-optics.js"></script><script src="aberration-image.js"></script>
 <script src="aberration-scene.js"></script><script src="aberration.js"></script>
-<script src="devices/catalog.js"></script><script src="devices/chrome.js"></script>
+<script src="sampling-optics.js"></script><script src="sampling-scene.js"></script><script src="sampling.js"></script>
+<script src="coils-optics.js"></script><script src="coils-scene.js"></script><script src="coils.js"></script>
 <script src="stage.js"></script><script src="lab.js"></script>
+<script src="saddle-field.js"></script><script src="saddle-scene.js"></script><script src="saddle-plot.js"></script><script src="saddle.js"></script>
+<script src="lens-field.js"></script><script src="lens-experiment.js"></script>
+<script src="lens-lessons.js"></script><script src="lens-vectors.js"></script><script src="lens-scene.js"></script><script src="lens-plots.js"></script><script src="lens-lab.js"></script>
 </body>
 </html>

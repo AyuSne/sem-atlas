@@ -1,5 +1,5 @@
 'use strict';
-function createStage(s, motion, flight, scan) {
+function createStage(s, motion, flight, scan, sampling, coils) {
   const T=THREE, root=document.querySelector('#stage'), cvs=root.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas:cvs,alpha:true,antialias:true,powerPreference:'high-performance'});
   const scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.1,300);
@@ -8,7 +8,7 @@ function createStage(s, motion, flight, scan) {
   scene.add(light,new T.HemisphereLight(0xfff5ea,0xbdd9ff,1.65));
   const v=new T.Vector3(), svg=root.querySelector('#notes');
   let panes=[],labels=[],w=1,h=1,pp=1,clock=0,raf=0,last=0,prev='',data;
-  let abLayout;
+  let abLayout, sampLayout, coilsLay, targetY=null;
   let yaw=.19,pitch=.30,zoom=1,goal=null,dirty=true,probe=null,active=true;
   const reduced=()=>motion.matches;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -25,7 +25,15 @@ function createStage(s, motion, flight, scan) {
   function rebuild(model,force=false){
     data=model;
     flight.load(data.flight);
-    const key=[s.mode,s.cut,s.cup,s.anode,s.compare,s.light,!!data.flight].join('/');
+    const key=[s.mode,s.sampView,s.cut,s.cup,s.anode,s.compare,s.light,!!data.flight].join('/');
+    if(!data.sampling) targetY=null;
+    if(data.sampling && s.sampView==='micro'){
+      prev=key;
+      for(const {body} of panes){scene.remove(body);dispose(body)}
+      panes=[];labels=[];probe=null;svg.replaceChildren();
+      renderer.setScissorTest(false);renderer.clear();
+      return;
+    }
     const full=force||prev!==key;
     if(full){
       prev=key;
@@ -50,6 +58,14 @@ function createStage(s, motion, flight, scan) {
       }
       if(data.scan){
         if(full)p.scanner=createScanScene(p,s);
+        return;
+      }
+      if(data.sampling){
+        if(full)p.sampler=createSamplingScene(p,s);
+        return;
+      }
+      if(data.coils){
+        if(full)p.coilsScene=createCoilsScene(p,s);
         return;
       }
       const set=i?data.alt:data.gun;
@@ -105,6 +121,35 @@ function createStage(s, motion, flight, scan) {
       }else if(kind==='distort'||kind==='curve'){
         add(kind==='distort'?'实际落点':'观察点',R*x*(1+(kind==='distort'?amp*(x*x+y*y):0)),sampleY,R*y,1,-.068,'beam');
       }else if(kind==='coma')add('偏转束',R*x*.64,-5,R*y*.64,1,-.062,'beam');
+    }else if(data.sampling){
+      probe=null;
+      add('入射电子束',0,10.6,0,1,.008,'beam');
+      add('X 快扫线圈',-2.5,3.5,-6,-1,-.06,'scan-x');
+      add('Y 慢扫线圈',-5.8,1.3,2.9,-1,.015,'scan-y');
+      add('物镜极靴',-6.6,-8.6,1.0,-1,.03);
+      add('样品台',-6.65,-scanOptics.sample-.4,0,-1,.05);
+    }else if(data.coils){
+      probe=null;
+      if(s.coilsAct==='stack'){
+        add('入射电子束',0,20.5,0,1,-.01,'beam');
+        add('① 物镜螺线管',-6.4,12,0,-1,-.02);
+        add('② 八极消像散',-5.6,1,0,-1,.0);
+        add('③ 鞍形扫描',-5.0,-8,0,-1,.02);
+        add('样品接收屏',-5.4,-20,0,-1,.03);
+      }else if(s.coilsAct==='solo'){
+        add('入射 12 电子环',0,11.2,0,1,-.01,'beam');
+        if(s.coilsCoil==='solenoid'){
+          add(s.coilsSolIron?'软铁磁轭与极靴':'裸铜螺线管',-8.2,2.2,0,-1,-.03);
+          add('底部荧光屏',-4.6,-13.5,0,-1,.03);
+        }else if(s.coilsCoil==='saddle'){
+          add(s.coilsSadIron?'强行套上的铁壳':'鞍形绕组',-7.4,2.4,0,-1,-.03);
+          add('底部荧光屏',-4.6,-13.5,0,-1,.03);
+        }else{
+          add('A 组铜极 (45°)',-6.4,1.2,4.4,-1,-.04);
+          add(s.coilsFourPole?'B 组已关闭':'B 组蓝极 (0°/90°)',6.8,1.2,0,1,-.02);
+          add('底部荧光屏',-4.6,-13.5,0,-1,.03);
+        }
+      }
     }else if(data.scan){
       probe=null;
       add('入射电子束',0,10,0,1,.011,'beam');
@@ -121,8 +166,8 @@ function createStage(s, motion, flight, scan) {
     labels=entries.map((e,i)=>({...e,node:svg.children[i]}));
   }
   function project(){
-    const area=data.aberration?abLayout.width:w,compact=area<620;
-    svg.style.opacity=s.notes && !s.spin && Math.cos(yaw)>.3 && Math.abs(pitch)<.99 ? 1:0;
+    const area=data.aberration?abLayout.width:data.sampling?sampLayout.width:data.coils?coilsLay.width:w,compact=area<620;
+    svg.style.opacity=s.notes && !s.spin && !(data.sampling && zoom>1.75) && Math.cos(yaw)>.3 && Math.abs(pitch)<.99 ? 1:0;
     svg.setAttribute('viewBox','0 0 '+w+' '+h);
     svg.classList.toggle('no-beam',!s.beam);
     svg.classList.toggle('no-field',!s.field);
@@ -134,8 +179,8 @@ function createStage(s, motion, flight, scan) {
       const end=area*.5+side*Math.min(area*(data.scan?.265:compact?.30:.34),h*.45);
       const bend=x+side*Math.min(Math.abs(y2-y),Math.abs(end-x)*.48);
       const width=e.text.length*(compact?11:13);
-      const top=data.aberration?abLayout.top:data.scan?(compact?74:99):56;
-      const hide=(end-x)*side<14 || y2<top || y2>(data.aberration?abLayout.bottom:h-78) || (side>0?area-end:end)<width+10 ||
+      const top=data.aberration?abLayout.top:data.sampling?sampLayout.top:data.coils?coilsLay.top:data.scan?(compact?74:99):56;
+      const hide=(end-x)*side<14 || y2<top || y2>(data.aberration?abLayout.bottom:data.sampling?sampLayout.bottom:data.coils?coilsLay.bottom:h-78) || (side>0?area-end:end)<width+10 ||
         used.some(a=>a[0]===side && Math.abs(y2-a[1])<25);
       node.style.display=hide?'none':'';
       if(hide) continue;
@@ -172,6 +217,7 @@ function createStage(s, motion, flight, scan) {
     if(value!==prev || value!==1){
       group.children.forEach(obj=>{
         const m=obj.material;
+        if(!m)return;
         m.userData.fullOpacity??=m.opacity;
         m.opacity=value*m.userData.fullOpacity;
       });
@@ -181,14 +227,22 @@ function createStage(s, motion, flight, scan) {
   }
   function draw(now) {
     raf=0;
+    if(data?.sampling && s.sampView==='micro'){last=0;return}
     const dt=last?Math.min(.05,(now-last)/1000):0;
     last=now;
     if(s.spin){yaw+=dt*.28; dirty=true}
     if(goal){
       const f=reduced()?1:1-Math.exp(-dt*15);
       yaw+=(goal.yaw-yaw)*f; pitch+=(goal.pitch-pitch)*f; zoom+=(goal.zoom-zoom)*f;
-      if(Math.abs(goal.yaw-yaw)+Math.abs(goal.pitch-pitch)+Math.abs(goal.zoom-zoom)<.001){
-        ({yaw,pitch,zoom}=goal);goal=null;
+      if(goal.mid!==undefined){
+        const cur=targetY??-4.8;
+        targetY=cur+(goal.mid-cur)*f;
+      }
+      const midDiff=goal.mid!==undefined?Math.abs(goal.mid-(targetY??goal.mid)):0;
+      if(Math.abs(goal.yaw-yaw)+Math.abs(goal.pitch-pitch)+Math.abs(goal.zoom-zoom)+midDiff<.002){
+        ({yaw,pitch,zoom}=goal);
+        if(goal.mid!==undefined)targetY=goal.mid;
+        goal=null;
       }
       dirty=true;
     }
@@ -198,12 +252,18 @@ function createStage(s, motion, flight, scan) {
     if(dirty) {
       const width=paneWidth(), gun=s.mode==='gun', coil=s.mode==='coil';
       if(data.aberration)abLayout=aberrationLayout(root,w,h);
+      if(data.sampling)sampLayout=samplingLayout(root,w,h);
+      if(data.coils){
+        coilsLay=coilsLayout(root,w,h);
+        const ch=Math.max(150,(coilsLay.stacked?cvs:root).clientHeight);
+        if(Math.abs(ch-h)>2){resize();return;}
+      }
       const height=data.scan?33.7:gun?17.4:coil?29.2:35.7, extent=data.scan?30:gun?(!s.anode||!s.cup||s.compare?17.8:14):coil?39.8:43;
       const pad=particle?Math.min(334,h*.55):h<475?100:103;
       const scale=Math.min((h-pad)/height,width/extent);
-      pp=(data.aberration?abLayout.scale:particle?flight.fit(width,h-pad,pitch,scale):scale)*zoom;
-      const mid=data.scan?-4.25:gun?-2.55:0;
-      const adjust=-(particle?Math.min(92,h*.173):h<475?11:17)/pp;
+      pp=(data.aberration?abLayout.scale:data.sampling?sampLayout.scale:data.coils?coilsLay.scale:particle?flight.fit(width,h-pad,pitch,scale):scale)*zoom;
+      const mid=data.sampling?(targetY??-4.8):data.coils?(s.coilsAct==='stack'?-0.8:-0.9):data.scan?-4.25:gun?-2.55:0;
+      const adjust=data.sampling||data.coils?0:-(particle?Math.min(92,h*.173):h<475?11:17)/pp;
       camera.left=-width/pp/2;camera.right=-camera.left;
       if(data.scan){
         const shift=Math.min(44,Math.max(0,660-width)*.28)/pp;
@@ -212,6 +272,12 @@ function createStage(s, motion, flight, scan) {
       camera.top=h/pp/2;camera.bottom=-camera.top;
       if(data.aberration){
         const dx=(w-abLayout.width)*.5/pp,dy=(abLayout.top+abLayout.bottom-h+34)*.5/pp;
+        camera.left+=dx;camera.right+=dx;camera.top+=dy;camera.bottom+=dy;
+      }else if(data.sampling){
+        const dx=(w-sampLayout.width)*.5/pp,dy=(sampLayout.top+sampLayout.bottom-h+16)*.5/pp;
+        camera.left+=dx;camera.right+=dx;camera.top+=dy;camera.bottom+=dy;
+      }else if(data.coils){
+        const dx=(w-coilsLay.width)*.5/pp,dy=(coilsLay.top+coilsLay.bottom-h+(s.coilsAct==='trio'?26:12))*.5/pp;
         camera.left+=dx;camera.right+=dx;camera.top+=dy;camera.bottom+=dy;
       }
       camera.position.set(90*Math.sin(yaw)*Math.cos(pitch),mid+adjust+90*Math.sin(pitch),90*Math.cos(yaw)*Math.cos(pitch));
@@ -223,7 +289,7 @@ function createStage(s, motion, flight, scan) {
       camera.updateProjectionMatrix(); camera.updateMatrixWorld(); project();dirty=false;
     }
     if(particle)flight.draw(camera,w,h,reproject);
-    if(!particle&&!data.scan&&s.play&&s.beam){
+    if(!particle&&!data.scan&&!data.sampling&&!data.coils&&s.play&&s.beam){
       const beta=kv=>Math.sqrt(1-(1+kv/510.999)**-2);
       clock+=dt*s.speed*(data.aberration?.32:s.mode==='coil'?.34:s.mode==='gun'?.45:.38*beta(s.kv)/beta(15));
     }
@@ -231,20 +297,26 @@ function createStage(s, motion, flight, scan) {
     renderer.setScissorTest(true);
     panes.forEach((p,i)=>{
       for(const q of panes) q.body.visible=q===p;
-      changing=reveal(p.field,s.field,dt)||changing;
-      changing=reveal(p.beam,s.beam,dt)||changing;
+      changing=reveal(p.field,data.sampling?s.sampField3d:s.field,dt)||changing;
+      changing=reveal(p.beam,data.sampling?true:s.beam,dt)||changing;
       if(data.scan)p.scanner(scan.update(dt),camera,w,h,pp);
+      if(data.sampling)p.sampler(sampling.update(dt),camera,w,h,pp);
+      if(data.coils)p.coilsScene(coils.update(dt),camera,w,h,pp);
       if(p.beam.visible && p.tick) p.tick(clock,pp);
       renderer.setViewport(i*paneWidth(),0,paneWidth(),h);
       renderer.setScissor(i*paneWidth(),0,paneWidth(),h);
       renderer.render(scene,camera);
     });
     const sweeping=data.scan&&!s.manual&&s.scanPlay;
-    if(active && (changing || s.spin || goal || sweeping || (particle && flight.playing) || (s.beam && s.play && panes.some(p=>p.tick)))) raf=requestAnimationFrame(draw);
+    const samplingBusy=data.sampling&&s.sampView==='overview'&&sampling.busy;
+    const coilsBusy=data.coils&&coils.busy;
+    if(active && (changing || s.spin || goal || sweeping || samplingBusy || coilsBusy || (particle && flight.playing) || (s.beam && s.play && panes.some(p=>p.tick)))) raf=requestAnimationFrame(draw);
     else last=0;
   }
   function resize(){
-    w=Math.max(1,root.clientWidth);h=Math.max(150,root.clientHeight);
+    const useCvs=(data?.coils&&(root.classList.contains('coils-stacked')||matchMedia('(max-width:760px)').matches))||
+      (data?.sampling&&s.sampView==='overview'&&matchMedia('(max-width:760px)').matches);
+    w=Math.max(1,root.clientWidth);h=Math.max(150,(useCvs?cvs:root).clientHeight);
     renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(2800000/(w*h))));
     renderer.setSize(w,h,false);
     request();
@@ -255,9 +327,11 @@ function createStage(s, motion, flight, scan) {
   }
   function view(name){
     stopSpin();
-    const angles={iso:data?.aberration?[.29,.31]:data?.scan?[.31,.42]:data?.flight?[-.78,.48]:[.19,.30],front:[0,0],top:[0,Math.PI/2-.0001]};
-    const [y,p]=angles[name];
-    goal={yaw:y+Math.round((yaw-y)/(2*Math.PI))*2*Math.PI,pitch:p,zoom:1};
+    const coilsIso=s.coilsAct==='trio'?[.05,.34]:s.coilsAct==='stack'?[.22,.22]:[.32,.36];
+    const angles={iso:data?.aberration?[.29,.31]:data?.sampling?[.38,.49]:data?.coils?coilsIso:data?.scan?[.31,.42]:data?.flight?[-.78,.48]:[.19,.30],front:[0,0],top:[0,Math.PI/2-.0001],close:[.44,.72]};
+    const [y,p]=angles[name]||angles.iso;
+    goal={yaw:y+Math.round((yaw-y)/(2*Math.PI))*2*Math.PI,pitch:p,zoom:name==='close'?2.55:1};
+    if(data?.sampling)goal.mid=name==='close'?-14.9:-4.8;
     selectView(name);request();
   }
   function selectView(name) {

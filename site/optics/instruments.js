@@ -291,5 +291,78 @@ const instruments = (() => {
       new T.MeshStandardMaterial({color:0x152633,metalness:.45,roughness:.6}));
     disk.position.y=sampleY-.09;
   }
-  return {lens,coil,highlightCoil,gun,scan,aberration};
+  let samplingWaferTex;
+  function waferTexture(){
+    if(samplingWaferTex)return samplingWaferTex;
+    const size=512, cvs=document.createElement('canvas');
+    cvs.width=cvs.height=size;
+    const ctx=cvs.getContext('2d'), img=ctx.createImageData(size,size), d=img.data;
+    // 圆形硅片半径 6.65 对应约 1242 µm（1 3D 单位 ≈ 186.8 µm），使 100× 视场与 3D 轨迹对齐。
+    const spanUm=6.65*2*(1270/6.8);
+    const filter=spanUm/size;
+    for(let y=0;y<size;y++){
+      const yUm=((y+.5)/size-.5)*spanUm;
+      for(let x=0;x<size;x++){
+        const xUm=((x+.5)/size-.5)*spanUm;
+        const v=Math.round(samplingOptics.sampleWafer(xUm,yUm,filter)*230);
+        const i=(y*size+x)*4;
+        d[i]=Math.min(255,v*.9);d[i+1]=Math.min(255,v*.97+3);d[i+2]=Math.min(255,v*1.06+10);d[i+3]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+    samplingWaferTex=new T.CanvasTexture(cvs);
+    samplingWaferTex.colorSpace=T.SRGBColorSpace;
+    samplingWaferTex.anisotropy=4;
+    return samplingWaferTex;
+  }
+  function sampling(g,cut){
+    scan(g,cut);
+    // 移除默认粗十字线，改用真实标定芯片纹理与微浮雕几何。
+    if(g.children.at(-1)?.isLineSegments)g.remove(g.children.at(-1));
+    const gap=cut?1.03:0, y0=-scanOptics.sample;
+    // 上方入射准直光阑法兰
+    ring(g,1.9,5.4,7.45,7.95,'steel',gap,.09,'bright');
+    ring(g,1.5,1.95,7.38,8.02,'bright',gap,.04);
+    // 下方物镜极靴剖面环（内孔 3.7 > 100× 4 A 束锥半径 ~2.5，留足净空）
+    lathe(g,[[4.6,-7.7],[7.65,-7.7],[7.65,-8.35],[5.95,-9.6],[3.72,-9.6],[3.72,-9.1],[4.95,-8.25],[4.6,-8.05]],'steel',gap,'bright');
+    ring(g,3.62,3.88,-9.66,-9.05,'bright',gap,.035);
+    bolts(g,6.95,-7.7,gap,cut?6:8,.21);
+    // 硅片顶面标定纹理
+    const disc=new T.CircleGeometry(6.65,96);
+    disc.rotateX(-Math.PI/2);
+    const top=mesh(g,disc,new T.MeshStandardMaterial({map:waferTexture(),metalness:.36,roughness:.58,polygonOffset:true,polygonOffsetFactor:1}));
+    top.position.y=y0+.004;
+    // 真实 3D 金属微浮雕标定结构（1 3D 单位 = 186.76 µm）
+    const s=6.8/1270;
+    const bar=(xUm,yUm,wUm,hUm,tall,mat='bright')=>{
+      const m=mesh(g,new T.BoxGeometry(wUm*s,tall,hUm*s),mat);
+      m.position.set(xUm*s,y0+tall*.5+.004,yUm*s);
+    };
+    const boxFrame=(hw,hh,t,tall,mat='steel')=>{
+      bar(0,-hh+t*.5,hw*2,t,tall,mat); bar(0,hh-t*.5,hw*2,t,tall,mat);
+      bar(-hw+t*.5,0,t,hh*2-t*2,tall,mat); bar(hw-t*.5,0,t,hh*2-t*2,tall,mat);
+    };
+    boxFrame(560,370,22,.055,'steel');
+    for(const sx of [-1,1])for(const sy of [-1,1]){
+      bar(sx*430,sy*298,160,52,.11,'bright');
+      bar(sx*468,sy*262,52,152,.11,'bright');
+      bar(sx*179,sy*124,48,26,.07,'steel');
+    }
+    for(const sx of [-1,1])for(let k=0;k<4;k++)bar(sx*(320+k*52),0,24,220,.085,'bright');
+    for(const sy of [-1,1]){
+      ring(g,44*s,68*s,y0+.004,y0+.095,'bright');
+      g.children.at(-1).position.z=sy*262*s;
+      const dot=mesh(g,new T.CylinderGeometry(16*s,16*s,.11,24),'gold');
+      dot.position.set(0,y0+.059,sy*262*s);
+    }
+    boxFrame(240,160,11,.045,'bright');
+    boxFrame(120,80,5.5,.035,'steel');
+    // 1000× 中心微球群（贴近视角下可清晰看到立体球体）
+    for(const [bx,by,br] of samplingOptics.waferBeads){
+      const sp=mesh(g,new T.SphereGeometry(br*s,14,10),'bright');
+      sp.position.set(bx*s,y0+br*s*.78,by*s);
+    }
+  }
+  const build={material,mesh,lathe,ring,loop,bolts};
+  return {lens,coil,highlightCoil,gun,scan,aberration,sampling,coils(){},build};
 })();
