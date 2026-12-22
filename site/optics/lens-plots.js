@@ -15,10 +15,16 @@ const lensPlots=(()=>{
     return {g,w,h,line,dot,text};
   }
   function graph(canvas,s,d,c){
-    const {w,h,line,dot,text}=surface(canvas);
+    const {g,w,h,line,dot,text}=surface(canvas);
     const axis=s.tab<=1;
     const z=axis?s.probe:E.zAt(s.tab>=4?s.sample:s.step);
     const X=v=>20+(w-40)*(v+14.5)/29;
+    if(s.tab===2&&s.tool!==3){
+      for(const [z0,z1,col,al] of [[-3.8,-.6,c.red,.1],[-.6,.6,c.green,.15],[.6,3.8,c.blue,.1]]){
+        g.fillStyle=col;g.globalAlpha=al;g.fillRect(X(z0),6,X(z1)-X(z0),h-24);
+      }
+      g.globalAlpha=1;
+    }
     const curves=s.tab===0?[d.loop.axis]:s.tab===1?d.comparison.map(m=>v=>m.model.field(0,0,v)[2]*1000*s.amps):
       d.beam.rays.map(ray=>v=>{
         const i=Math.round((v+14.5)/E.dz);
@@ -61,7 +67,7 @@ const lensPlots=(()=>{
     const scale=lim/top;
     line([[a-lim,b],[a+lim,b]],c.soft,1,[2,4]);
     line([[a,b-lim],[a,b+lim]],c.soft,1,[2,4]);
-    text(a+lim+3,b-6,'x',c.soft);text(a+9,b+lim+5,'y',c.soft);
+    text(a+lim+8,b+3,'x',c.soft);text(a,b+lim+10,'y',c.soft);
     if(s.tab===0){
       g.strokeStyle=c.gold;g.lineWidth=3;g.beginPath();g.arc(a,b,6.4*scale,0,2*Math.PI);g.stroke();
       dot(a+d.loop.A[0]*scale,b+d.loop.A[1]*scale,c.blue,5);dot(a+s.offset*scale,b,c.green,4);
@@ -77,6 +83,55 @@ const lensPlots=(()=>{
     }
     d.beam.rays.forEach((ray,i)=>show(ray,s.tab>=4?c.series[i]:c.gold,s.tab<4));
     if(s.tab===3)show(d.reverse.rays[0],c.blue,true);
+    if(s.tab===2&&s.tool>=1&&d.particle&&idx<d.beam.rays[0].count){
+      const x=a+d.beam.rays[0].pts[3*idx]*scale,y=b+d.beam.rays[0].pts[3*idx+1]*scale;
+      const dist=Math.hypot(x-a,y-b);
+      if(dist>2)line([[a,b],[x,y]],c.soft,1,[2,3]);
+      const rx=dist>1?(x-a)/dist:1,ry=dist>1?(y-b)/dist:0,px=-ry,py=rx;
+      const Fr=d.particle.F[1],Fphi=d.particle.F[2],vphi=d.particle.v[2];
+      const peak=Math.max(Math.hypot(Fr,Fphi),.12),maxL=Math.max(18,lim*.52);
+      const active=s.hoverPair??s.pair,filtering=s.tool===1&&!s.combine&&active<6;
+      const placed=[[a+lim+8,b+3],[a,b+lim+10]];
+      function vec(dx,dy,mag,col,label,bright){
+        const len=Math.max(13,maxL*Math.min(1,Math.sqrt(mag/peak)));
+        const ex=x+dx*len,ey=y+dy*len;
+        g.save();g.globalAlpha=bright?1:.38;g.strokeStyle=g.fillStyle=col;g.lineWidth=bright?2.3:1.5;
+        g.beginPath();g.moveTo(x,y);g.lineTo(ex,ey);g.stroke();
+        const l=6.5;g.beginPath();
+        g.moveTo(ex-l*(dx-dy*.5),ey-l*(dy+dx*.5));g.lineTo(ex,ey);
+        g.lineTo(ex-l*(dx+dy*.5),ey-l*(dy-dx*.5));g.stroke();
+        let lx=Math.max(26,Math.min(w-26,ex+dx*14)),ly=Math.max(12,Math.min(h-9,ey+dy*12));
+        for(let t=0;t<4&&placed.some(([ux,uy])=>Math.abs(lx-ux)<34&&Math.abs(ly-uy)<13);t++){
+          ly=Math.max(12,Math.min(h-9,ly+(dy<=0?-12:12)));
+        }
+        placed.push([lx,ly]);
+        g.font=(bright?'600 ':'')+'11px system-ui';
+        g.lineWidth=3;g.strokeStyle=c.bg;g.strokeText(label,lx,ly);g.fillText(label,lx,ly);
+        g.restore();
+      }
+      let tipP=null,tipR=null;
+      if(Math.abs(Fphi)>.003){
+        const sg=Math.sign(Fphi),braking=Math.abs(vphi)>1e-3&&Fphi*vphi<0;
+        const bright=!filtering||active===1||active===2;
+        const len=Math.max(13,maxL*Math.min(1,Math.sqrt(Math.abs(Fphi)/peak)));
+        tipP=[x+px*sg*len,y+py*sg*len];
+        vec(px*sg,py*sg,Math.abs(Fphi),braking?c.blue:c.red,braking?'Fφ 减旋':'Fφ 起旋',bright);
+      }
+      if(Math.abs(Fr)>.003){
+        const sg=Math.sign(Fr),bright=!filtering||active===4;
+        const len=Math.max(13,maxL*Math.min(1,Math.sqrt(Math.abs(Fr)/peak)));
+        tipR=[x+rx*sg*len,y+ry*sg*len];
+        vec(rx*sg,ry*sg,Math.abs(Fr),c.green,Fr<0?'Fr 聚焦':'Fr 离轴',bright);
+      }
+      if(tipP&&tipR&&s.ctxF){
+        const sum=[tipP[0]+tipR[0]-x,tipP[1]+tipR[1]-y];
+        g.save();g.globalAlpha=.42;
+        line([tipP,sum,tipR],c.red,1,[2,2]);
+        line([[x,y],sum],c.red,1.4,[3,2]);
+        g.restore();
+      }
+      dot(x,y,c.gold,3.5);
+    }
   }
   // 以束斑的二阶矩匹配高斯模糊。固定合成样品，便于比较细节。
   let texture;

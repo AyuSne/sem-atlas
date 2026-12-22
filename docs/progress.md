@@ -1,13 +1,13 @@
 # 当前进度与交接
 
 最近核对：2026-12-16
-开发分支 `feat/sem-lab-imaging`，起点 `76d975c`。维护范围和模块入口见 [知识库首页](README.md)。
+开发分支 `feat/sem-lab-imaging`（基线 `76d975c`，上一提交 `3cca554`；本轮磁透镜聚焦叉乘重构与八极六页消像散实验室改动已提交，并通过用户真机体验确认）。维护范围和模块入口见 [知识库首页](README.md)。
 
 ## 当前状态与下一步
 
-[独立实验室](../site/optics/index.html) 有七个页签。扫描偏转、鞍形磁场解剖和磁透镜实验室已通过本地分项验证，用户交互终验与真实 GPU 连续拖动性能仍待确认。
+[独立实验室](../site/optics/index.html) 有七个页签，三大线圈现已全部配备独立深度解剖实验室（磁透镜、鞍形、八极）。扫描偏转、鞍形磁场解剖、磁透镜实验室与八极消像散实验室均已通过本地分项验证，本轮磁透镜聚焦叉乘与八极六页消像散流程另获用户真机体验确认；真实 GPU 连续拖动性能仍待确认。
 
-**下一步** 在「电磁透镜 → 聚焦实验 → 引导学习」依次查看入口起旋、向内聚焦和出口减旋。对比同一位置的分量显示与关闭 Br 后重算的轨迹，确认箭头与文字是否能帮助理解右手叉乘。随后按 [验收约定](../ACCEPTANCE.md) 记录真实 GPU 帧间隔，补测线圈磁场、电子枪和像差页的完整交互。场景 B「二次电子成像」尚未启动。
+**下一步** 按 [验收约定](../ACCEPTANCE.md) 记录真实 GPU 帧间隔，补测线圈磁场、电子枪和像差页的完整交互。场景 B「二次电子成像」尚未启动。
 
 ## 2026-12-16 实现与验证
 
@@ -16,7 +16,15 @@
 - [六章、17 个步骤](../site/optics/lens-lessons.js#L7-L25)串联单匝与多匝、磁路、柱坐标、聚焦、条件对照和调焦。支持逐步或连续演示、六项叉乘、右手关节示意、向量合成、沿速度及随方位角观察、五组同步曲线。调焦支持束腰前后对照和隐藏提示挑战，可跳转至球差、色差和像散。
 - [磁路模型](../site/optics/lens-field.js)在 240 匝、2 A、间隙 2.4 mm、通孔 3.2 mm 下，裸线圈、仅磁轭、磁轭加极靴的中心场分别约 40.9、63.7、172.3 mT。装配滑块只移动零件，场计算对应装配完成的结构。
 - [轨迹与力分解](../site/optics/lens-experiment.js#L35-L85)用 12 组电流与电压验证六项之和与总力一致、磁力垂直于速度。另测场分量开关、正电荷、初始环向速度、极靴截获和挑战的 91 个样品高度。低电压强励磁时，撞击极靴的轨迹截止，束斑只统计通过的环。
+- **聚焦叉乘可视化重构（已本地实测 · 已获用户真机确认）**：在 [lens-lessons.js](../site/optics/lens-lessons.js)、[lens-lab.js](../site/optics/lens-lab.js)、[lens-lab.css](../site/optics/lens-lab.css)、[lens-scene.js](../site/optics/lens-scene.js)、[lens-vectors.js](../site/optics/lens-vectors.js) 与 [lens-plots.js](../site/optics/lens-plots.js) 中升级为「三步聚焦接力（1 入口起旋 / 2 中心聚焦 / 3 出口减旋）+ 三区进度色带 + 实时占比 3×2 叉乘矩阵（橙速度/青磁场配色、动态起旋/减旋/向轴收标签、①④恒零项虚线降权、悬停即时预览）+ 同屏总/分矢量分层叠显（默认同屏按真实矢量比例画出总速度/分速度、总磁场/分磁场、总受力/分力与虚线分解盒；点选或悬停某项时高亮该项并半透明保留其余总/分参照；提供「总/分速度 v / 总/分磁场 B / 总/分受力 F」三组独立叠显开关与「总受力全景」模式）+ 3D 平行零项错位分离 + 右下角 XY 俯视图叠加切向起旋/径向聚焦矢量与合力虚线框」，并修复弹窗连续关闭重开时延迟 `onclose` 取消首帧渲染的竞态。
+- **本地验证证据**：全部改动 JS `node --check` 通过；Node VM 断言核验 ±2 A / 0 A / 轴上 `r = 0` 下三区间划分、主导项方向与占比总和为 100%；`node scripts/build.mjs` 退出码 `0`；无头 Chrome 巡检入口/中心/出口/平行零项/总受力全景/关闭三组叠显/首尾合成/悬停预览/轴上切换/引导第 9–12 步，并复审多组深浅色与多视口（1440×900、1280×720、1024×768、390×844、320×700）截图，确认 0 报错、全视口 `overflowX = 0`、`sideScrollY = 0`、无裁剪。
 - 无头 Chrome 逐项切换 17 步，检查分析仪、拆装、切换视角和像差跳转。深浅色巡检覆盖 1440×900、1280×720、1024×768、390×844、320×700。抽检连续演示启停，完整自动播放仍待验收。
+
+### 八极消像散实验室（已本地实测 · 已获用户真机确认）
+
+- **新增核心文件（5）**：[oct-field.js](../site/optics/oct-field.js)（纯物理求解：任意 8 极叠加场与实时流线积分、五步磁场生成预设、四极/偶极/真八极三接线场与 RK4 独立出射束斑追踪、双四极倍角主轴、厚透镜+寄生像散双焦线模型）、[oct-scene.js](../site/optics/oct-scene.js)（Three.js 八极硬件+磨砂断电磁极+动态 N/S 极帽光环+2D 流向磁感线/右手绕组电流/外铁轭回磁/探针首尾相接/双色正交光锥与焦线标注，支持直接点击 3D 磁极切换极性）、[oct-plots.js](../site/optics/oct-plots.js)（孔径 `|B|` 零场热图、可拖动 `(IA, IB)` 倍角合成罗盘、下游束斑图与 17 抽头旋转各向异性 SEM 微球卷积渲染）、[oct-lab.js](../site/optics/oct-lab.js)（六页交互控制器与抖焦 Wobble 动画/盲调评分）、[oct-lab.css](../site/optics/oct-lab.css)；入口按钮 `#octDeep` 接入 [index.html](../site/optics/index.html)。
+- **物理断言与构建**：全部 4 个 JS 文件 `node --check` 通过；Node VM 验证「磁场生成」五步中单极 `8.12 mT` → 偶极 `16.23 mT`（2.00×）→ 两 N 对顶中心 `0.0000 mT` 且沿 45° 外挤 → 四叶草中心 `0.0000 mT` 且近轴 `|B(2r)|/|B(r)| = 1.97`；另验证四极/偶极/真八极受力与 $r^3$ 标度、双四极 $2\phi$ 旋转与 4 极锁定，以及双焦线（`f1 = 6.89 mm < zClc = 8.50 mm < f2 = 11.10 mm`）欠焦/过焦精确 `90.0°` 翻转与反相抵消归零；`node scripts/build.mjs` 退出码 `0`。
+- **无头 Chrome 巡检与逐图复审**：验证 `三大线圈 → 单台解剖 → 八极` 入口按钮（`asideScrollY = 0`）及 `#octLab` 全部 6 页（含磁场生成五步、圆心闭合、自定义点极与 1–5 页联动）与深浅色多视口（1440×900、1280×720、1024×768、390×844、320×700）；逐图复审并修复了独立束斑 `mT → T` 比例、17 抽头丝滑卷积、极帽首帧同步、断电磁极半透明磨砂材质与 8 极中圈补线；全部复拍通过，`errors = []`、全视口 `overflowX = 0`、`sideScrollY = 0`、无裁剪。
 
 ### 鞍形线圈与扫描偏转
 
@@ -70,4 +78,6 @@
 - **Three.js 图层渐显缓存**：[`stage.js`](../site/optics/stage.js#L213-L222) 的 `reveal()` 首次遍历材质时会缓存 `m.userData.fullOpacity ??= m.opacity`；若动态改材质透明度，须同步更新 `m.userData.fullOpacity` 并乘以 `group.userData.intensity ?? 1`。
 - **主题存储键已统一**：[`lab.js:55`](../site/optics/lab.js#L55) 与 [`lab.js:456`](../site/optics/lab.js#L456) 现均统一读写 `sem-lab.theme`。
 - **堆叠画布纵横比**：当 `#stage` 在窄宽桌面（如 `1024×768`）进入 `.coils-stacked` 使 `<canvas>` 高度小于 `#stage` 高度时，[`stage.js`](../site/optics/stage.js#L256-L260) 与 `resize()` 必须以 `cvs.clientHeight` 为准，否则 WebGL 会被纵向压扁（已修复）。
+- **弹窗异步 `onclose` 竞态**：原生 `<dialog>` 的 `close` 事件异步派发，关闭后立即重开（如切换深浅色后重开）时旧 `onclose` 会取消新弹窗的首帧 `requestAnimationFrame` 并断开 `ResizeObserver`；`onclose` 开头须加 `if (lab.open) return;`（已防护于 [lens-lab.js:440](../site/optics/lens-lab.js#L440) 与 [oct-lab.js:542-547](../site/optics/oct-lab.js#L542-L547)）。
+- **无光源 Three.js 场景材质与极帽同步**：`instruments.build` 材质基于 `MeshMatcapMaterial`，独立弹窗场景未挂灯光，自定义断电/暗化材质不可用 `MeshStandardMaterial`（会渲染纯黑），应使用半透明 `MeshBasicMaterial`；动态材质显隐（如 8 极 N/S 极帽）须在 `renderer.render()` 之前更新，避免滞后一帧。
 - **本地浏览器验证环境**：macOS + Node（内置 `fetch` 与 `WebSocket`，无 `playwright`/`puppeteer`/`ws`），Chrome 路径 `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`；沙箱内启动无头 Chrome 会受 `Crashpad` 目录权限阻断，必要时仅对单条校验命令放开权限，退出清理临时 profile 前略作延时。

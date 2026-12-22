@@ -4,7 +4,7 @@
   const structures=['裸线圈','仅加磁轭','磁轭＋极靴'];
   const L=lensLessons;
   const initial={...L.defaults,fluxPhase:0,tab:1,kind:2,amps:2,kv:15,gap:2.4,bore:3.2,turns:1,azimuth:0,offset:0,probe:0,
-    radius:.88,step:260,pair:0,sample:490,element:true,contributions:true,kit:true,lines:true,leak:true,arrows:false,
+    radius:.88,step:260,pair:0,hoverPair:null,sample:490,element:true,contributions:true,kit:true,lines:true,leak:true,arrows:false,
     closeUp:false,drift:false,challenge:false,yaw:.35,pitch:.32,zoom:1};
   const s={...initial};
   const lab=document.createElement('dialog');
@@ -54,7 +54,8 @@
     const drive=slider('amps','励磁电流',-3,3,.01,' A');
     const voltage=slider('kv','加速电压',5,30,1,' kV');
     const point=slider('probe','观察点 P · 高度',-14,14,.1,' mm')+slider('offset','观察点 P · 离轴',0,s.tab===0?5:12,.1,' mm');
-    const progress=slider('step','跟随电子',0,E.steps,1,' mm')+choices('move',['起点','后退','播放','前进','最近轴点']);
+    const stepSlider=slider('step','跟随电子',0,E.steps,1,' mm'),stepMoves=choices('move',['起点','后退','播放','前进','最近轴点']);
+    const progress=stepSlider+stepMoves;
     const sample=slider('sample','样品面高度',410,570,1,' mm');
     const invert='<div class="ll-options">'+btn('invert','反转电流')+btn('kit','显示绕组')+'</div>';
     let html='';
@@ -68,7 +69,7 @@
       '<div class="ll-options">'+btn('tour','沿轴巡游')+btn('followLine','追踪磁感线')+btn('parts','拆装与探针')+'</div>'+
       '<div class="ll-extras" hidden>'+slider('az','探针方位角',0,360,1,'°')+slider('flux','磁感线编号',0,4,1,'')+
       slider('assembly','拆开程度',0,100,1,'%')+choices('part',['整机','铜线','磁轭','极靴'])+'</div>';
-    if(s.tab===2)html=L.controls(s,btn,choices,slider,progress,drive,voltage);
+    if(s.tab===2)html=L.controls(s,btn,choices,slider,stepSlider,stepMoves,drive,voltage);
     if(s.tab===3)html=drive+voltage+slider('radius','平行入射半径',0,1.15,.01,' mm')+progress+invert;
     if(s.tab===4)html=drive+voltage+sample+'<div class="ll-options">'+btn('best','移到最小束斑')+btn('kit','显示绕组')+'</div>';
     if(s.tab===5)html=drive+(s.challenge?'':voltage+sample)+
@@ -94,16 +95,28 @@
     q('.ll-main>.ll-options').hidden=s.challenge;
   }
   function sync(){
+    const items=s.tab===2&&s.tool===1&&viewData?.particle?L.analyze(viewData.particle):null;
+    const zone=s.tab===2&&s.tool===1?L.zoneOf(E.zAt(s.step)):-1;
     for(const b of lab.querySelectorAll('button')){
       const k=b.dataset.act,n=+b.dataset.v;
       if(['kind','tab','pair','stage','cam','part','tool','chart'].includes(k))b.setAttribute('aria-pressed',s[k]===n&&!(k==='pair'&&s.combine));
-      if(k==='pair'&&n<6){
-        const v=viewData.particle.pairs[n].force;
-        const axis=[0,2,2,0,1,0][n],basis=viewData.particle.basis[axis];
-        const f=v.reduce((total,x,j)=>total+x*basis[j],0);
-        b.title=L.names[n]+' · '+f.toFixed(5)+' pN';
+      if(k==='pair'&&n<6&&items){
+        const it=items[n];
+        b.style.setProperty('--share',(it.share*100).toFixed(1)+'%');
+        b.dataset.dir=it.dir;
+        b.dataset.dominant=it.share>=.45&&it.mag>=1e-5?'true':'false';
+        const em=b.querySelector('em'),sm=b.querySelector('small');
+        if(em)em.textContent=it.tag;
+        if(sm)sm.textContent=it.sub;
+        b.title=it.name+' · '+it.tag+' · '+it.f.toFixed(4)+' pN'+(it.mag>=1e-5?' ('+it.pct+'%)':'');
         b.setAttribute('aria-label',b.title);
       }
+      if(k==='relay'){
+        const here=zone===n&&s.radius>0&&s.amps!==0;
+        b.dataset.here=String(here);
+        b.setAttribute('aria-pressed',here&&!s.combine&&(s.hoverPair??s.pair)===L.relaySteps[n][3]);
+      }
+      if(k==='axis')b.setAttribute('aria-pressed',!s.radius);
       if(k==='auto')b.textContent=auto?'暂停演示':'连续演示';
       if(k==='tempo')b.setAttribute('aria-pressed',s.rate===[.1,.5,1,2][n]);
       if(k==='part')b.disabled=n>s.kind+1;
@@ -194,6 +207,7 @@
     }
     if(s.tab===2){
       [html,caption,hint]=L.explain(s,d,row,explain);
+      if(s.tool>=1)inset='沿束俯视 · 切向起旋 / 径向收拢';
       if(s.tool===3)graph='同步分析 · '+L.metrics[s.chart].join(' / ');
     }
     if(s.tab===3){
@@ -312,7 +326,7 @@
     else if(tab===0||Math.abs(s.pitch)>1.2)view(0);
     if(tab===0)s.offset=Math.min(5,s.offset);
     if(tab>=2)s.kind=2;
-    if(tab===2){s.tool=1;s.pair=1;s.combine=false;s.stage=4;s.step=260;s.drift=false}
+    if(tab===2){s.tool=1;s.pair=1;s.hoverPair=null;s.combine=false;s.stage=4;s.step=260;s.drift=false}
     if(tab===3){s.step=310;s.tool=1}
     panel.scrollTop=lab.scrollTop=0;
     controls();
@@ -343,15 +357,24 @@
     if(act!=='tempo'&&(act!=='move'||n!==2))playing=false;
     if(act==='tab'){s.lesson=-1;choose(n)}
     else if(act==='tool'){
-      s.tool=n;s.cam=0;s.closeUp=n===1;s.drift=false;s.pair=n===2?6:1;s.combine=false;s.stage=4;
+      s.tool=n;s.cam=0;s.closeUp=n===1;s.drift=false;s.pair=n===2?6:1;s.hoverPair=null;s.combine=false;s.stage=4;
       if(!n)view(0);controls();
+    }
+    else if(act==='relay'){
+      const [,,step,pair]=L.relaySteps[n];
+      s.radius=s.radius||.88;s.step=step;s.pair=pair;s.hoverPair=null;s.combine=false;s.drift=false;s.closeUp=true;s.stage=4;
+    }
+    else if(act==='axis'){
+      s.hoverPair=null;s.combine=false;s.drift=false;s.stage=4;
+      if(s.radius){s.radius=0;s.step=260;s.pair=6}
+      else{s.radius=.88;s.step=260;s.pair=1}
     }
     else if(act==='motionPreset'){
       [s.vz,s.vr,s.vt]=L.presets[n];s.step=0;playing=!motion.matches;
     }
     else if(act==='normal')Object.assign(s,L.baseline);
     else if(act==='cam'){s.cam=s.cam===n?0:n;s.closeUp=true}
-    else if(act==='pair'){s.pair=n;s.combine=false;s.stage=4}
+    else if(act==='pair'){s.pair=n;s.hoverPair=null;s.combine=false;s.stage=4}
     else if(act==='stage'){s.stage=n;s.combine=false}
     else if(act==='reveal'){s.combine=false;s.stage=motion.matches?4:0;reveal=motion.matches?0:performance.now()}
     else if(act==='tempo')s.rate=[.1,.5,1,2][n];
@@ -393,6 +416,19 @@
     else s[act]=n;
     request();
   };
+  lab.onpointerover=e=>{
+    if(e.pointerType==='touch'||s.tab!==2||s.tool!==1||s.combine)return;
+    const cell=e.target.closest('.ll-cell[data-act="pair"]');
+    if(!cell)return;
+    const n=+cell.dataset.v;
+    if(s.hoverPair!==n){s.hoverPair=n;request(true)}
+  };
+  lab.onpointerout=e=>{
+    if(s.hoverPair===null)return;
+    const from=e.target.closest('.ll-cell[data-act="pair"]');
+    const to=e.relatedTarget?.closest?.('.ll-cell[data-act="pair"]');
+    if(from&&from!==to&&!to){s.hoverPair=null;request(true)}
+  };
   lab.oninput=e=>{
     const k=e.target.dataset.var;if(!k)return;
     s[k]=+e.target.value;travel=0;auto=false;if(k==="assembly")s.kit=true;
@@ -401,7 +437,7 @@
     request();
   };
   const resize=new ResizeObserver(()=>request());
-  lab.onclose=()=>{playing=false;auto=false;travel=reveal=0;turn=null;cancelAnimationFrame(frame);frame=0;resize.disconnect()};
+  lab.onclose=()=>{if(lab.open)return;playing=false;auto=false;travel=reveal=0;turn=null;cancelAnimationFrame(frame);frame=0;s.hoverPair=null;resize.disconnect()};
   function open(tab){
     const css=getComputedStyle(document.body),color=k=>css.getPropertyValue('--'+k).trim();
     const gold=color('beam'),green=color('field'),blue=state.light?'#215bb7':'#86baff',red=state.light?'#bc264d':'#ff829a';
@@ -415,7 +451,8 @@
       q('.ll-extras').hidden=false;lab.classList.add('ll-expanded');
       q('[data-act=parts]').setAttribute('aria-expanded','true');request();
     });
-    resize.observe(host);resize.observe(panel);request();
+    resize.observe(host);resize.observe(panel);
+    viewData=compute();sync();describe(viewData);request(true);
   }
   document.getElementById('solDeep').onclick=()=>open(1);
   document.getElementById('lensDeep').onclick=()=>open(2);
