@@ -1,0 +1,408 @@
+/* 三大线圈场景样式：沿用 SEM Lab 棚灯舞台与悬浮 2D 卡片视觉体系 */
+body:not([data-mode=coils]) .only-coils{display:none!important}
+body[data-mode=coils]:not([data-coils-act=trio]) .coils-only-trio{display:none!important}
+body[data-mode=coils]:not([data-coils-act=solo]) .coils-only-solo{display:none!important}
+body[data-mode=coils]:not([data-coils-act=stack]) .coils-only-stack{display:none!important}
+body[data-mode=coils][data-coils-act=stack] .coils-hide-stack{display:none!important}
+body[data-mode=coils]:not([data-coils-coil=solenoid]) .coils-is-sol{display:none!important}
+body[data-mode=coils]:not([data-coils-coil=saddle]) .coils-is-sad{display:none!important}
+body[data-mode=coils]:not([data-coils-coil=octupole]) .coils-is-oct{display:none!important}
+
+body[data-mode=coils] :is(.layers,.measure,#gestureHint){display:none!important}
+
+body[data-mode=coils]{--coils-warn:#ff8459;--coils-copper:#f2924c}
+body[data-mode=coils].light{--coils-warn:#c4421a;--coils-copper:#b85312}
+
+body[data-mode=coils] .heading{
+ top:clamp(14px,2vh,22px);
+ left:calc(var(--pad) + 4px);
+ gap:2px;
+ z-index:2;
+ text-shadow:0 1px 10px var(--ink),0 0 2px var(--ink);
+}
+body[data-mode=coils] #title{font-size:clamp(22px,1.9vw,32px);line-height:1.22}
+body[data-mode=coils] #subtitle{font-size:12.5px}
+body[data-mode=coils] .views{
+ top:clamp(14px,2vh,22px);
+ right:calc(100% - 2 * var(--coils-center) + 12px);
+}
+body[data-mode=coils] #stage.coils-stacked .views{right:14px}
+body[data-mode=coils][data-coils-act=trio] .views{right:var(--pad)}
+body[data-mode=coils] .dock{left:var(--coils-center);gap:8px;bottom:clamp(12px,2vh,22px)}
+body[data-mode=coils][data-coils-act=trio] .dock{left:50%}
+body[data-mode=coils] #axes{bottom:clamp(14px,2vh,22px);left:clamp(12px,1.5vw,22px)}
+body[data-mode=coils] #stage.coils-stacked #axes{display:none}
+
+/* 第一幕「三台同框」底部浮签（点任意一台钻入单台解剖） */
+#coilsTrioBar{
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:clamp(74px,10.5vh,98px);
+ height:0;
+ pointer-events:none;
+ z-index:2;
+}
+#coilsTrioBar button{
+ position:absolute;
+ bottom:0;
+ transform:translateX(-50%);
+ pointer-events:auto;
+ flex-direction:column;
+ align-items:center;
+ gap:2px;
+ padding:6px 12px 7px;
+ border-radius:11px;
+ border:1px solid var(--line2);
+ background:color-mix(in srgb,var(--top) 90%,transparent);
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+ color:var(--text);
+ box-shadow:0 4px 16px rgba(0,0,0,.18);
+}
+#coilsTrioBar button strong{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+#coilsTrioBar button strong em{font-size:10.5px;font-weight:500;color:var(--accent);background:var(--tint);padding:1px 5px;border-radius:4px}
+#coilsTrioBar button small{font:10.5px/1.25 var(--mono);color:var(--sub)}
+#coilsTrioBar button:hover{border-color:var(--accent);transform:translateX(-50%) translateY(-2px)}
+#coilsTrioBar.docked{
+ position:static;
+ height:auto;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:6px;
+ padding:6px 10px 8px;
+ pointer-events:auto;
+}
+#coilsTrioBar.docked button{position:static;transform:none;padding:6px 6px}
+#coilsTrioBar.docked button:hover{transform:none}
+#coilsTrioBar.docked button small{white-space:normal;text-align:center}
+
+/* 第二幕与第三幕右侧悬浮 2D 卡片列 */
+#coilsHud{
+ position:absolute;
+ right:14px;
+ top:50%;
+ transform:translateY(-50%);
+ width:var(--coils-hud-w);
+ display:grid;
+ gap:9px;
+ z-index:2;
+ max-height:calc(100% - 20px);
+}
+.coils-card{
+ background:color-mix(in srgb,var(--top) 92%,transparent);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+ border:1px solid var(--line2);
+ border-radius:14px;
+ padding:8px 10px 9px;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+}
+.coils-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:6px;
+ margin-bottom:6px;
+}
+.coils-head strong{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap}
+.coils-tag{
+ font:10.5px/1.2 var(--mono);
+ color:var(--accent);
+ background:var(--tint);
+ padding:2px 6px;
+ border-radius:5px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ max-width:56%;
+}
+.coils-mini-seg{
+ display:inline-flex;
+ gap:2px;
+ padding:2px;
+ border-radius:7px;
+ background:var(--ink);
+ border:1px solid var(--line);
+}
+.coils-mini-seg button{
+ font-size:11px;
+ height:22px;
+ padding:0 7px;
+ border-radius:5px;
+ color:var(--sub);
+}
+.coils-mini-seg button[aria-pressed=true]{background:var(--tint);color:var(--accent);font-weight:600}
+
+#coilsSliceCanvas{display:block;width:100%;height:clamp(168px,25.5vh,232px);border-radius:7px}
+#coilsWaveCanvas{display:block;width:100%;height:clamp(108px,15.5vh,144px);border-radius:7px}
+#coilsStackCanvas{display:block;width:100%;height:clamp(192px,30vh,268px);border-radius:7px}
+
+.coils-legend{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:4px;
+ margin-top:5px;
+ font-size:10.5px;
+ color:var(--sub);
+}
+.coils-cap{
+ margin-top:4px;
+ font-size:11px;
+ line-height:1.42;
+ color:var(--text);
+}
+.coils-slice-ctrl{
+ margin-top:6px;
+ padding-top:6px;
+ border-top:1px solid var(--line);
+ display:grid;
+ gap:4px;
+}
+.coils-slice-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:6px;
+ font-size:11px;
+ color:var(--sub);
+}
+.coils-slice-top output{font:600 11px var(--mono);color:var(--accent)}
+#coilsSliceZ{margin:0;height:20px}
+.coils-slice-stops{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.coils-slice-stops button{
+ height:23px;
+ font-size:11px;
+ border:1px solid var(--line);
+ border-radius:6px;
+ color:var(--sub);
+}
+.coils-slice-stops button:hover{color:var(--accent);border-color:var(--accent)}
+.coils-wave-note{
+ margin-top:5px;
+ font-size:11px;
+ line-height:1.42;
+ color:var(--sub);
+}
+#coilsChallengeNext{
+ margin-top:6px;
+ height:28px;
+ border:1px solid var(--line2);
+ border-radius:7px;
+ font-size:11.5px;
+ color:var(--accent);
+ background:var(--tint);
+}
+
+/* 右侧参数面板：紧凑零滚动排版 */
+body[data-mode=coils] aside{
+ --space:clamp(10px,1.45vh,16px);
+ margin-top:clamp(10px,2.2vh,22px);
+ max-height:calc(100% - clamp(20px,4.4vh,44px));
+}
+body[data-mode=coils] aside section{padding:clamp(11px,1.5vh,16px) var(--panelPad)}
+body[data-mode=coils] .section-head{margin-bottom:8px}
+body[data-mode=coils] .control+.control{margin-top:8px}
+body[data-mode=coils] .control label{font-size:13px}
+body[data-mode=coils] .control output{font-size:13.5px}
+body[data-mode=coils] .control input{margin-top:2px;height:20px}
+body[data-mode=coils] .control .bounds{display:none}
+body[data-mode=coils] #ranges{margin-top:6px}
+body[data-mode=coils] .coil-mode{margin-bottom:8px}
+body[data-mode=coils] .coil-mode button{min-height:30px;font-size:12.5px}
+
+.coils-field{margin-top:7px}
+.coils-field-label{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:12px;
+ color:var(--sub);
+ margin-bottom:4px;
+}
+.coils-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.coils-pills.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.coils-pills button{
+ min-height:29px;
+ font-size:12px;
+ border:1px solid var(--line2);
+ border-radius:7px;
+ color:var(--sub);
+ padding:0 5px;
+}
+.coils-pills button[aria-pressed=true]{
+ background:var(--tint);
+ border-color:var(--accent);
+ color:var(--accent);
+ font-weight:600;
+}
+
+.coils-actions{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px;
+ margin-top:8px;
+}
+.coils-actions.one{grid-template-columns:1fr}
+.coils-act-btn{
+ min-height:32px;
+ padding:0 8px;
+ font-size:12px;
+ border:1px solid var(--line2);
+ border-radius:8px;
+ color:var(--text);
+ gap:5px;
+}
+.coils-act-btn[aria-pressed=true]{
+ background:var(--tint);
+ border-color:var(--accent);
+ color:var(--accent);
+ font-weight:600;
+}
+.coils-act-btn.warn[aria-pressed=true]{
+ background:color-mix(in srgb,var(--coils-warn) 18%,transparent);
+ border-color:var(--coils-warn);
+ color:var(--coils-warn);
+}
+
+.coils-toggles{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px;
+ margin-top:7px;
+}
+.coils-toggles button{
+ min-height:30px;
+ font-size:12px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ color:var(--sub);
+ gap:5px;
+ justify-content:center;
+}
+.coils-toggles button svg{width:14px;height:14px}
+.coils-toggles button[aria-pressed=true]{
+ background:var(--tint);
+ border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+ color:var(--text);
+}
+
+/* 第一幕速览可点三行 */
+#coilsCompareRows{display:grid;gap:6px;margin-top:8px}
+#coilsCompareRows button{
+ width:100%;
+ justify-content:space-between;
+ padding:7px 9px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:color-mix(in srgb,var(--ink) 55%,transparent);
+ text-align:left;
+}
+#coilsCompareRows button:hover{border-color:var(--accent);background:var(--tint)}
+#coilsCompareRows strong{font-size:12.5px;color:var(--text);display:block}
+#coilsCompareRows span{font-size:11px;color:var(--sub);display:block}
+#coilsCompareRows em{font-size:11px;color:var(--accent);font-weight:600}
+
+/* 第二幕读数 */
+#coilsReadings .row{font-size:12.5px;color:var(--sub);padding:2px 0}
+#coilsReadings .row strong{font:600 12.5px var(--mono);color:var(--text)}
+#coilsReadNote,#coilsStackDiag{
+ margin-top:7px;
+ padding:7px 9px;
+ border-radius:9px;
+ background:color-mix(in srgb,var(--ink) 60%,transparent);
+ border:1px solid var(--line);
+ font-size:11.5px;
+ line-height:1.5;
+ color:var(--sub);
+}
+
+/* 第三幕三段串联大开关 */
+.coils-stack-list{display:grid;gap:6px;margin-top:6px}
+.coils-stack-sw{
+ width:100%;
+ justify-content:space-between;
+ padding:7px 10px;
+ border:1px solid var(--line2);
+ border-radius:10px;
+ color:var(--text);
+ text-align:left;
+}
+.coils-stack-sw strong{display:block;font-size:12.5px;font-weight:600}
+.coils-stack-sw small{display:block;font-size:11px;color:var(--sub)}
+.coils-stack-sw .pill{
+ width:34px;height:19px;padding:2.5px;border-radius:20px;background:var(--off);flex:none;
+ transition:background var(--quick);
+}
+.coils-stack-sw .pill:before{
+ content:"";display:block;width:14px;height:14px;border-radius:50%;background:#fff;
+ transition:transform 210ms var(--ease);
+}
+.coils-stack-sw[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--tint) 55%,transparent)}
+.coils-stack-sw[aria-pressed=true] .pill{background:var(--accent)}
+.coils-stack-sw[aria-pressed=true] .pill:before{transform:translateX(15px);background:var(--puck)}
+#coilsStackStepBtn{margin-top:8px;height:33px;width:100%;border:1px solid var(--line2);border-radius:8px;font-size:12.5px;color:var(--accent);background:var(--tint)}
+
+/* 窄屏与低高度桌面零滚动/零裁切适配 */
+@media(min-width:761px) and (max-height:780px){
+ body[data-mode=coils] aside{--space:8px;margin-top:8px;max-height:calc(100% - 16px)}
+ body[data-mode=coils] aside section{padding:9px var(--panelPad)}
+ body[data-mode=coils] .section-head{margin-bottom:5px}
+ body[data-mode=coils] .coil-mode{margin-bottom:6px;padding:3px}
+ body[data-mode=coils] .coil-mode button{min-height:26px;font-size:12px}
+ body[data-mode=coils] .coils-actions{margin-top:6px;gap:4px}
+ body[data-mode=coils] .coils-act-btn{min-height:28px;font-size:11.5px}
+ body[data-mode=coils] .coils-field{margin-top:5px}
+ body[data-mode=coils] .coils-field-label{margin-bottom:3px;font-size:11.5px}
+ body[data-mode=coils] .coils-pills button{min-height:26px;font-size:11.5px}
+ body[data-mode=coils] .coils-toggles{margin-top:5px;gap:4px}
+ body[data-mode=coils] .coils-toggles button{min-height:26px;font-size:11.5px}
+ body[data-mode=coils] #coilsReadNote,body[data-mode=coils] #coilsStackDiag{margin-top:5px;padding:5px 8px;font-size:11px;line-height:1.42}
+ #coilsSliceCanvas{height:152px}
+ #coilsWaveCanvas{height:98px}
+ .coils-card{padding:7px 9px}
+}
+@media(max-width:1180px){
+ body[data-mode=coils] aside{--space:9px}
+}
+#stage.coils-stacked{display:flex;flex-direction:column}
+#stage.coils-stacked>canvas{height:clamp(240px,38vh,330px);flex:none}
+#stage.coils-stacked #notes{display:none}
+#stage.coils-stacked #coilsHud{
+ position:static;
+ transform:none;
+ width:auto;
+ max-height:none;
+ padding:4px 12px 6px;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+#stage.coils-stacked #coilsSliceCanvas{height:142px}
+#stage.coils-stacked #coilsWaveCanvas{height:112px}
+#stage.coils-stacked .coils-card{padding:6px 8px 7px}
+#stage.coils-stacked .coils-legend{margin-top:3px}
+#stage.coils-stacked .coils-cap{margin-top:2px;font-size:10.5px}
+#stage.coils-stacked .coils-slice-ctrl{margin-top:4px;padding-top:4px;gap:3px}
+#stage.coils-stacked .coils-slice-stops button{height:21px;font-size:10.5px}
+#stage.coils-stacked .dock{position:static;transform:none;margin:0 auto 6px}
+
+@media(max-width:760px){
+ body[data-mode=coils] #stage{height:auto;overflow:visible}
+ body[data-mode=coils] #stage>canvas{margin-top:52px;height:clamp(280px,44svh,380px)}
+ body[data-mode=coils] #notes{display:none}
+ body[data-mode=coils] aside{margin:0 12px 16px}
+ body[data-mode=coils] .heading{top:10px;left:14px}
+ body[data-mode=coils] #title{font-size:19px}
+ body[data-mode=coils] .views{top:10px;right:12px}
+ #stage.coils-stacked #coilsHud{grid-template-columns:1fr}
+ #stage.coils-stacked #coilsSliceCanvas{height:184px}
+ #stage.coils-stacked #coilsWaveCanvas{height:120px}
+ #coilsStackCanvas{height:210px}
+ /* 移动端 7 顶栏标签横向优雅滚动，零溢出 */
+ nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 8px;gap:6px}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:none;padding:0 6px}
+}

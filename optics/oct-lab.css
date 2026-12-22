@@ -1,0 +1,90 @@
+#octDeep{grid-column:1/-1;color:var(--accent);background:var(--tint);border-color:var(--accent);font-weight:600}
+#octLab{width:min(1550px,98vw);height:min(1000px,97dvh);max-width:none;max-height:none;overflow:hidden;background:var(--ink);
+  --force:#ff829a;--force-tint:rgba(255,130,154,.16);--south:#86baff;--south-tint:rgba(134,186,255,.16)}
+body.light #octLab{--force:#bc264d;--force-tint:rgba(188,38,77,.12);--south:#215bb7;--south-tint:rgba(33,91,183,.12)}
+#octLab[open]{display:flex;flex-direction:column}
+#octLab .oc-head,#octLab .oc-tabs,#octLab .oc-tools,#octLab .oc-viewbar,#octLab .oc-grp{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#octLab .oc-head{justify-content:space-between;background:var(--top);padding:10px 16px;border-bottom:1px solid var(--line)}
+#octLab .oc-head>strong{font-size:16px}
+#octLab button{min-height:30px;padding:4px 9px;font-size:12.5px;border:1px solid var(--line2);background:var(--panel);color:var(--text)}
+#octLab button:hover,#octLab button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#octLab button[aria-pressed=true],#octLab .oc-accent{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+#octLab .oc-warn[aria-pressed=true]{background:var(--force-tint);border-color:var(--force);color:var(--force)}
+#octLab button:disabled,#octLab label:has(input:disabled){opacity:.48;cursor:default}
+#octLab .oc-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28.5vw,425px);grid-template-rows:minmax(0,1fr);flex:1;min-height:0}
+#octLab .oc-main{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px;gap:8px;background:radial-gradient(ellipse at center,var(--canvas),var(--ink))}
+#octLab .oc-viewbar{justify-content:center}
+#octLab .oc-stage{position:relative;flex:1;min-height:150px;background:radial-gradient(var(--dot) 1px,transparent 1px) center/22px 22px}
+#octLab .oc-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;border-radius:12px}
+#octLab .oc-stage canvas:active{cursor:grabbing}
+#octLab .oc-bottom{display:flex;gap:10px;align-items:stretch}
+#octLab .oc-explain,#octLab .oc-inset,#octLab .oc-compass-box{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#octLab .oc-explain{flex:1;align-content:center;line-height:1.65;font-size:13px}
+#octLab .oc-explain strong{color:var(--accent);font-size:15px}
+#octLab .oc-explain p{margin:4px 0}
+#octLab small,#octLab .oc-note{font-size:11.5px;color:var(--sub);line-height:1.55}
+#octLab .oc-inset{width:30%;min-width:185px;display:flex;flex-direction:column;gap:5px}
+#octLab .oc-inset b,#octLab .oc-compass-box b,#octLab .oc-lbl{font-size:11.5px;color:var(--sub);font-weight:550}
+#octLab .oc-inset canvas{width:100%;height:clamp(108px,15vh,160px);display:block;border-radius:8px;object-fit:contain}
+#octLab .oc-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#octLab .oc-trio-card{flex-direction:column;align-items:stretch;gap:4px;padding:7px 9px;border-radius:11px;text-align:left;white-space:normal}
+#octLab .oc-trio-card b{font-size:11.5px;color:var(--text)}
+#octLab .oc-trio-card[aria-pressed=true] b{color:var(--accent)}
+#octLab .oc-trio-pair{display:grid;grid-template-columns:1.35fr 1fr;gap:5px;align-items:center}
+#octLab .oc-t-sem,#octLab .oc-t-spot{width:100%;height:clamp(62px,9.5vh,92px);display:block;border-radius:6px;background:var(--ink)}
+#octLab .oc-trio-card small{font:10.5px var(--mono);color:var(--sub)}
+#octLab .oc-blind-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0}
+#octLab .oc-blind-head{display:flex;align-items:center;justify-content:space-between;width:min(100%,580px);font-size:13px}
+#octLab .oc-wobble-tag{font:12px var(--mono);color:var(--accent)}
+#octLab .oc-blind-sem{width:min(100%,580px);aspect-ratio:280/188;border-radius:12px;border:1px solid var(--line2);display:block}
+#octLab .oc-side{background:var(--panel);border-left:1px solid var(--line);padding:13px 15px;overflow:auto;display:flex;flex-direction:column;gap:9px;font-size:13px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+#octLab .oc-controls{display:grid;gap:8px}
+#octLab .oc-grp button{flex:auto}
+#octLab .oc-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#octLab .oc-grid2 button{white-space:normal;line-height:1.25;padding:5px 6px;font-size:11.5px}
+#octLab .oc-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#octLab .oc-steps button:last-child{grid-column:1/-1}
+#octLab .oc-steps button{justify-content:flex-start;padding:4px 8px;font-size:12px}
+#octLab .oc-poles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#octLab .oc-pole{font:600 11.5px var(--mono);padding:4px 3px!important;min-height:27px!important}
+#octLab .oc-pole[data-pol="0"]{opacity:.58;border-style:dashed}
+#octLab .oc-pole[data-pol="N"]{background:var(--force-tint);border-color:var(--force);color:var(--force)}
+#octLab .oc-pole[data-pol="S"]{background:var(--south-tint);border-color:var(--south);color:var(--south)}
+#octLab label span,#octLab .oc-read>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#octLab output{color:var(--accent);font:12.5px var(--mono)}
+#octLab input{margin:0;height:20px}
+#octLab .oc-compass-box{background:var(--top);padding:8px 10px;display:grid;gap:5px}
+#octLab .oc-compass-box canvas{width:100%;height:clamp(155px,22vh,215px);display:block;cursor:crosshair;touch-action:none}
+#octLab .oc-read{border-top:1px solid var(--line);padding-top:7px;line-height:1.75}
+#octLab .oc-read strong{font:12.5px var(--mono)}
+#octLab .oc-result{padding:7px 9px;border-radius:8px;border:1px solid var(--force);background:var(--force-tint);color:var(--force);font-size:12px;line-height:1.45}
+#octLab .oc-result.ok{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+@media(min-width:801px) and (max-height:800px){
+ #octLab .oc-head{padding:7px 12px}
+ #octLab .oc-main{padding:8px;gap:6px}
+ #octLab .oc-side{padding:9px 12px;gap:6px}
+ #octLab .oc-controls{gap:5px}
+ #octLab button{min-height:26px;padding:3px 7px;font-size:12px}
+ #octLab .oc-compass-box{padding:6px 8px}
+ #octLab .oc-compass-box canvas{height:142px}
+ #octLab .oc-read{padding-top:5px;line-height:1.5}
+ #octLab .oc-explain{padding:8px 11px;font-size:12.5px;line-height:1.5}
+ #octLab .oc-inset{padding:8px 10px}
+ #octLab .oc-inset canvas{height:94px}
+ #octLab .oc-t-sem,#octLab .oc-t-spot{height:58px}
+}
+@media(max-width:1060px){
+ #octLab .oc-head{flex-wrap:wrap}
+ #octLab .oc-tabs{order:3;width:100%;justify-content:center}
+}
+@media(max-width:800px),(max-height:560px){
+ #octLab{width:100%;height:100dvh;border:0;border-radius:0;overflow:auto}
+ #octLab .oc-body{display:block;flex:none}
+ #octLab .oc-side{overflow:visible;border:0;border-top:1px solid var(--line)}
+ #octLab .oc-stage{height:clamp(250px,38dvh,380px);flex:none}
+ #octLab .oc-bottom{display:grid;grid-template-columns:1fr}
+ #octLab .oc-inset{width:100%}
+ #octLab .oc-trio{grid-template-columns:1fr}
+ #octLab .oc-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+ #octLab button{min-height:34px}
+}

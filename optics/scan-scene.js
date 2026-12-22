@@ -2,7 +2,8 @@
 
 // 每帧更新原有顶点缓冲。物理 (x,y,z) 对应场景 (x,−z,y)。
 function createScanScene({field,beam,solid},state){
-  const T=THREE,{intervals,sample,entrance,rows,steps}=scanOptics;
+  const T=THREE,{intervals,sample,entrance,rows}=scanOptics;
+  const steps=scanTiming.pathSteps;
   const light=state.light,green=light?0x007d71:0x4eebd4;
   function segments(group,count,color,opacity){
     const geo=new T.BufferGeometry();
@@ -13,6 +14,17 @@ function createScanScene({field,beam,solid},state){
     group.add(lines);
     return {coords,finish(n){coords.needsUpdate=true;geo.setDrawRange(0,n)}};
   }
+  const stripes=new T.Group();
+  const width=scanTiming.stripeWidth;
+  for(let i=-6;i<=6;i++){
+    const strip=new T.Mesh(new T.PlaneGeometry(width,6.6),new T.MeshBasicMaterial({
+      color:scanTiming.signal(i*width)>.5?0x708595:0x243647,side:T.DoubleSide
+    }));
+    strip.rotation.x=-Math.PI/2;
+    strip.position.set(i*width,-sample+.009,0);
+    stripes.add(strip);
+  }
+  solid.add(stripes);
   const dashes=2*(sample-entrance);
   const axis=segments(beam,dashes,light?0x3e536a:0xe4edf9,.52);
   for(let i=0;i<dashes;i++){
@@ -36,6 +48,7 @@ function createScanScene({field,beam,solid},state){
   beam.add(halo);
   function showPath(frame,pp){
     const {ray,spot,samplePaths,back,row,progress}=frame;
+    stripes.visible=!state.manual;
     const radius=Math.max(.056,1.18/pp);
     for(let i=0;i<=intervals;i++)for(let j=0;j<=10;j++){
       const t=j*Math.PI/5;

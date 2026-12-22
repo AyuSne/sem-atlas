@@ -1,0 +1,92 @@
+#saddleOpen{background:var(--tint);color:var(--accent);border-color:var(--accent);font-weight:600}
+#saddleLab{width:min(1540px,98vw);height:min(990px,97dvh);max-width:none;max-height:none;overflow:hidden;--sky:#86b8ff;--rose:#ff8295}
+.light #saddleLab{--sky:#215db2;--rose:#bd3051}
+#saddleLab[open]{display:flex;flex-direction:column}
+#saddleLab .sd-head,#saddleLab .sd-strip,#saddleLab .sd-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#saddleLab .sd-head{padding:12px 18px;border-bottom:1px solid var(--line);justify-content:space-between}
+#saddleLab strong{font-size:16px}
+#saddleLab button,#saddleLab select{border:1px solid var(--line2);padding:6px 10px;border-radius:8px;font-size:13px;min-height:32px}
+#saddleLab select{background:var(--panel);color:var(--text);font:inherit;max-width:100%}
+#saddleLab button:hover{border-color:var(--accent)}
+#saddleLab button[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+#saddleLab .sd-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,29vw,416px);min-height:0;flex:1}
+#saddleLab .sd-left{min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at center,var(--canvas),var(--ink));padding:14px}
+#saddleLab .sd-bar{justify-content:center}
+#saddleLab .sd-stage{position:relative;flex:1;min-height:180px;background:radial-gradient(var(--dot) 1px,transparent 1px) 50% 50%/22px 22px}
+#saddleLab .sd-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#saddleLab .sd-stage canvas:active{cursor:grabbing}
+#saddleLab .sd-panel{overflow:auto;padding:16px;border-left:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line2) transparent;font-size:13px}
+#saddleLab .sd-panel>div,#saddleLab details{display:grid;gap:10px}
+#saddleLab details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+#saddleLab summary{font-weight:600;cursor:pointer}
+#saddleLab label{display:block}
+#saddleLab .sd-name{display:flex;justify-content:space-between;gap:4px;align-items:center}
+#saddleLab output{color:var(--accent);font-family:var(--mono)}
+#saddleLab input{margin:0}
+#saddleLab .sd-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#saddleLab .sd-grid button{justify-content:flex-start}
+#saddleLab .sd-caption{padding:12px 15px;border:1px solid var(--line);background:var(--panel);border-radius:13px;line-height:1.65}
+#saddleLab .sd-note{color:var(--sub);font-size:12px;line-height:1.6}
+#saddleLab .sd-math{color:var(--accent);font:600 15px/1.6 var(--mono);margin-bottom:3px}
+#saddleLab .sd-plot{width:100%;display:block;height:152px}
+#saddleLab table{border-collapse:collapse;text-align:right;width:100%;font:12px/1.8 var(--mono)}
+#saddleLab th{color:var(--sub);font-weight:500}
+#saddleLab td:first-child,#saddleLab th:first-child{text-align:left}
+#saddleLab tr:last-child{color:var(--accent);border-top:1px solid var(--line)}
+#saddleLab .sd-line{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#saddleLab .sd-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#saddleLab .sd-tools button{flex:auto}
+#saddleLab .sd-read{border-block:1px solid var(--line);padding:8px 0;display:grid;gap:5px}
+#saddleLab .sd-plot-title{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+@media(max-height:800px){
+ #saddleLab .sd-panel{padding:10px 14px}
+ #saddleLab .sd-panel>div{gap:6px}
+ #saddleLab .sd-plot{height:118px}
+ #saddleLab .sd-head{padding:8px 12px}
+}
+@media(max-width:970px){
+ #saddleLab .sd-head{padding:8px}
+ #saddleLab .sd-head strong{font-size:14px}
+ #saddleLab button{font-size:12px;padding:5px 7px}
+ #saddleLab .sd-left{padding:8px}
+}
+@media(max-width:760px),(max-height:510px){
+ #saddleLab{width:100%;height:100dvh;border:0;border-radius:0;overflow:auto}
+ #saddleLab .sd-body{display:block;flex:none}
+ #saddleLab .sd-panel{overflow:visible;border:0}
+ #saddleLab .sd-stage{height:clamp(242px,38dvh,420px);flex:none}
+ #saddleLab .sd-strip{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+ #saddleLab .sd-strip button{padding:5px 1px}
+ #saddleLab .sd-head{position:sticky;top:0;z-index:2;background:var(--panel)}
+ #saddleLab .sd-caption{font-size:13px;padding:8px}
+ #saddleLab .sd-plot{height:155px}
+ #saddleLab .sd-bar{gap:3px}
+}
+#saddleLab .sd-footer{display:flex;align-items:stretch;gap:10px}
+#saddleLab .sd-caption{flex:1;align-content:center}
+#saddleLab .sd-proj{flex:0 0 32%;min-width:205px;padding:8px 10px;border:1px solid var(--line);background:var(--panel);border-radius:13px}
+#saddleLab .sd-proj:empty{display:none}
+#saddleLab .sd-proj button{min-height:26px;padding:2px 7px;font:12px var(--mono)}
+#saddleLab .sd-proj canvas{height:116px}
+#saddleLab .sd-line label{flex:1}
+#saddleLab .sd-custom{margin-top:0;padding-top:3px}
+#saddleLab .sd-panel>details{display:block}
+#saddleLab .sd-panel>details label{margin-block:8px}
+#saddleLab .sd-read td{white-space:nowrap}
+#saddleLab .sd-panel details:not([open]){display:block}
+@media(max-height:800px),(max-width:1140px){
+ #saddleLab .sd-caption{font-size:13px;padding:8px 11px}
+ #saddleLab .sd-math{font-size:13px}
+ #saddleLab .sd-proj canvas{height:100px}
+ #saddleLab .sd-panel>details{margin-top:7px;padding-top:7px}
+ #saddleLab .sd-panel button{padding:4px 7px;min-height:29px}
+ #saddleLab .sd-read{gap:2px;padding:5px 0}
+}
+@media(max-width:760px){
+ #saddleLab .sd-footer{display:contents}
+ #saddleLab .sd-proj{flex:auto;margin-top:6px}
+ #saddleLab .sd-panel button{min-height:36px}
+ #saddleLab .sd-grid{grid-template-columns:1fr 1fr}
+}
+#saddleLab .sd-panel>div>.sd-line>label{min-width:0}
+#saddleLab .sd-panel .sd-custom summary{font-weight:500;color:var(--sub)}

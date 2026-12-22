@@ -73,6 +73,8 @@ const optics = (() => {
   }
   function compute(s) {
     if(s.mode==='aberration')return {aberration:aberrationOptics.compute(s)};
+    if(s.mode==='sampling')return {sampling:true};
+    if(s.mode==='coils')return {coils:true};
     if(s.mode==='scan')return {scan:true};
     if (s.mode==='lens') {
       if(s.track)return {flight:trace(s.offset,s.amps,s.kv,true)};
@@ -90,3 +92,17 @@ const optics = (() => {
   }
   return {compute,trace,particleAt,cylindrical,fieldAt};
 })();
+
+// 按磁轭外轮廓分段，透明度只区分外部漏磁与主磁路，不表示定量场强。
+const coilsIronLines = LENS.paths.map(path => {
+  const runs = [];
+  for (let i = 1; i < path.length; i++) {
+    const [r, z] = path[i];
+    const outside = r > 10 || Math.abs(z) > 5.6;
+    if (runs.at(-1)?.outside !== outside) {
+      runs.push({ outside, points: [path[i - 1]] });
+    }
+    runs.at(-1).points.push(path[i]);
+  }
+  return runs;
+});

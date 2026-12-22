@@ -90,13 +90,5 @@ const scanOptics=(()=>{
     return {x,y,angle:Math.asin(Math.hypot(u,v))*1000};
   }
 
-  // 每帧最后一次回扫同时回到首行。回扫期间保留束位，采样轨迹只记录正扫。
-  function drive(phase,peak){
-    const t=Math.min(1,Math.max(0,phase))*rows, row=Math.min(rows-1,Math.floor(t));
-    const part=t-row, back=part>sweep;
-    const f=back?(part-sweep)/(1-sweep):part/sweep;
-    const next=(row+1)%rows, line=back?row+(next-row)*f:row;
-    return {row,back,progress:back?1:f,ix:peak*(back?1-2*f:2*f-1),iy:peak*.75*(2*line/(rows-1)-1)};
-  }
-  return {paths,radius,entrance,sample,turns,layers,field,trace,intervals,drive,rows,sweep,steps,maxCurrent};
+  return {paths,radius,entrance,sample,turns,layers,field,trace,intervals,rows,sweep,steps,maxCurrent};
 })();

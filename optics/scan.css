@@ -26,32 +26,15 @@ body[data-mode=scan] .control:has(#currentY){--accent:var(--alt)}
 #scanMap small{margin-left:6px;font:12px var(--mono)}
 #scanStatus{color:var(--beam);margin-left:auto}
 #scanMap.returning #scanStatus{color:var(--sub)}
-#scanMap svg{display:block;width:100%;margin:4px 0}
-#scanMap text{fill:var(--sub);font:12px var(--mono)}
-#scanMap path{fill:none;stroke:var(--line2);stroke-width:1.4}
-#scanMap #scanDone{stroke:var(--beam);stroke-width:1.8}
-#scanMap #scanFuture{stroke:var(--soft);stroke-dasharray:3 3;stroke-width:1;opacity:.65}
-#mapSpot circle{fill:var(--beam);stroke:var(--outline);stroke-width:1.5}
-#mapSpot circle:first-child{opacity:.22;stroke:none}
-#scanMap.returning circle:first-child{opacity:0}
-#scanMap.returning circle+circle{stroke:var(--text);fill:var(--top)}
 #spotPosition{font:12px var(--mono);color:var(--text)}
 #scanReadings .row{font-size:13px}
 #scanReadings .row span+span,#lineNumber{font:13px var(--mono)}
 #lineNumber{color:var(--sub)}
 #waves{position:relative;isolation:isolate;margin-bottom:6px}
-#waves svg{display:block;width:100%;height:clamp(114px,14.4vh,154px);overflow:visible}
-#waves .row{position:absolute;top:0;left:0;right:0;pointer-events:none}
-#waves .row.scan-y{top:50%}
-#waves path{stroke:currentColor;fill:none;stroke-width:1.65;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-#waves #waveGrid{stroke:var(--line2);stroke-width:1;stroke-dasharray:3 3}
-#waves #waveCursor{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}
-#waves circle{fill:currentColor;stroke:var(--panel);stroke-width:1}
 #scanScrub{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 #scanScrub::-webkit-slider-thumb{width:1px}
 #scanScrub::-moz-range-thumb{width:1px}
 #waves:has(:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
-#waves:hover #waveCursor{stroke:var(--text)}
 #scanAngle{margin-top:5px}
 #scanLesson{margin-top:9px;min-height:3.2em;color:var(--sub);font-size:13px;line-height:1.6;text-wrap:pretty}
 @media(min-width:761px) and (max-height:860px){
@@ -87,7 +70,6 @@ body[data-mode=scan] .control:has(#currentY){--accent:var(--alt)}
  body[data-mode=scan] .heading{max-width:calc(100% - 166px)}
  #scanMap{bottom:94px;left:9px;width:clamp(110px,28vw,155px);font-size:11px;padding:7px;border-radius:10px}
  #scanMap small{margin-left:1px;font-size:10px}
- #scanMap svg{margin:1px 0}
  #spotPosition{flex-wrap:wrap;gap:2px;font-size:10px}
  #waves svg{height:136px}
 }
@@ -98,4 +80,78 @@ body[data-mode=scan] .control:has(#currentY){--accent:var(--alt)}
 @media(max-width:370px){
  body[data-mode=scan] h1{font-size:17px}
  nav button{padding-inline:2px}
+}
+#scanTimes{display:grid;grid-template-columns:1fr 1fr;font-size:12px;color:var(--sub);line-height:1.65;border-bottom:1px solid var(--line);padding:4px 0 10px;margin-bottom:10px}
+#scanTimes span:nth-child(even){text-align:right}
+#scanLag{margin-top:3px}
+#scanLegend{color:var(--sub);font-size:12px;margin:2px 0 8px}
+#scanWave,#scanLanding,#scanPixels{display:block;width:100%}
+#scanWave{height:clamp(126px,16vh,178px)}
+#scanLanding{aspect-ratio:1.32;margin:6px 0}
+#scanCapture{font-size:12px;margin-top:9px;padding-top:7px;border-top:1px solid var(--line)}
+#scanPixels{aspect-ratio:4;margin:5px 0}
+#scanWindow{font:12px var(--mono);text-align:center;color:var(--text)}
+.scan-track{height:4px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+#scanFill{height:100%;background:var(--accent)}
+body[data-mode=scan]:not(.scan-layers) .layers,body[data-mode=scan].scan-layers #scanReadings{display:none}
+#scanLayers{font-size:13px;color:var(--accent);margin:0 12px 0 auto;padding:3px 6px;border-radius:6px;background:var(--tint)}
+#scanReadings .scan-stats{display:flex;justify-content:space-between;gap:4px}
+#scanReadings .scan-stats .row{gap:6px;font-size:12px;margin:0}
+#scanReadings .scan-stats .row span+span{font-size:12px}
+body[data-mode=scan] .layers h2{width:100%}
+body[data-mode=scan] #scanReadings{padding-top:9px}
+body[data-mode=scan] #scanMap{bottom:14%;width:clamp(176px,15vw,228px)}
+@media(min-width:761px){
+ body[data-mode=scan] aside{--space:11px;--panelPad:18px;align-self:center;margin-top:0}
+ body[data-mode=scan] .coil-mode button{min-height:28px}
+ body[data-mode=scan] .coil-mode{padding:3px;margin-bottom:6px}
+ body[data-mode=scan] .control+.control{margin-top:3px}
+ body[data-mode=scan] .control input{margin-top:0}
+ body[data-mode=scan] .switch{height:30px}
+ #scanReadings .milestones button{height:30px}
+ #scanMap{max-height:none}
+}
+@media(min-width:761px) and (max-height:850px){
+ body[data-mode=scan] aside{--space:6px}
+ body[data-mode=scan] .coil-mode button{min-height:24px}
+ body[data-mode=scan] .control input{height:19px}
+ #scanTimes{padding:1px 0 4px;margin-bottom:4px;line-height:1.4}
+ #scanWave{height:116px}
+ #scanLesson{font-size:12px;min-height:0;line-height:1.4}
+ #scanLegend{margin:0 0 3px}
+ #scanReadings .milestones{margin-bottom:4px}
+ #scanLag{height:25px}
+}
+@media(min-width:1101px) and (max-height:800px){
+ body[data-mode=scan] #scanMap{width:174px}
+}
+@media(max-width:1100px){
+ body[data-mode=scan] #scanMap{width:150px;bottom:14%;left:10px}
+ #scanCapture,#scanWindow{font-size:11px}
+}
+@media(max-width:760px){
+ body[data-mode=scan] #scanMap{position:static;width:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;margin:0 12px 12px;padding:9px 13px;font-size:12px}
+ body[data-mode=scan] #scanMap:has(#scanCapture[hidden]){display:block;width:172px;margin-inline:auto}
+ body[data-mode=scan] #scanCapture{grid-column:2;grid-row:1/4;align-self:center;border:0;margin:0;padding:0}
+ body[data-mode=scan] #scanMap #scanLanding{height:88px}
+ body[data-mode=scan] #scanPixels{margin:9px 0}
+ body[data-mode=scan] #scanMap #scanWindow{font-size:12px}
+ #scanMap #scanLanding{margin:2px 0}
+ #scanCapture{margin-top:5px;padding-top:4px;font-size:10px}
+ #scanWindow{font-size:10px}
+ #scanWave{height:172px}
+}
+@media(min-width:761px) and (max-height:930px){
+ body[data-mode=scan] aside{--space:8px;max-height:calc(100% - 16px)}
+ #scanLesson{margin-top:5px}
+ #scanTimes{padding:1px 0 5px;margin-bottom:5px}
+ body[data-mode=scan] .control input{height:20px}
+}
+@media(min-width:761px) and (max-height:800px){
+ body[data-mode=scan] aside{--space:5px}
+ #scanReadings #scanLesson{font-size:12px;line-height:1.35}
+ #scanReadings .coil-mode{margin-bottom:3px}
+ #scanReadings .section-head{margin-bottom:3px}
+ #scanReadings .milestones button{min-height:26px;height:26px}
+ #scanReadings #scanTimes{margin-bottom:3px;padding-bottom:3px}
 }

@@ -1,0 +1,194 @@
+#solDeep,#lensDeep{color:var(--accent);background:var(--tint);border-color:var(--accent);font-weight:600}
+#lensLab{width:min(1550px,98vw);height:min(1000px,97dvh);max-width:none;max-height:none;overflow:hidden;background:var(--ink);
+  --force:#ff829a;--force-bar:rgba(255,130,154,.24);--brake-bar:rgba(134,186,255,.24);--focus-bar:rgba(93,224,202,.24);--aux-bar:rgba(255,187,103,.18)}
+body.light #lensLab{--force:#bc264d;--force-bar:rgba(188,38,77,.15);--brake-bar:rgba(33,91,183,.15);--focus-bar:rgba(0,124,112,.16);--aux-bar:rgba(174,85,3,.14)}
+#lensLab[open]{display:flex;flex-direction:column}
+#lensLab .ll-head,#lensLab .ll-options{display:flex;align-items:center;justify-content:center;gap:5px}
+#lensLab .ll-head{justify-content:space-between;background:var(--top);padding:13px 18px;border-bottom:1px solid var(--line)}
+#lensLab .ll-head>strong{font-size:16px}
+#lensLab button{min-height:32px;padding:5px 10px;font-size:13px;border:1px solid var(--line2);background:var(--panel)}
+#lensLab button:hover,#lensLab button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#lensLab button[aria-pressed=true],#lensLab [data-act=start],#lensLab [data-act=answer]{background:var(--tint);color:var(--accent)}
+#lensLab button:disabled,#lensLab label:has(input:disabled){opacity:.48;cursor:default}
+#lensLab .ll-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,28vw,430px);flex:1;min-height:0}
+#lensLab .ll-main{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:14px;gap:8px;background:radial-gradient(ellipse at center,var(--canvas),var(--ink))}
+#lensLab .ll-stage{position:relative;flex:1;min-height:160px;background:radial-gradient(var(--dot) 1px,transparent 1px) center/22px 22px}
+#lensLab .ll-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#lensLab .ll-stage canvas:active{cursor:grabbing}
+#lensLab .ll-bottom{display:flex;gap:10px}
+#lensLab .ll-explain,#lensLab .ll-inset,#lensLab .ll-chart{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+#lensLab .ll-explain{flex:1;align-content:center;line-height:1.7}
+#lensLab .ll-explain strong{color:var(--accent);font-size:16px}
+#lensLab .ll-explain p{margin:5px 0}
+#lensLab small,#lensLab .ll-note{font-size:12px;color:var(--sub);line-height:1.65}
+#lensLab .ll-inset{width:31%;min-width:190px}
+#lensLab b{font-size:12px;color:var(--sub);font-weight:550}
+#lensLab canvas{display:block}
+#lensLab .ll-inset canvas,#lensLab .ll-chart canvas{width:100%;height:clamp(115px,16vh,185px)}
+#lensLab .ll-side{background:var(--panel);border-left:1px solid var(--line);padding:18px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;font-size:13px}
+#lensLab .ll-controls,#lensLab .ll-dims{display:grid;gap:11px}
+#lensLab .ll-side button{padding:5px 6px;flex:auto}
+#lensLab label span,#lensLab .ll-read>div{display:flex;justify-content:space-between;align-items:center;gap:5px}
+#lensLab output,#lensLab .ll-result{color:var(--accent)}
+#lensLab input{margin:0}
+#lensLab .ll-read{margin:11px 0;border-top:1px solid var(--line);padding-top:10px;line-height:1.9}
+#lensLab .ll-read strong{font:13px var(--mono)}
+#lensLab .ll-read .ll-table{display:grid;grid-template-columns:1.1fr 1fr 1fr;text-align:right}
+#lensLab .ll-table span:first-child{text-align:left}
+#lensLab .ll-chart{background:var(--top);padding:9px}
+#lensLab .ll-note{margin-top:10px}
+#lensLab .ll-photo{width:min(100%,310px);height:auto;align-self:center;border-radius:10px}
+#lensLab.ll-blind .ll-main{justify-content:center}
+#lensLab.ll-blind .ll-photo{width:min(100%,650px)}
+@media(max-height:810px),(max-width:1100px){
+ #lensLab .ll-head{padding:8px}
+ #lensLab button,#lensLab .ll-side button{font-size:12px;padding:4px 6px;min-height:28px}
+ #lensLab .ll-main,#lensLab .ll-side{padding:10px}
+ #lensLab .ll-read{margin:7px 0;padding-top:6px;line-height:1.6}
+ #lensLab .ll-controls,#lensLab .ll-dims{gap:6px}
+ #lensLab .ll-inset canvas,#lensLab .ll-chart canvas{height:100px}
+ #lensLab .ll-photo{width:220px}
+ #lensLab .ll-explain,#lensLab .ll-inset{padding:9px;font-size:13px}
+}
+@media(max-width:940px){
+ #lensLab .ll-head{flex-wrap:wrap}
+ #lensLab .ll-head>.ll-options:first-of-type{order:3;width:100%}
+ #lensLab .ll-bottom{flex-wrap:wrap}
+ #lensLab .ll-inset{min-width:145px}
+}
+@media(max-width:800px),(max-height:580px){
+ #lensLab{height:100dvh;width:100%;overflow:auto;border:0;border-radius:0}
+ #lensLab .ll-body{display:block;flex:none}
+ #lensLab .ll-side{overflow:visible;border:0}
+ #lensLab .ll-stage{height:clamp(270px,40dvh,400px);flex:none}
+ #lensLab .ll-head>.ll-options:first-of-type{display:grid;grid-template-columns:repeat(3,1fr)}
+ #lensLab .ll-bottom{display:grid;grid-template-columns:1fr}
+ #lensLab .ll-inset{width:100%}
+ #lensLab .ll-inset canvas,#lensLab .ll-chart canvas{height:148px}
+ #lensLab .ll-side button{min-height:34px;padding:4px}
+ #lensLab .ll-options{flex-wrap:wrap}
+ #lensLab .ll-photo{width:min(100%,360px)}
+}
+#lensLab .ll-body{grid-template-rows:minmax(0,1fr)}
+#lensLab .ll-main{min-height:0}
+#lensLab .ll-side label:has(input:disabled){opacity:.62}
+#lensLab .ll-result{line-height:1.55}
+@media(min-width:801px) and (max-height:720px){
+ #lensLab .ll-side{padding:9px 12px}
+ #lensLab .ll-stage{min-height:115px}
+ #lensLab .ll-controls,#lensLab .ll-dims{gap:4px}
+ #lensLab .ll-chart canvas{height:92px}
+ #lensLab .ll-side input{height:20px}
+}
+@media(min-width:801px) and (max-height:750px){
+ #lensLab .ll-side .ll-controls{gap:3px}
+ #lensLab .ll-side .ll-note{line-height:1.4;margin-top:6px}
+ #lensLab .ll-side .ll-chart canvas{height:83px}
+}
+#lensLab .ll-guide{display:flex;align-items:center;justify-content:center;background:var(--tint);padding:6px;gap:10px}
+#lensLab select{min-width:0;max-width:60%;color:var(--text);font:inherit;background:var(--panel);border:1px solid var(--line2);padding:5px;border-radius:6px}
+#lensLab .ll-matrix,#lensLab .ll-presets,#lensLab .ll-planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center;gap:5px}
+#lensLab .ll-relay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#lensLab .ll-relay button{position:relative;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 7px;text-align:left;white-space:normal;line-height:1.25}
+#lensLab .ll-relay button strong{font-size:12px;font-weight:600;color:var(--text)}
+#lensLab .ll-relay button span{font:11px/1.2 var(--mono);color:var(--sub)}
+#lensLab .ll-relay button[data-here=true]{border-color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+#lensLab .ll-relay button[aria-pressed=true] strong,#lensLab .ll-relay button[aria-pressed=true] span{color:var(--accent)}
+#lensLab .ll-zones{position:relative;height:5px;margin:-6px 0 0;border-radius:3px;background:var(--line)}
+#lensLab .ll-zones i{position:absolute;top:0;height:100%;border-radius:3px}
+#lensLab .ll-zones .z-in{left:36.9%;width:11%;background:var(--force);opacity:.55}
+#lensLab .ll-zones .z-mid{left:47.9%;width:4.2%;background:var(--accent);opacity:.85}
+#lensLab .ll-zones .z-out{left:52.1%;width:11%;background:#86baff;opacity:.65}
+body.light #lensLab .ll-zones .z-out{background:#215bb7;opacity:.45}
+#lensLab .ll-matrix{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);background:var(--top);padding:7px;border:1px solid var(--line);border-radius:12px;gap:5px}
+#lensLab .ll-matrix>b{font-size:11.5px;line-height:1.2}
+#lensLab .ll-v{color:var(--beam)}
+#lensLab .ll-b{color:var(--field)}
+#lensLab .ll-mx-corner{color:var(--sub);font-weight:600}
+#lensLab .ll-cell{position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:5px 7px!important;min-height:40px!important;text-align:left;background:var(--panel);white-space:normal}
+#lensLab .ll-cell .ll-bar{position:absolute;inset:0 auto 0 0;width:var(--share,0%);background:var(--force-bar);pointer-events:none;transition:width var(--quick)}
+#lensLab .ll-cell[data-dir=focus] .ll-bar{background:var(--focus-bar)}
+#lensLab .ll-cell[data-dir=brake] .ll-bar{background:var(--brake-bar)}
+#lensLab .ll-cell[data-dir=aux] .ll-bar{background:var(--aux-bar)}
+#lensLab .ll-cell em,#lensLab .ll-cell small{position:relative;z-index:1;line-height:1.25}
+#lensLab .ll-cell em{font-size:12px;font-weight:600;color:var(--text)}
+#lensLab .ll-cell small{font:10.5px/1.2 var(--mono);color:var(--sub)}
+#lensLab .ll-cell[data-role=zero]{opacity:.6;background:transparent;border-style:dashed}
+#lensLab .ll-cell[data-role=zero]:hover,#lensLab .ll-cell[data-role=zero][aria-pressed=true]{opacity:1}
+#lensLab .ll-cell[data-dominant=true]{border-color:var(--force)}
+#lensLab .ll-cell[data-dir=focus][data-dominant=true]{border-color:var(--accent)}
+#lensLab .ll-cell[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}
+#lensLab .ll-cell[aria-pressed=true] em{color:var(--accent)}
+#lensLab .ll-layers{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#lensLab .ll-layers>b{font-size:11.5px;white-space:nowrap;margin-right:2px}
+#lensLab .ll-layers button{gap:5px;font-size:11.5px!important;min-height:26px!important;padding:3px 6px!important}
+#lensLab .ll-layers i{width:7px;height:7px;border-radius:50%;flex:none}
+#lensLab .ll-lv i{background:var(--beam)}
+#lensLab .ll-lb i{background:var(--field)}
+#lensLab .ll-lf i{background:var(--force)}
+#lensLab .ll-lv[aria-pressed=true]{border-color:var(--beam);color:var(--beam);background:var(--aux-bar)}
+#lensLab .ll-lb[aria-pressed=true]{border-color:var(--field);color:var(--field);background:var(--focus-bar)}
+#lensLab .ll-lf[aria-pressed=true]{border-color:var(--force);color:var(--force);background:var(--force-bar)}
+#lensLab .ll-controls details summary{color:var(--sub);cursor:pointer}
+#lensLab .ll-chart canvas{cursor:ew-resize;touch-action:none}
+#lensLab[data-tool="3"] .ll-chart canvas{height:clamp(165px,23vh,265px)}
+#lensLab .ll-main>.ll-options{flex-wrap:wrap}
+#lensLab .ll-head{flex-wrap:wrap;gap:6px}
+#lensLab .ll-head button{padding-inline:8px}
+#lensLab .ll-planes{font-size:12px}
+#lensLab .ll-planes canvas{width:100%;height:clamp(62px,10vh,105px);object-fit:cover;border-radius:8px;margin-top:4px}
+#lensLab .ll-planes small{font-size:11px}
+#lensLab .ll-triple .ll-photo{width:178px}
+#lensLab .ll-triple .ll-bottom .ll-inset canvas{height:92px}
+#lensLab .ll-extras{display:grid;gap:7px}
+#lensLab .ll-options{flex-wrap:wrap}
+#lensLab .ll-side .ll-options button{font-size:12px;min-height:28px}
+#lensLab .ll-head [data-act=guide]{color:var(--accent);background:var(--tint)}
+#lensLab .ll-stage canvas{border-radius:12px}
+#lensLab .ll-side details[open]{display:grid;gap:6px}
+@media(min-width:801px){
+ #lensLab .ll-controls{gap:7px}
+ #lensLab .ll-read{margin:7px 0;padding-top:5px}
+ #lensLab .ll-side{padding:13px}
+ #lensLab .ll-head{padding:9px 14px}
+ #lensLab .ll-side input{height:20px}
+ #lensLab .ll-side .ll-chart canvas{height:110px}
+ #lensLab[data-tool="3"] .ll-side .ll-chart canvas{height:185px}
+ #lensLab .ll-side .ll-note{margin-top:7px}
+}
+@media(min-width:801px) and (max-height:800px){
+ #lensLab .ll-controls,#lensLab .ll-dims{gap:4px}
+ #lensLab .ll-side .ll-chart canvas{height:70px}
+ #lensLab .ll-side .ll-note{font-size:11px;margin-top:4px;line-height:1.35}
+ #lensLab .ll-side .ll-read{margin:4px 0;padding-top:4px;line-height:1.42}
+ #lensLab .ll-side{padding:7px 11px}
+ #lensLab .ll-side .ll-options button,#lensLab .ll-side button{min-height:24px;padding-block:2px}
+ #lensLab .ll-cell{min-height:31px!important;padding:2px 6px!important}
+ #lensLab .ll-relay button{padding:3px 6px}
+ #lensLab .ll-matrix{padding:5px;gap:4px}
+ #lensLab .ll-triple .ll-photo{width:142px}
+}
+@media(max-width:1060px){
+ #lensLab .ll-head>.ll-options:first-of-type{order:3;width:100%}
+ #lensLab .ll-head{padding:6px 9px}
+}
+@media(max-width:800px){
+ #lensLab .ll-guide{gap:4px;font-size:12px}
+ #lensLab .ll-head>.ll-options:first-of-type{order:3}
+ #lensLab .ll-side .ll-options button{min-height:36px}
+ #lensLab .ll-planes small{display:block}
+}
+#lensLab.ll-expanded .ll-chart,#lensLab.ll-expanded .ll-dims{display:none}
+#lensLab[data-tool="3"] .ll-chart canvas{height:180px}
+@media(min-width:801px){
+ #lensLab:has(.ll-guide:not([hidden])) .ll-read{line-height:1.6}
+ #lensLab:has(.ll-guide:not([hidden])) .ll-side .ll-chart canvas{height:88px}
+ #lensLab[data-tool="3"]:has(.ll-guide:not([hidden])) .ll-side .ll-chart canvas{height:167px}
+ #lensLab .ll-side .ll-options{gap:4px}
+ #lensLab .ll-head{padding-block:7px}
+}
+#lensLab .ll-guide{flex-wrap:wrap}
+#lensLab .ll-guide button{min-height:28px;padding-block:3px}
+@media(max-width:520px){
+ #lensLab .ll-guide select{order:-1;max-width:none;width:100%}
+}

@@ -1,21 +1,76 @@
 'use strict';
+const $=(selector,root=document)=>root.querySelector(selector);
+const $$=selector=>[...document.querySelectorAll(selector)];
+const icons={
+ aberration:'M3 4L21 18M3 20L21 6M3 12H21M8 2V22M17 3V21',
+ scan:'M3 8V4H7M17 4H21V8M3 16V20H7M17 20H21V16M6 9H18L6 15H18',
+ sampling:'M4 4H20V20H4ZM4 10H20M4 16H20M10 4V20M16 4V20',
+ coils:'M12 3A9 9 0 1 0 12.01 3M12 7A5 5 0 1 0 12.01 7M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7.2 7.2M16.8 16.8L19 19M19 5L16.8 7.2M7.2 16.8L5 19',
+ rewind:'M4 5V19M19 5L8 12L19 19Z',back:'M15 5L8 12L15 19',next:'M9 5L16 12L9 19',
+ vector:'M4 20L19 5M10 5H19V14M4 16V20H8',
+ lens:'M3 6C3 2 21 2 21 6S3 10 3 6ZM3 18C3 14 21 14 21 18S3 22 3 18ZM3 6V18M21 6V18M12 2V22',
+ coil:'M4 5C4 2 20 2 20 5S4 10 4 7S20 7 20 10S4 15 4 12S20 12 20 15S4 20 4 17S20 17 20 20M4 5V2M20 20V22',
+ gun:'M7 3L12 10L17 3M4 8V13H9M20 8V13H15M3 18H9M15 18H21M12 14V22',
+ book:'M12 6Q7 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21',
+ sun:'M12 7A5 5 0 1 1 11.99 7M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5',
+ moon:'M20.8 14A9 9 0 0 1 10 3.2A9 9 0 1 0 20.8 14Z',
+ cube:'M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22',
+ pause:'M6 4H9V20H6ZM15 4H18V20H15Z',play:'M6 3.6L20 12L6 20.4Z',
+ orbit:'M5 8C-1 11 1 17 12 17C25 17 26 8 15 7M15 4L12 7L15 10M9 11V20M9 4V7',
+ plus:'M5 12H19M12 5V19',minus:'M5 12H19',
+ target:'M9 3H5Q3 3 3 5V9M15 3H19Q21 3 21 5V9M3 15V19Q3 21 5 21H9M15 21H19Q21 21 21 19V15M12 8A4 4 0 1 0 12.01 8',
+ expand:'M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14',
+ shrink:'M4 10H10V4M14 4V10H20M20 14H14V20M4 14H10V20',
+ mouse:'M5 9A7 7 0 1 1 19 9V15A7 7 0 1 1 5 15ZM12 6V10',
+ sliders:'M3 6H7M11 6H21M3 12H13M17 12H21M3 18H7M11 18H21M9 4A2 2 0 1 0 9.01 4M15 10A2 2 0 1 0 15.01 10M9 16A2 2 0 1 0 9.01 16',
+ undo:'M4 10A8 8 0 1 1 5 17M4 4V10H10',
+ split:'M10 4H3V20H10ZM14 4H21V20H14Z',download:'M12 3V16M7 11L12 16L17 11M4 16V21H20V16',
+ layers:'M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17',
+ wave:'M2 9C7 -1 17 19 22 9M2 15C7 5 17 25 22 15',
+ ray:'M3 4L21 20M3 20L21 4M3 12H21',
+ cut:'M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22M12 2V5M12 8V9',
+ tag:'M3 3H12L21 12Q22 13 21 14L14 21Q13 22 12 21L3 12ZM8 7A1 1 0 1 0 8.01 7',
+ chart:'M3 3V21H22M5 17C12 17 9 5 13 5S14 17 21 17',x:'M6 6L18 18M6 18L18 6'
+};
+function icon(el,id){
+ el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[id]+'"/></svg>';
+}
+$$('[data-icon]').forEach(el=>icon(el,el.dataset.icon));
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const defaults={amps:2,kv:15,offset:1.14,coilA:5,single:false,turn:6,bias:180,anode:true,cup:true,compare:false,
-  scanPeak:2.6,scanKv:15,currentX:2,currentY:0,manual:false,
-  abStrength:85,abFocus:0,abX:.82,abY:0,abIdeal:false,abPin:false,abSpecimen:'array',abPlane:100};
+  scanDwell:3,scanStair:false,scanLag:true,scanScale:0,scanPeak:2.6,scanKv:15,currentX:2,currentY:0,manual:false,
+  abStrength:85,abFocus:0,abX:.82,abY:0,abIdeal:false,abPin:false,abSpecimen:'array',abPlane:100,
+  sampView:'overview',sampTier:'teach',sampMag:100,sampMagPos:0,sampGrid:1,sampDwell:.5,sampRamp:false,sampDigital:false,sampCompare:false,sampSync:'clock',
+  sampFwhm:140,sampSpecimen:'pair',sampPitch:240,sampField3d:true,sampGrid3d:true,sampRef:true,sampGridLines:true,sampOverlap:true,
+  coilsAct:'trio',coilsCoil:'solenoid',coilsShell:'cut',coilsBeam:'circle',
+  coilsDrive:100,coilsReverse:false,coilsMarker:true,coilsShowSlice:true,coilsSliceMode:'xy',coilsSliceZ:0,
+  coilsSolI:1.7,coilsSolIron:true,coilsSolAc:false,
+  coilsSadManual:false,coilsSadX:2.0,coilsSadY:0,coilsSadIron:false,
+  coilsOctA:.65,coilsOctB:0,coilsFourPole:false,coilsChallenge:false,coilsChalIdx:0,
+  coilsStackFocus:false,coilsStackStigma:false,coilsStackScan:false};
 const state={...defaults,mode:'lens',field:true,beam:true,cut:true,notes:true,
   abKind:'sphere',
-  scanPlay:!motion.matches,scanSpeed:1,currents:true,
+  scanPlay:!motion.matches,scanSpeed:1,sampSpeed:1,coilsSpeed:1,currents:true,
   track:false,vectors:true,trackSpeed:.25,speed:1,play:!motion.matches,spin:false,light:false};
-try{state.light=location.search==='?light'||(!location.search&&localStorage.getItem('atlas.theme')==='light')}catch{}
+try{state.light=location.search==='?light'||(!location.search&&localStorage.getItem('sem-lab.theme')==='light')}catch{}
 const config={
   lens:{title:'电磁透镜',sub:'Magnetic lens',ranges:['amps','kv','offset']},
   coil:{title:'线圈磁场',sub:'Air-core coil',ranges:['coilA','turn'],layers:{cut:false}},
   scan:{title:'扫描偏转线圈',sub:'Scanning coils',ranges:['scanPeak','currentX','currentY','scanKv']},
   aberration:{title:'像差实验',sub:'Aberrations',ranges:['abStrength','abFocus'],layers:{field:false}},
+  sampling:{title:'扫描与采样',sub:'Scanning & sampling',ranges:['sampMagPos','sampFwhm','sampPitch']},
+  coils:{title:'三大线圈',sub:'SEM coils comparison',ranges:['coilsDrive','coilsSolI','coilsSadX','coilsSadY','coilsOctA','coilsOctB']},
   gun:{title:'钨灯丝热发射电子枪',sub:'Tungsten thermionic electron gun',ranges:['bias']}
 };
 const ranges={
   abStrength:['像差强度',0,100,1,'%',0],abFocus:['相对调焦量',-100,100,1,'%',0],
+  sampMagPos:['放大倍率 Mag',0,1000,1,'×',0],sampFwhm:['束斑直径 FWHM',20,360,2,'nm',0],sampPitch:['特征间距',80,360,4,'nm',0],
+  coilsDrive:['统一励磁强度',0,100,5,'%',0],
+  coilsSolI:['励磁电流',-3,3,.1,'A',1],
+  coilsSadX:['X 偏转电流',-3,3,.1,'A',1],
+  coilsSadY:['Y 偏转电流',-3,3,.1,'A',1],
+  coilsOctA:['Stig X（A组 0°/90°）',-1.2,1.2,.02,'A',2],
+  coilsOctB:['Stig Y（B组 45°/135°）',-1.2,1.2,.02,'A',2],
   scanPeak:['X 快扫峰值',.2,scanOptics.maxCurrent,.1,'A',1],scanKv:['加速电压',10,30,1,'kV',0],
   currentX:['X 线圈电流',-scanOptics.maxCurrent,scanOptics.maxCurrent,.01,'A',2],
   currentY:['Y 线圈电流',-scanOptics.maxCurrent,scanOptics.maxCurrent,.01,'A',2],
@@ -30,6 +85,8 @@ const flight=createFlight(state,()=>stage?stage.request():flight.update(0),syncP
 const scan=createScan(state,()=>stage?.request(),syncPlay);
 const pressed=(el,value)=>el.setAttribute('aria-pressed',String(value));
 const aberrations=createAberrations(state);
+const sampling=createSampling(state,()=>stage?.request(),syncPlay);
+const coils=createCoils(state,()=>stage?.request(),syncPlay);
 function message(text){
   clearTimeout(noticeTimer);$('#notice').textContent=text;
   $('#notice').classList.add('show');
@@ -48,9 +105,13 @@ function theme(){
   accessible('#theme',state.light?'切换为深色':'切换为浅色');
 }
 function positionIndicator(){
-  const active=$('nav [aria-pressed=true]');
+  const nav=$('nav'),active=$('nav [aria-pressed=true]');
+  if(!active)return;
   $('#indicator').style.transform='translateX('+active.offsetLeft+'px)';
   $('#indicator').style.width=active.offsetWidth+'px';
+  if(nav.scrollWidth>nav.clientWidth+2){
+    nav.scrollLeft=Math.max(0,active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2);
+  }
 }
 function rangeUI(){
   const panel=$('#ranges');
@@ -66,6 +127,8 @@ function rangeUI(){
       el.hidden=!state.single;
       el.querySelector('.bounds').innerHTML='<span>顶部 · 第 1 匝</span><span>底部 · 第 '+max+' 匝</span>';
     }
+    if(key==='sampMagPos')el.classList.add('samp-only-over');
+    if(key==='sampFwhm'||key==='sampPitch')el.classList.add('samp-only-micro');
     panel.append(el);
     const input=el.querySelector('input');
     input.value=state[key];
@@ -80,12 +143,12 @@ function rangeUI(){
 function syncRange(key){
   const input=$('#'+key),[,min,max,,unit,digits]=ranges[key];
   input.style.setProperty('--fill',100*(state[key]-min)/(max-min)+'%');
-  const txt=key==='turn'?'第 '+state.turn+' 匝':state[key].toFixed(digits)+' '+unit;
+  const txt=key==='turn'?'第 '+state.turn+' 匝':key==='sampMagPos'?samplingOptics.magFromSlider(state.sampMagPos)+'×':state[key].toFixed(digits)+' '+unit;
   input.setAttribute('aria-valuetext',txt);
   input.parentNode.querySelector('output').textContent=txt;
 }
 function syncPlay(){
-  const active=tracking()?flight.playing:state.mode==='scan'?state.scanPlay:state.play;
+  const active=tracking()?flight.playing:state.mode==='scan'?state.scanPlay:state.mode==='sampling'?sampling.playing:state.mode==='coils'?coils.playing:state.play;
   icon($('#play i'),active?'pause':'play');
   accessible('#play',active?'暂停运动':tracking()&&flight.ended?'重播电子轨迹':'播放运动');
 }
@@ -122,8 +185,8 @@ function updateActions(){
   $('#pair').hidden=!(gun&&state.compare);
   $$('[data-compare]').forEach(el=>pressed(el,state.compare===el.dataset.compare));
   for(const key of ['cup','anode']) $('[data-toggle='+key+']').hidden=state.compare===key;
-  $('#speed').textContent=(tracking()?state.trackSpeed:scanning?state.scanSpeed:state.speed)+'×';
-  $('#play').hidden=$('#speed').hidden=$('#speed + .rule').hidden=scanning?state.manual:!tracking()&&(!state.beam || (coil&&!state.coilA));
+  $('#speed').textContent=(tracking()?state.trackSpeed:scanning?state.scanSpeed:state.mode==='sampling'?state.sampSpeed:state.mode==='coils'?state.coilsSpeed:state.speed)+'×';
+  $('#play').hidden=$('#speed').hidden=$('#speed + .rule').hidden=state.mode==='sampling'||state.mode==='coils'?false:scanning?state.manual:!tracking()&&(!state.beam || (coil&&!state.coilA));
   syncPlay();
   pressed($('#spin'),state.spin);
 }
@@ -161,11 +224,13 @@ function render(){
   data=optics.compute(state);
   if(data.scan)scan.load();
   if(data.aberration)aberrations.load(data.aberration);
+  if(data.sampling)sampling.load();
+  if(data.coils)coils.load();
   stage?.rebuild(data);
   updateActions();
   document.body.classList.toggle('paired',state.mode==='gun'&&!!state.compare);
   if(state.mode==='gun')observation();
-  if(data.flight||data.scan||data.aberration)$('#probe').hidden=true;
+  if(data.flight||data.scan||data.aberration||data.sampling||data.coils)$('#probe').hidden=true;
   else plot();
 }
 function resetUndo(){
@@ -177,6 +242,8 @@ function changeMode(mode,initial=false){
   const c=config[mode];
   if(!initial && state.mode===mode)return;
   if(state.mode==='aberration')aberrations.leave();
+  if(state.mode==='sampling')sampling.leave();
+  if(state.mode==='coils')coils.leave();
   if(!initial){
     const layers=['field','beam','notes','cut'];
     config[state.mode].layers=Object.fromEntries(layers.map(k=>[k,state[k]]));
@@ -184,18 +251,22 @@ function changeMode(mode,initial=false){
   }
   if(initial&&c.layers)Object.assign(state,c.layers);
   state.mode=mode;
-  deviceMenu(mode);
   document.body.dataset.mode=mode;
-  $('#still').href=mode==='coil'?'coil-3d.png':'previews/'+mode+'.png';
+  $('#still').href=mode==='coil'?'coil-3d.png':mode==='sampling'?'previews/scan.png':mode==='coils'?'previews/lens.png':'previews/'+mode+'.png';
   $('#title').textContent=c.title;$('#subtitle').textContent=c.sub;
   $$('nav button').forEach(b=>pressed(b,b.dataset.mode===mode));
   positionIndicator();resetUndo();rangeUI();
   if(!initial){
     $('aside').scrollTop=0;
-    enter($('.heading'));enter($('.params'));enter($('canvas'),[{opacity:.28},{opacity:1}],260);
+    enter($('.heading'));enter($('.params'));
+    if(mode==='sampling'){
+      if(state.sampView==='micro')enter($('#samplingStage'),[{opacity:.38},{opacity:1}],240);
+      else {enter($('canvas'),[{opacity:.28},{opacity:1}],260);enter($('#sampMonitor'),[{opacity:.38},{opacity:1}],240);}
+    }
+    else enter($('canvas'),[{opacity:.28},{opacity:1}],260);
   }
   render();
-  if(!initial||tracking()||mode==='aberration')stage?.view('iso');
+  if(!initial||tracking()||mode==='aberration'||mode==='sampling'||mode==='coils')stage?.view('iso');
 }
 let coord=[],index=0,reading=false;
 function plot(){
@@ -269,10 +340,10 @@ const guideText={
  <code>F = −e (v × B)<br>Fₓ ≈ e v<sub>z</sub> Bᵧ　 Fᵧ ≈ −e v<sub>z</sub> Bₓ</code>
  <p>绕组上的白色箭头表示约定电流方向。青色 B 和红色 F 表示绕组几何中心处沿 +Z 入射的参考电子所见的场和力方向。箭头随视角投影，俯视时可看清直角。中心磁场读数给出合场的模，偏转角取束流到达样品时的方向与光轴的夹角。</p>
  <h4>再看完整的一帧</h4>
- <p>选「逐行扫描」。X 电流在正扫时线性上升，回扫时快速下降。Y 电流在正扫时保持不变，回扫时换行，峰值为 X 的 75%。最后一次回扫把两路电流都送回帧起点。拖动波形可以暂停，逐行按钮方便比较相同列的落点。</p>
- <p>每帧 12 行，1× 下每行演示 1.5 秒。增大扫描电流，扫描区域扩大。提高加速电压，电子动量增大，相同磁场下偏转变小。</p>
+ <p>选「逐行扫描」。X 指令在正扫时连续上升或逐像素步进，回扫时快速下降。Y 电流在正扫时保持不变，回扫时换行，峰值为 X 的 75%。最后一次回扫把两路电流都送回帧起点。拖动波形可以暂停，逐行按钮方便比较相同列的落点。</p>
+ <p>每帧 24 × 12 个像素。正扫占行周期的 84%，回扫占 16%。驻留时间决定每个像素的采集窗口。底部倍速只改变演示速度，1× 下 0.5 µs 对应每行演示 1.5 秒。增大扫描电流，扫描区域扩大。提高加速电压，电子动量增大，相同磁场下偏转变小。</p>
  <h4>模型范围</h4>
- <p>单级空芯偏转器由两对正交的马鞍线圈组成，每只 40 匝。按毕奥–萨伐尔定律叠加各段磁场，沿三维轨迹数值积分相对论洛伦兹方程。每个时刻的束路采用当时的准静态电流。实机还可使用上下两级偏转与物镜配合。这里省略物镜、磁芯、驱动延迟与探测器响应。样品上的线条只记录采样位置。</p>`,
+ <p>单级空芯偏转器由两对正交的马鞍线圈组成，每只 40 匝。按毕奥–萨伐尔定律叠加各段磁场，沿三维轨迹数值积分相对论洛伦兹方程。每个时刻的束路采用当时的准静态电流。实机还可使用上下两级偏转与物镜配合。可选一阶线圈响应，时间常数 0.18 µs。示例省略物镜、磁芯和探测器滞后。</p><h4>一个像素如何取值？</h4><p>选「单像素」，拖动波形查看采样。连续扫描中电子束在窗口内移动，阶梯扫描把目标设在像素中心。模拟 ADC 以 20 MHz 采集条纹信号，窗口内样本均值决定灰度。条纹宽 0.62 mm，亮暗信号为满标 84% 和 16%。每次采样满标平均 16 个计数，用固定随机种子演示散粒噪声。理想图采用无滞后无噪声的相同扫描。</p>`,
  lens:`<h3>电子束为什么会聚？</h3>
  <p>磁力总是垂直于速度和磁场。用右手找出 v × B 的方向，再反过来，就得到带负电的电子的受力方向。磁力会改变速度方向，电子的速率保持不变。</p>
  <code>F = dp/dt = −e (v × B)，e &gt; 0</code>
@@ -310,7 +381,7 @@ const guideText={
 };
 function openManual(){
   if(data.aberration)aberrations.stop(true);
-  $('article').innerHTML=data.aberration?aberrations.guide():guideText[state.mode]+(state.mode==='scan'?'':`<h4>看图与操作</h4>
+  $('article').innerHTML=data.aberration?aberrations.guide():data.sampling?sampling.guide():data.coils?coils.guide():guideText[state.mode]+(state.mode==='scan'?'':`<h4>看图与操作</h4>
     <p>光轴向下为 +z。曲线上滑动或按左右键取样。拖动转向，双指或滚轮缩放。聚焦模型时方向键可旋转，Home 回到立体视角，空格暂停，Esc 退出专注模式。</p>
     <p>轨迹按教学时标慢放，各场景独立归一化。剖切只改变外观。场线疏密取决于选取的种子，定量读数以曲线为准。</p>`);
   const dlg=$('#manual'); dlg.showModal();dlg.scrollTop=0;
@@ -330,8 +401,10 @@ $$('[data-toggle]').forEach(el=>el.onclick=()=>{
 $('#reset').onclick=()=>{
   if(data.aberration)aberrations.stop();
   const keys=data.aberration?['abIdeal','abStrength','abFocus','abX','abY','abPin','abSpecimen','abPlane']:
+    data.sampling?['sampTier','sampMag','sampMagPos','sampGrid','sampDwell','sampRamp','sampDigital','sampCompare','sampSync','sampFwhm','sampSpecimen','sampPitch','sampField3d','sampGrid3d','sampRef','sampGridLines','sampOverlap']:
+    data.coils?['coilsAct','coilsCoil','coilsShell','coilsBeam','coilsDrive','coilsReverse','coilsMarker','coilsShowSlice','coilsSliceMode','coilsSliceZ','coilsSolI','coilsSolIron','coilsSolAc','coilsSadManual','coilsSadX','coilsSadY','coilsSadIron','coilsOctA','coilsOctB','coilsFourPole','coilsChallenge','coilsChalIdx','coilsStackFocus','coilsStackStigma','coilsStackScan']:
     state.mode==='gun'?['cup','anode','bias','compare']:
-    state.mode==='coil'?['coilA','single','turn']:state.mode==='scan'?['manual',...config.scan.ranges]:config[state.mode].ranges;
+    state.mode==='coil'?['coilA','single','turn']:state.mode==='scan'?['manual','scanDwell','scanStair','scanLag','scanScale',...config.scan.ranges]:config[state.mode].ranges;
   if(undo){Object.assign(state,undo);resetUndo();message('已撤销重置')}
   else {
     if(keys.every(k=>state[k]===defaults[k])){message('已是默认参数');return}
@@ -379,20 +452,22 @@ $$('[data-compare]').forEach(el=>el.onclick=()=>{
   moveControls(render);enter($('#pair'));enter($('canvas'),[{opacity:.4},{opacity:1}],240);
 });
 $('#theme').onclick=()=>{
-  state.light=!state.light;theme();
+  state.light=!state.light;theme();if(data.scan)scan.load();
   try{localStorage.setItem('sem-lab.theme',state.light?'light':'dark')}catch{}
-  stage?.rebuild(data);enter($('#theme i'));
+  stage?.rebuild(data);if(state.mode==='sampling')sampling.request();if(state.mode==='coils')coils.request();enter($('#theme i'));
 };
 $('#play').onclick=()=>{
   if(tracking())flight.toggle();
   else if(state.mode==='scan'){state.scanPlay=!state.scanPlay;syncPlay();stage?.request()}
+  else if(state.mode==='sampling'){sampling.togglePlay()}
+  else if(state.mode==='coils'){coils.togglePlay()}
   else {state.play=!state.play;syncPlay();stage?.request()}
   enter($('#play i'));
 };
 $('#speed').onclick=()=>{
-  const speeds=[.25,.5,1,1.5,2], key=tracking()?'trackSpeed':state.mode==='scan'?'scanSpeed':'speed';
+  const speeds=[.25,.5,1,1.5,2], key=tracking()?'trackSpeed':state.mode==='scan'?'scanSpeed':state.mode==='sampling'?'sampSpeed':state.mode==='coils'?'coilsSpeed':'speed';
   state[key]=speeds[(speeds.indexOf(state[key])+1)%speeds.length];
-  $('#speed').textContent=state[key]+'×';enter($('#speed'));stage?.request();
+  $('#speed').textContent=state[key]+'×';enter($('#speed'));stage?.request();if(state.mode==='sampling')sampling.request();if(state.mode==='coils')coils.request();
 };
 $('#spin').onclick=()=>{
   state.spin=!state.spin;pressed($('#spin'),state.spin);stage?.selectView('');stage?.request();
@@ -418,13 +493,17 @@ document.onkeydown=e=>{
   if(e.key==='Escape'&&document.body.classList.contains('focus'))$('#expand').click();
 };
 motion.onchange=()=>{
-  if(motion.matches){flight.stop();aberrations.stop();state.spin=state.play=state.scanPlay=false;updateActions();stage?.request()}
+  if(motion.matches){flight.stop();aberrations.stop();sampling.stop();coils.stop();state.spin=state.play=state.scanPlay=false;updateActions();stage?.request();if(state.mode==='sampling')sampling.request();if(state.mode==='coils')coils.request()}
 };
+coils.bind(recenter=>{
+  resetUndo();rangeUI();render();
+  if(recenter)stage?.view('iso');
+});
 new ResizeObserver(positionIndicator).observe($('nav'));
 if(matchMedia('(pointer:coarse)').matches)$('#gesture').textContent='双指缩放';
 theme();
 if(location.hash==='#electron')state.track=true;
-try{stage=createStage(state,motion,flight,scan)}catch(error){$('#stage').classList.add('lost');console.error(error)}
+try{stage=createStage(state,motion,flight,scan,sampling,coils)}catch(error){$('#stage').classList.add('lost');console.error(error)}
 changeMode(Object.hasOwn(config,location.hash.slice(1))?location.hash.slice(1):'lens',true);
 if(state.mode==='scan')stage?.view('iso');
 enter($('canvas'),[{opacity:.55},{opacity:1}],370);
@@ -435,7 +514,7 @@ if(parent!==window){
   };
   window.addEventListener('message',e=>{
     if(e.source===parent&&typeof e.data?.atlasLight==='boolean'){
-       state.light=e.data.atlasLight;theme();stage?.rebuild(data);
+       state.light=e.data.atlasLight;theme();stage?.rebuild(data);if(state.mode==='sampling')sampling.request();if(state.mode==='coils')coils.request();
     }
   });
   document.addEventListener('click',sendState);

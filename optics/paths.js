@@ -56,32 +56,46 @@ const paths = (() => {
     } else {
       const lens=s.mode==='lens', current=lens?s.amps:s.coilA;
       if(!current) return;
-      const contours=lens?LENS.paths:s.single?COIL.singlePaths:COIL.paths;
-      contours.forEach((path,j)=>{
-        const n=lens?(j<5?10:8):s.cut?2:12;
-        for(let i=0;i<n;i++){
-          const inside=lens && j>=5;
-          if(inside && i%4!==0) continue;
-          const a=tau*i/n+(lens||s.cut?0:.09);
-          const line=path.map(([r,z])=>xyz(r,z,a));
-          if(current<0) line.reverse();
-          const main=i===0 || i===n/2;
-          if(!inside) (main || (i%2===0 && j%2)?lines:quiet).push(line);
-          if(inside && main && j%2) active.push(line);
-          if(!inside && j%2===0 && (main || i%3===0)){
-            const k=line.reduce((acc,v,i)=>Math.abs(v.x)+Math.abs(v.z)>Math.abs(line[acc].x)+Math.abs(line[acc].z)?i:acc,0);
-            addArrow(arrow,line,k);
-            addArrow(arrow,line,(k+Math.floor(line.length*.21))%line.length);
-            if(!lens && s.cut && j===0){
-              const inner=path.reduce((best,p,index)=>p[0]<path[best][0]?index:best,0);
-              addArrow(arrow,line,current<0?line.length-1-inner:inner);
+      if(lens){
+        coilsIronLines.forEach((runs,j)=>{
+          for(let i=0;i<8;i++){
+            if(runs.length>1&&(i%2||j%2))continue;
+            const a=tau*i/8;
+            for(const {points,outside} of runs){
+              const line=points.map(([r,z])=>xyz(r,z,a));
+              if(current<0)line.reverse();
+              if(outside)quiet.push(line);
+              else if(i%4===0&&j%2)active.push(line);
+              else lines.push(line);
+              if(i%2===0&&j===coilsIronLines.length-1)addArrow(arrow,line,Math.floor(line.length/2));
             }
           }
-        }
-      });
+        });
+      }else{
+        const contours=s.single?COIL.singlePaths:COIL.paths;
+        contours.forEach((path,j)=>{
+          const n=s.cut?2:12;
+          for(let i=0;i<n;i++){
+            const a=tau*i/n+(s.cut?0:.09);
+            const line=path.map(([r,z])=>xyz(r,z,a));
+            if(current<0)line.reverse();
+            const main=i===0 || i===n/2;
+            (main || (i%2===0 && j%2)?lines:quiet).push(line);
+            if(j%2===0 && (main || i%3===0)){
+              const k=line.reduce((acc,v,i)=>Math.abs(v.x)+Math.abs(v.z)>Math.abs(line[acc].x)+Math.abs(line[acc].z)?i:acc,0);
+              addArrow(arrow,line,k);
+              addArrow(arrow,line,(k+Math.floor(line.length*.21))%line.length);
+              if(s.cut && j===0){
+                const inner=path.reduce((best,p,index)=>p[0]<path[best][0]?index:best,0);
+                addArrow(arrow,line,current<0?line.length-1-inner:inner);
+              }
+            }
+          }
+        });
+      }
     }
     const alpha=s.mode==='gun'?.51:.69;
-    batch(g,quiet,color,s.mode==='lens'?.21:.26,s.light);
+    batch(g,quiet,color,s.mode==='lens'?.085:.26,s.light);
     batch(g,lines,color,alpha,s.light);
     if(active.length){
       batch(g,active,color,.79,true);
